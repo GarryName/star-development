@@ -1,0 +1,2 @@
+from .script_editor import ScriptEditor
+from .syntax_highlighter import StarPythonSyntaxHighlighter

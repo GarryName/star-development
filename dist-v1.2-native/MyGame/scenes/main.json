@@ -1,0 +1,35 @@
+{
+  "name": "main",
+  "camera": null,
+  "layers": [
+    {
+      "identifier": "default",
+      "order": 0,
+      "visible": true,
+      "enabled": true,
+      "opacity": 1.0
+    }
+  ],
+  "objects": [
+    {
+      "id": "14ed7034f78c44528144b9344016ca1b",
+      "name": "GameObject",
+      "active": true,
+      "layer": "default",
+      "draw_priority": 0,
+      "parent": null,
+      "transform": {
+        "position": [
+          0.0,
+          0.0
+        ],
+        "rotation": 0.0,
+        "scale": [
+          1.0,
+          1.0
+        ]
+      },
+      "components": []
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "name": "100-game-objects",
+    "repetitions": 5,
+    "warmup_seconds": 0.25,
+    "duration_seconds": 0.0006541000002471264,
+    "average_seconds": 0.00013082000004942528,
+    "median_seconds": 0.00013009999997848354,
+    "worst_seconds": 0.00013390000003710156,
+    "p95_seconds": 0.00013390000003710156,
+    "p99_seconds": 0.00013390000003710156,
+    "environment": {
+      "operating_system": "Windows 11",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+      "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+      "pygame_ce_version": "2.5.8",
+      "pymunk_version": "7.4.0",
+      "engine_version": "0.9.0",
+      "resolution": [
+        800,
+        600
+      ],
+      "target_fps": 60
+    }
+  },
+  {
+    "name": "500-game-objects",
+    "repetitions": 5,
+    "warmup_seconds": 0.25,
+    "duration_seconds": 0.00160800000026029,
+    "average_seconds": 0.00032160000005205803,
+    "median_seconds": 0.0003209999999853608,
+    "worst_seconds": 0.0003255000001445296,
+    "p95_seconds": 0.0003255000001445296,
+    "p99_seconds": 0.0003255000001445296,
+    "environment": {
+      "operating_system": "Windows 11",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+      "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+      "pygame_ce_version": "2.5.8",
+      "pymunk_version": "7.4.0",
+      "engine_version": "0.9.0",
+      "resolution": [
+        800,
+        600
+      ],
+      "target_fps": 60
+    }
+  },
+  {
+    "name": "1000-game-objects",
+    "repetitions": 5,
+    "warmup_seconds": 0.25,
+    "duration_seconds": 0.00315679999994245,
+    "average_seconds": 0.00063135999998849,
+    "median_seconds": 0.0006278999999267398,
+    "worst_seconds": 0.000646599999981845,
+    "p95_seconds": 0.000646599999981845,
+    "p99_seconds": 0.000646599999981845,
+    "environment": {
+      "operating_system": "Windows 11",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+      "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+      "pygame_ce_version": "2.5.8",
+      "pymunk_version": "7.4.0",
+      "engine_version": "0.9.0",
+      "resolution": [
+        800,
+        600
+      ],
+      "target_fps": 60
+    }
+  }
+]

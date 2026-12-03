@@ -1,0 +1,909 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="STAR Language, STAR Engine and STAR Studio documentation">
+      
+      
+      
+        <link rel="canonical" href="https://example.invalid/star/STAR_ENGINE_PHYSICS/">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.4">
+    
+    
+      
+        <title>STAR Engine Physics - STAR Technologies v1.0</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="STAR Technologies v1.0" class="md-header__button md-logo" aria-label="STAR Technologies v1.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            STAR Technologies v1.0
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              STAR Engine Physics
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="STAR Technologies v1.0" class="md-nav__button md-logo" aria-label="STAR Technologies v1.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    STAR Technologies v1.0
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tutorials
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Language
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/stdlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Standard Library
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Engine
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Engine API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/star/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Scripting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Python Scripting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Studio
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CLI Reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DOCUMENTATION_AUDIT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Documentation Audit
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BUILDING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Building and Exporting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LAUNCH_READINESS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting Guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#installation-and-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Installation and backend
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scene-worlds-and-fixed-step-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scene worlds and fixed-step simulation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rigid-bodies-and-colliders" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rigid bodies and colliders
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events-sensors-and-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Events, sensors, and filtering
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#queries-and-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Queries and diagnostics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#debug-rendering-and-demos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Debug rendering and demos
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="star-engine-physics">STAR Engine Physics<a class="headerlink" href="#star-engine-physics" title="Permanent link">&para;</a></h1>
+<p>STAR Engine physics is an optional engine subsystem. Public APIs expose STAR
+types, identifiers, vectors, and immutable result records; the Pymunk <code>Space</code>,
+<code>Body</code>, and <code>Shape</code> objects remain private implementation details.</p>
+<h2 id="installation-and-backend">Installation and backend<a class="headerlink" href="#installation-and-backend" title="Permanent link">&para;</a></h2>
+<p>Install the engine extra to get Pygame CE and the pinned physics backend:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-e</span> <span class="s2">".[engine]"</span>
+</span></code></pre></div>
+<p>The backend is <strong>Pymunk 7.4.0</strong>, licensed under MIT. Its release supports
+Python 3.9+ and provides a native <code>cp314-win_amd64</code> wheel. On Python 3.14 it
+requires <code>cffi&gt;=2.0.0</code> (with <code>pycparser</code> as a transitive dependency). This
+release was installed and exercised on Windows 11 / Python 3.14.7; a
+deterministic 60-step simulation completed successfully. The core STAR
+Language package still declares no mandatory runtime dependencies; Pymunk is
+only installed through the optional <code>engine</code> extra.</p>
+<h2 id="scene-worlds-and-fixed-step-simulation">Scene worlds and fixed-step simulation<a class="headerlink" href="#scene-worlds-and-fixed-step-simulation" title="Permanent link">&para;</a></h2>
+<p>Each scene owns an independent, lazily created <code>PhysicsWorld</code>. Configure it
+before loading the scene. Loading registers bodies; unloading removes backend
+resources while preserving component definitions for a later reload. Removing
+a scene disposes its world. A world is advanced automatically by
+<code>Scene.update()</code> after scene and game-object update callbacks, so components
+can apply forces before the next fixed simulation step.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">scene</span><span class="o">.</span><span class="n">physics_world</span><span class="o">.</span><span class="n">gravity</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">900</span><span class="p">)</span>  <span class="c1"># pixels / second squared</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">scene</span><span class="o">.</span><span class="n">physics_world</span><span class="o">.</span><span class="n">frequency</span> <span class="o">=</span> <span class="mi">60</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">scene</span><span class="o">.</span><span class="n">physics_world</span><span class="o">.</span><span class="n">max_substeps</span> <span class="o">=</span> <span class="mi">8</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">scene</span><span class="o">.</span><span class="n">physics_world</span><span class="o">.</span><span class="n">max_frame_time</span> <span class="o">=</span> <span class="mf">0.2</span>
+</span></code></pre></div>
+<p>The accumulator decouples simulation frequency from render FPS. A frame-time
+spike is clamped by <code>max_frame_time</code>; if <code>max_substeps</code> is reached, excess
+whole-step time is dropped and counted in diagnostics rather than causing an
+unbounded catch-up spiral. Rendered dynamic transforms interpolate between the
+last two fixed-step states. Manual transform edits and rigid-body position or
+rotation assignments teleport the backend body and reindex its broadphase
+shapes. Physics drives dynamic transforms; non-physics objects retain normal
+transform behavior.</p>
+<p>Worlds use a configurable pixel scale (default 100 pixels per physics unit).
+STAR coordinates use pixels, positive Y downward, and positive rotation
+clockwise. Pymunk uses physics units, positive Y upward, and positive rotation
+counterclockwise. <code>PhysicsUnits</code> centrally converts positions, vectors,
+lengths, and angles. Gravity, velocity, force, impulse, and collider geometry
+follow that conversion. <code>RigidBody2D</code> controls its object's world position and
+rotation; collider dimensions are pixel values and do not inherit transform
+scale.</p>
+<h2 id="rigid-bodies-and-colliders">Rigid bodies and colliders<a class="headerlink" href="#rigid-bodies-and-colliders" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">star_engine</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">BodyType</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">BoxCollider</span><span class="p">,</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">CircleCollider</span><span class="p">,</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">RigidBody2D</span><span class="p">,</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">SegmentCollider</span><span class="p">,</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">)</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">crate</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">create_object</span><span class="p">(</span><span class="s2">"Crate"</span><span class="p">)</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">crate</span><span class="o">.</span><span class="n">transform</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">body</span> <span class="o">=</span> <span class="n">crate</span><span class="o">.</span><span class="n">add_component</span><span class="p">(</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">RigidBody2D</span><span class="p">(</span><span class="n">BodyType</span><span class="o">.</span><span class="n">DYNAMIC</span><span class="p">,</span> <span class="n">mass</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">gravity_scale</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="p">)</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">crate</span><span class="o">.</span><span class="n">add_component</span><span class="p">(</span><span class="n">BoxCollider</span><span class="p">((</span><span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">),</span> <span class="n">friction</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">restitution</span><span class="o">=</span><span class="mf">0.2</span><span class="p">))</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="n">floor</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">create_object</span><span class="p">(</span><span class="s2">"Floor"</span><span class="p">)</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="n">floor</span><span class="o">.</span><span class="n">transform</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">560</span><span class="p">)</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="n">floor</span><span class="o">.</span><span class="n">add_component</span><span class="p">(</span><span class="n">RigidBody2D</span><span class="p">(</span><span class="n">BodyType</span><span class="o">.</span><span class="n">STATIC</span><span class="p">))</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="n">floor</span><span class="o">.</span><span class="n">add_component</span><span class="p">(</span><span class="n">SegmentCollider</span><span class="p">((</span><span class="o">-</span><span class="mi">300</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">radius</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+</span></code></pre></div>
+<p><code>BodyType</code> supports <code>STATIC</code>, <code>DYNAMIC</code>, and <code>KINEMATIC</code>. Mass is positive for
+dynamic bodies. Dynamic bodies respond to gravity and collisions; static
+bodies do not move; kinematic bodies move from assigned velocity without
+responding to forces. <code>RigidBody2D.active</code> removes/restores the body and its
+colliders from the simulation; disabling the owning GameObject also suspends
+its body. <code>sleep()</code> and <code>wake()</code> control backend sleeping for dynamics.</p>
+<p><code>BoxCollider(size)</code>, <code>CircleCollider(radius)</code>, <code>SegmentCollider(start, end,
+radius=0)</code>, and <code>PolygonCollider(vertices)</code> support local offsets and clockwise
+rotation. Sizes/radii are positive; segment endpoints must differ; polygons
+need at least three distinct convex vertices accepted by the backend.
+<code>friction</code> is non-negative and <code>restitution</code> lies between 0 and 1. Sensors
+participate in overlap detection but do not resolve collisions.</p>
+<p>Forces act over time; impulses change velocity immediately. Positions passed
+as an optional application point are world-space pixels:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">body</span><span class="o">.</span><span class="n">apply_force</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">600</span><span class="p">))</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">body</span><span class="o">.</span><span class="n">apply_impulse</span><span class="p">((</span><span class="mi">180</span><span class="p">,</span> <span class="o">-</span><span class="mi">40</span><span class="p">),</span> <span class="n">point</span><span class="o">=</span><span class="n">body</span><span class="o">.</span><span class="n">position</span><span class="p">)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">body</span><span class="o">.</span><span class="n">apply_torque</span><span class="p">(</span><span class="mi">2500</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">body</span><span class="o">.</span><span class="n">apply_angular_impulse</span><span class="p">(</span><span class="mi">120</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">body</span><span class="o">.</span><span class="n">velocity</span> <span class="o">=</span> <span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">body</span><span class="o">.</span><span class="n">angular_velocity</span> <span class="o">=</span> <span class="mi">90</span>  <span class="c1"># clockwise degrees / second</span>
+</span></code></pre></div>
+<p>Forces and impulses are only valid on dynamic bodies. Gravity scale affects
+only dynamic-body gravity. Collider friction and restitution are provided to
+the solver as material properties.</p>
+<h2 id="events-sensors-and-filtering">Events, sensors, and filtering<a class="headerlink" href="#events-sensors-and-filtering" title="Permanent link">&para;</a></h2>
+<p>Subscribe using a collision-phase string or <code>CollisionPhase</code>; <code>unsubscribe</code>
+returns whether a subscription was removed. Subscriptions are cleared when a
+scene's world is disposed.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">star_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">CollisionPhase</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">token</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">physics_world</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">CollisionPhase</span><span class="o">.</span><span class="n">TRIGGER_ENTER</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">lambda</span> <span class="n">event</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"entered:"</span><span class="p">,</span> <span class="n">event</span><span class="o">.</span><span class="n">object_a_id</span><span class="p">,</span> <span class="n">event</span><span class="o">.</span><span class="n">object_b_id</span><span class="p">),</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">)</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">scene</span><span class="o">.</span><span class="n">physics_world</span><span class="o">.</span><span class="n">unsubscribe</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Phases include <code>collision_begin</code>, <code>collision_stay</code>, <code>collision_separate</code>,
+<code>trigger_enter</code>, <code>trigger_stay</code>, and <code>trigger_exit</code>. Components can implement
+<code>on_collision_enter(event)</code>, <code>on_collision_stay(event)</code>,
+<code>on_collision_exit(event)</code>, <code>on_trigger_enter(event)</code>,
+<code>on_trigger_stay(event)</code>, and <code>on_trigger_exit(event)</code>. Events include both
+object and collider IDs, a STAR-coordinate normal and contact points, sensor
+state, and solver impulse information where available. Pymunk callbacks only
+collect STAR event data; user callbacks run after a fixed step, when it is safe
+to destroy objects or transition scenes. <code>PhysicsWorld.defer(callable)</code> queues
+an additional world mutation until that safe point.</p>
+<p><code>CollisionFilter(categories=..., mask=..., group=...)</code> uses 32-bit category
+and mask bitfields. A pair interacts only when both masks accept the opposing
+category. A shared, non-zero group suppresses collisions between that group;
+different groups use the category/mask rule.</p>
+<h2 id="queries-and-diagnostics">Queries and diagnostics<a class="headerlink" href="#queries-and-diagnostics" title="Permanent link">&para;</a></h2>
+<p>Queries return immutable <code>PhysicsHit</code> values containing object ID, collider
+ID, point, normal, distance, and ray fraction—not backend references:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">world</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">physics_world</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">nearest_hits</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">query_point</span><span class="p">((</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="n">max_distance</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">ray_hits</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">raycast</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">300</span><span class="p">))</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">area_hits</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">query_aabb</span><span class="p">((</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">60</span><span class="p">))</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">circle_overlaps</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">overlap_circle</span><span class="p">((</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="mi">24</span><span class="p">)</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">box_overlaps</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">overlap_box</span><span class="p">((</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>world.diagnostics</code> reports active and sleeping bodies, substeps in the most
+recent update, physics-update seconds, gravity, accumulator, and dropped time.
+It measures the simulation/update work, not scene rendering or display
+presentation.</p>
+<h2 id="debug-rendering-and-demos">Debug rendering and demos<a class="headerlink" href="#debug-rendering-and-demos" title="Permanent link">&para;</a></h2>
+<p>Call <code>world.debug_render(renderer, enabled=True)</code> from a scene render callback
+or use <code>PhysicsDebugRenderer(world, enabled=True)</code>. It draws collider outlines,
+sensor regions, body centers, latest contact points/normals, and configured
+world bounds. Rendering respects the active renderer camera and does not
+change its clip/camera state.</p>
+<p>Run the interactive playground:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">python</span> <span class="n">examples</span><span class="p">\</span><span class="n">engine</span><span class="p">\</span><span class="n">physics_playground</span><span class="p">.</span><span class="n">py</span>
+</span></code></pre></div>
+<p>Use <code>1</code> / left-click for boxes, <code>2</code> / right-click for circles, <code>X</code> to remove a
+spawned object, <code>G</code> to toggle physics debug rendering, <code>P</code> to pause/resume,
+Space to apply an impulse to spawned bodies, and Up/Down to adjust gravity.
+The playground includes static platforms with different materials, a sloped
+segment, a moving kinematic platform, sensors, collision/trigger events,
+spawning and removal.</p>
+<p>Run the repeatable 100 / 500 / 1,000 body benchmark, including crowded
+collisions, with:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">python</span> <span class="n">examples</span><span class="p">\</span><span class="n">engine</span><span class="p">\</span><span class="n">physics_benchmark</span><span class="p">.</span><span class="n">py</span>
+</span></code></pre></div>
+<p>It reports CPU/system, Python, Pygame CE, Pymunk versions and average, median,
+and worst per-frame physics-only, headless-scene-render, and combined
+update/render times. Results depend on hardware and should not be compared
+without matching scenarios and settings.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.sections","navigation.top","navigation.instant","navigation.footer","search.highlight","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

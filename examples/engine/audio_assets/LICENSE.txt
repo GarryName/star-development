@@ -1,0 +1,8 @@
+These audio files were synthesized specifically for the STAR Engine audio
+showcase. They contain no samples or recordings from third parties.
+
+The STAR Language project dedicates these original files to the public domain
+under CC0 1.0 Universal. You may copy, modify, distribute, and use them,
+including commercially, without asking permission.
+
+https://creativecommons.org/publicdomain/zero/1.0/

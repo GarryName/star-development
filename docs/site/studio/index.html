@@ -1,0 +1,1281 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="STAR Language, STAR Engine and STAR Studio documentation">
+      
+      
+      
+        <link rel="canonical" href="https://example.invalid/star/studio/">
+      
+      
+      
+      
+        <link rel="prev" href="../scripting/python/">
+      
+      
+        <link rel="next" href="../cli/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.4">
+    
+    
+      
+        <title>STAR Studio - STAR Technologies v1.0</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="STAR Technologies v1.0" class="md-header__button md-logo" aria-label="STAR Technologies v1.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            STAR Technologies v1.0
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              STAR Studio
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="STAR Technologies v1.0" class="md-nav__button md-logo" aria-label="STAR Technologies v1.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    STAR Technologies v1.0
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tutorials
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Language
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/stdlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Standard Library
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Engine
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Engine API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/star/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Scripting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Python Scripting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Studio
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Studio
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#install-and-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install and start
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#welcome-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Welcome screen
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#beginner-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Beginner workflow
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Beginner workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#welcome-example-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Welcome example projects
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-creation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Project creation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Main menu
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-toolbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Main toolbar
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editor-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Editor workspace
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#viewport" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Viewport
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scene-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scene tree
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Inspector
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bottom-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bottom workspace
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#playback" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Playback
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#empty-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Empty states
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tutorials" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tutorials
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CLI Reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DOCUMENTATION_AUDIT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Documentation Audit
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BUILDING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Building and Exporting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LAUNCH_READINESS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting Guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#install-and-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install and start
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#welcome-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Welcome screen
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#beginner-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Beginner workflow
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Beginner workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#welcome-example-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Welcome example projects
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-creation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Project creation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Main menu
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-toolbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Main toolbar
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editor-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Editor workspace
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#viewport" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Viewport
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scene-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scene tree
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Inspector
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bottom-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bottom workspace
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#playback" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Playback
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#empty-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Empty states
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tutorials" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tutorials
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="star-studio">STAR Studio<a class="headerlink" href="#star-studio" title="Permanent link">&para;</a></h1>
+<p>STAR Studio is the graphical editor for STAR Technologies v1.1. It edits the
+actual project scene model and plays it back in-process with the real STAR
+Engine.</p>
+<h2 id="install-and-start">Install and start<a class="headerlink" href="#install-and-start" title="Permanent link">&para;</a></h2>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-e</span> <span class="s2">".[studio]"</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">star-studio</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">star-studio</span> <span class="n">MyGame</span>
+</span></code></pre></div>
+<h2 id="welcome-screen">Welcome screen<a class="headerlink" href="#welcome-screen" title="Permanent link">&para;</a></h2>
+<p>When no project is open, STAR Studio displays a welcome workspace with:</p>
+<ul>
+<li><strong>New Project</strong> — Create a new STAR project (name, location, scripting language).</li>
+<li><strong>Open Project</strong> — Open an existing project directory.</li>
+<li><strong>Recent Projects</strong> — Previously opened projects, stored via Qt <code>QSettings</code>.
+  Missing or moved directories are removed when selected.</li>
+</ul>
+<p>After opening or creating a project, the editor workspace loads automatically.</p>
+<p>The welcome screen stays uncluttered until a project is open. The editor then
+uses a compact native desktop layout:</p>
+<ul>
+<li><strong>Scene Tree</strong> on the left, with add and delete controls.</li>
+<li><strong>2D Scene</strong> as the main workspace tab, with the largest share of the window.</li>
+<li><strong>Star Script</strong> as a separate workspace tab, with beginner-friendly code starters.</li>
+<li><strong>Inspector</strong> on the right, with object, transform, and component settings.</li>
+<li><strong>Assets</strong>, <strong>Output</strong>, <strong>Problems</strong>, and <strong>Profiler</strong> grouped into one bottom dock.</li>
+</ul>
+<p>Assets are shown in one project browser rather than duplicated in multiple
+lists. Use <strong>View &gt; Project and Output Panel</strong> to hide or restore the bottom dock.
+Python remains an optional advanced scripting backend; the Studio interface and
+its desktop controls are implemented in Python with PySide6.</p>
+<p>The default language is STAR, described in simple English. The Python choice is
+labelled <strong>Advanced</strong> and is intended for programmers who already know Python.</p>
+<h2 id="beginner-workflow">Beginner workflow<a class="headerlink" href="#beginner-workflow" title="Permanent link">&para;</a></h2>
+<p>For a first game:</p>
+<ol>
+<li>Choose <strong>Make a New Game</strong>.</li>
+<li>Enter a game name and save folder.</li>
+<li>Keep <strong>STAR (Recommended)</strong> selected.</li>
+<li>Open the game and use the STAR code buttons:
+   <strong>Make a character</strong>, <strong>Move with arrow keys</strong>, <strong>Collect a star</strong>, or <strong>Say hello</strong>.</li>
+<li>Choose <strong>Game &gt; Play</strong> to test the project.</li>
+</ol>
+<p>This workflow avoids requiring users to understand scene managers, components,
+gizmos or Python before making their first moving game.</p>
+<h3 id="welcome-example-projects">Welcome example projects<a class="headerlink" href="#welcome-example-projects" title="Permanent link">&para;</a></h3>
+<p>The welcome screen lists the real STAR Adventure and STAR Blackjack examples
+when those project directories are present in the repository.</p>
+<h2 id="project-creation">Project creation<a class="headerlink" href="#project-creation" title="Permanent link">&para;</a></h2>
+<p>Use <strong>File &gt; New Project</strong> (<code>Ctrl+N</code>) or the welcome screen to create a project.
+Choose:</p>
+<ul>
+<li>Project name</li>
+<li>Project location</li>
+<li>Scripting language (<code>star</code> or <code>python</code>)</li>
+</ul>
+<p>The created project includes <code>star_project.json</code>, <code>assets/</code>, <code>scripts/</code>, an entry
+scene, and an entry script.</p>
+<h2 id="main-menu">Main menu<a class="headerlink" href="#main-menu" title="Permanent link">&para;</a></h2>
+<p><strong>File</strong>
+- New Project (<code>Ctrl+N</code>) — Create a new STAR project.
+- Open Project (<code>Ctrl+O</code>) — Open an existing project.
+- Close Project — Close the current project and return to the welcome screen.
+- Save Scene (<code>Ctrl+S</code>) — Save the active scene.
+- Quit — Exit STAR Studio.</p>
+<p><strong>Edit</strong>
+- Undo (<code>Ctrl+Z</code>) — Undo the last scene change.
+- Redo (<code>Ctrl+Y</code>) — Redo the last undone change.</p>
+<p><strong>Scene</strong>
+- Create Object — Add a new game object to the scene.
+- Delete Selected Object (<code>Delete</code>) — Remove the selected game object.</p>
+<p><strong>Game</strong>
+- Play (<code>F5</code>) — Start project playback.
+- Pause (<code>F6</code>) — Pause project playback.
+- Resume (<code>R</code>) — Resume paused playback.
+- Stop (<code>Shift+F5</code>) — Stop project playback.
+- Restart — Stop and restart playback.</p>
+<p><strong>View</strong>
+- Reset Workspace — Restore default dock layout.
+- Project and Output Panel — Show or hide the bottom dock.</p>
+<p><strong>Help</strong>
+- Documentation — Open STAR Studio documentation.
+- About STAR Technologies — Show version information.</p>
+<h2 id="main-toolbar">Main toolbar<a class="headerlink" href="#main-toolbar" title="Permanent link">&para;</a></h2>
+<p>The toolbar provides one-click access to:</p>
+<ul>
+<li>Save, Undo, Redo</li>
+<li>Select tool (<code>V</code>), Move tool (<code>W</code>), Rotate tool (<code>E</code>), Scale tool (<code>R</code>)</li>
+<li>Play, Pause, Resume, Stop</li>
+</ul>
+<p>Toolbar buttons reflect the actual runtime state. For example, Play is enabled
+only when stopped; Pause is enabled only while running.</p>
+<h2 id="editor-workspace">Editor workspace<a class="headerlink" href="#editor-workspace" title="Permanent link">&para;</a></h2>
+<p>The default editor layout has four areas:</p>
+<ol>
+<li><strong>Left</strong> — Scene Tree.</li>
+<li><strong>Centre</strong> — 2D Scene and Star Script tabs; the scene view receives the full
+   central workspace when selected.</li>
+<li><strong>Right</strong> — Inspector for the selected object.</li>
+<li><strong>Bottom</strong> — Tabbed Assets, Output, Problems, and Profiler panels.</li>
+</ol>
+<p>The welcome screen hides editor docks until a project is opened. Panels can be
+resized, floated, and moved. Workspace layout is saved and restored via
+<code>QSettings</code>; <strong>View &gt; Reset Workspace</strong> returns to the default arrangement.</p>
+<h2 id="viewport">Viewport<a class="headerlink" href="#viewport" title="Permanent link">&para;</a></h2>
+<p>The viewport renders the live scene model through the real STAR Engine
+renderer on an off-screen Pygame surface. It includes:</p>
+<ul>
+<li>World grid with major and minor lines</li>
+<li>X and Y axis indicators at the world origin</li>
+<li>Object selection with golden highlight</li>
+<li>Move/rotate/scale gizmos</li>
+<li>Camera pan (drag empty space) and zoom (scroll wheel)</li>
+</ul>
+<p>Click an object to select it. Selection synchronizes between the Scene Tree,
+viewport, and Inspector.</p>
+<h2 id="scene-tree">Scene tree<a class="headerlink" href="#scene-tree" title="Permanent link">&para;</a></h2>
+<p>Displays the scene's object hierarchy with:</p>
+<ul>
+<li>Object icons based on type</li>
+<li>Active/inactive indicators (dimmed for inactive)</li>
+<li>Expand/collapse controls</li>
+<li>Search/filter field</li>
+<li>Context menu (create, rename, delete)</li>
+<li>Drag-and-drop reparenting</li>
+</ul>
+<p>Double-click an object to rename it. All changes mutate the actual SceneModel
+and are undoable.</p>
+<h2 id="inspector">Inspector<a class="headerlink" href="#inspector" title="Permanent link">&para;</a></h2>
+<p>Displays editable properties for the selected object in collapsible sections:</p>
+<p><strong>Object</strong> — Name, Active, Layer, Draw Priority.
+<strong>Transform</strong> — Position X/Y, Rotation, Scale X/Y (with spin boxes).
+<strong>Components</strong> — List of attached components with Add/Remove actions.</p>
+<p>Numeric properties use spin boxes with appropriate ranges. Changes are applied
+immediately to the scene model and participate in undo/redo.</p>
+<h2 id="bottom-workspace">Bottom workspace<a class="headerlink" href="#bottom-workspace" title="Permanent link">&para;</a></h2>
+<p>Tabbed panels for runtime diagnostics:</p>
+<p><strong>Output</strong> — Runtime messages, warnings, and errors with severity coloring.
+<strong>Debugger</strong> — Runtime error information with source locations.
+   (Breakpoints and variable inspection are not implemented.)
+<strong>Profiler</strong> — Live EngineProfiler measurements: frame time, FPS, P95 frame
+time, parse time, and callback count.</p>
+<h2 id="playback">Playback<a class="headerlink" href="#playback" title="Permanent link">&para;</a></h2>
+<p>Playback runs a headless copy of the project scene in-process. Editor state
+and runtime state are kept separate. Runtime errors are captured and shown in
+Output and Debugger with source locations.</p>
+<h2 id="empty-states">Empty states<a class="headerlink" href="#empty-states" title="Permanent link">&para;</a></h2>
+<p>Every major panel has a purposeful empty state:</p>
+<ul>
+<li><strong>No project</strong> — Welcome screen with New/Open/Recent actions.</li>
+<li><strong>No objects</strong> — Guidance on creating the first object.</li>
+<li><strong>No selection</strong> — Explanation of how to select an object.</li>
+<li><strong>No profiler data</strong> — Prompt to run a project.</li>
+</ul>
+<h2 id="tutorials">Tutorials<a class="headerlink" href="#tutorials" title="Permanent link">&para;</a></h2>
+<p>See <a href="../tutorials/">docs/tutorials.md</a> for step-by-step guides covering
+creating a scene, adding objects and components, transforming objects,
+assigning scripts, running a game, debugging and exporting.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../scripting/python/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Python Scripting">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Python Scripting
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../cli/" class="md-footer__link md-footer__link--next" aria-label="Next: CLI Reference">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                CLI Reference
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.sections","navigation.top","navigation.instant","navigation.footer","search.highlight","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

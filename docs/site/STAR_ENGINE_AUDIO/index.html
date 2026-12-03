@@ -1,0 +1,891 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="STAR Language, STAR Engine and STAR Studio documentation">
+      
+      
+      
+        <link rel="canonical" href="https://example.invalid/star/STAR_ENGINE_AUDIO/">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.4">
+    
+    
+      
+        <title>STAR Engine Audio - STAR Technologies v1.0</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="STAR Technologies v1.0" class="md-header__button md-logo" aria-label="STAR Technologies v1.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            STAR Technologies v1.0
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              STAR Engine Audio
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="STAR Technologies v1.0" class="md-nav__button md-logo" aria-label="STAR Technologies v1.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    STAR Technologies v1.0
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tutorials
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Language
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/stdlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Standard Library
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Engine
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Engine API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/star/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Scripting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Python Scripting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Studio
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CLI Reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DOCUMENTATION_AUDIT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Documentation Audit
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BUILDING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Building and Exporting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LAUNCH_READINESS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting Guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#initialization-and-assets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Initialization and assets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sound-effects-channels-and-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sound effects, channels and groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#streaming-music-and-fades" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Streaming music and fades
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#positional-audio-and-component-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Positional audio and component lifecycle
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controlled-audio-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Controlled audio events
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#showcase-and-included-assets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Showcase and included assets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="star-engine-audio">STAR Engine Audio<a class="headerlink" href="#star-engine-audio" title="Permanent link">&para;</a></h1>
+<p>STAR Engine V0.6 provides optional Pygame CE mixer audio. It uses no new
+runtime dependency: install the existing <code>engine</code> extra for Pygame CE. STAR
+Language alone remains independent of the engine and audio backend.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-e</span> <span class="s2">".[engine]"</span>
+</span></code></pre></div>
+<h2 id="initialization-and-assets">Initialization and assets<a class="headerlink" href="#initialization-and-assets" title="Permanent link">&para;</a></h2>
+<p><code>Engine</code> owns <code>engine.audio</code> (also available as <code>engine.audio_manager</code>). Audio
+is lazy by default, so existing engine projects do not open an audio device
+unless audio is requested. Call <code>engine.audio.initialize()</code> explicitly or set
+<code>AudioSettings(auto_initialize=True)</code> to require audio during engine startup.
+An unavailable device raises <code>AudioError</code>; it is not silently treated as a
+successful initialization. <code>Engine.close()</code> unloads audio resources and shuts
+down a mixer initialized by STAR.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">star_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">AudioSettings</span><span class="p">,</span> <span class="n">Engine</span><span class="p">,</span> <span class="n">EngineSettings</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">with</span> <span class="n">Engine</span><span class="p">(</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">EngineSettings</span><span class="p">(</span><span class="n">audio</span><span class="o">=</span><span class="n">AudioSettings</span><span class="p">(</span><span class="n">auto_initialize</span><span class="o">=</span><span class="kc">True</span><span class="p">)),</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">project_root</span><span class="o">=</span><span class="s2">"my_game"</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">asset_directory</span><span class="o">=</span><span class="s2">"assets"</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">)</span> <span class="k">as</span> <span class="n">engine</span><span class="p">:</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">sound</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">load_sound</span><span class="p">(</span><span class="s2">"effects/pickup.wav"</span><span class="p">)</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">channel</span> <span class="o">=</span> <span class="n">sound</span><span class="o">.</span><span class="n">play</span><span class="p">()</span>
+</span></code></pre></div>
+<p>Audio paths are relative to the same configured asset root as images. Absolute
+paths, paths that traverse or resolve outside the asset root, missing files,
+and unsupported extensions are rejected. Sound effects are decoded through a
+closed file handle and cached as mixer resources. <code>Sound.unload()</code> and
+<code>AudioManager.unload_all()</code> release cached effects. Supported common file
+extensions are WAV, OGG, MP3 and FLAC, subject to the codecs included in the
+active SDL_mixer/Pygame build. Decode and device errors raise <code>AudioError</code>.</p>
+<p>The default mixer configuration is 44.1 kHz, signed 16-bit stereo, a 512-sample
+buffer, and 16 mixer channels. <code>AudioSettings</code> can configure these values and
+initial master, sound-effect, and music volumes. Volumes are normalized from
+0.0 (silent) to 1.0 (full).</p>
+<h2 id="sound-effects-channels-and-groups">Sound effects, channels and groups<a class="headerlink" href="#sound-effects-channels-and-groups" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">effects</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">create_group</span><span class="p">(</span><span class="s2">"effects"</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">pickup</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">load_sound</span><span class="p">(</span><span class="s2">"effects/pickup.wav"</span><span class="p">)</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">pickup</span><span class="o">.</span><span class="n">group</span> <span class="o">=</span> <span class="n">effects</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">pickup</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="mf">0.8</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">channel</span> <span class="o">=</span> <span class="n">pickup</span><span class="o">.</span><span class="n">play</span><span class="p">(</span><span class="n">priority</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">fade_ms</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">engine</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">master_volume</span> <span class="o">=</span> <span class="mf">0.75</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">engine</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">sound_volume</span> <span class="o">=</span> <span class="mf">0.9</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">effects</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="mf">0.5</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">effects</span><span class="o">.</span><span class="n">mute</span><span class="p">()</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">effects</span><span class="o">.</span><span class="n">unmute</span><span class="p">()</span>
+</span></code></pre></div>
+<p>Repeated <code>load_sound()</code> calls for the same resolved path return the same
+<code>Sound</code>. <code>play()</code> returns an <code>AudioChannel</code>, or <code>None</code> when all channels are
+occupied by equal/higher-priority playback. A higher-priority request reuses
+the lowest-priority channel; a lower/equal request cannot interrupt it. An
+explicit channel can be selected by index or <code>AudioChannel</code> handle. Set
+<code>sound.prevent_overlap = True</code> or pass <code>prevent_overlap=True</code> to suppress
+duplicate concurrent playback. Channels expose playback state, stop/fadeout,
+priority, index, and their STAR <code>Sound</code> handle, never the Pygame channel.</p>
+<p>Changing master, effects, per-sound, or group volume updates active effect
+channels. Groups own shared volume and mute state; separate groups can be used
+for UI, ambience, dialogue, and gameplay effects.</p>
+<h2 id="streaming-music-and-fades">Streaming music and fades<a class="headerlink" href="#streaming-music-and-fades" title="Permanent link">&para;</a></h2>
+<p>Long tracks use Pygame's streaming music interface; <code>Music</code> caches only its
+project-confined path/metadata, not a decoded copy of the complete track.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">music</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">load_music</span><span class="p">(</span><span class="s2">"music/ambient.ogg"</span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">music</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="mf">0.7</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">music</span><span class="o">.</span><span class="n">play</span><span class="p">(</span><span class="n">loops</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">fade_ms</span><span class="o">=</span><span class="mi">800</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">music</span><span class="o">.</span><span class="n">pause</span><span class="p">()</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">music</span><span class="o">.</span><span class="n">resume</span><span class="p">()</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">music</span><span class="o">.</span><span class="n">fadeout</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">next_track</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">load_music</span><span class="p">(</span><span class="s2">"music/combat.ogg"</span><span class="p">)</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">engine</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">transition_music</span><span class="p">(</span><span class="n">next_track</span><span class="p">,</span> <span class="n">fade_ms</span><span class="o">=</span><span class="mi">700</span><span class="p">,</span> <span class="n">fade_in_ms</span><span class="o">=</span><span class="mi">700</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>transition_music()</code> fades the current stream out, then starts the next with
+its own optional fade-in; SDL_mixer's single streaming music slot does not play
+two music files simultaneously. <code>Music.is_playing</code> and <code>Music.is_paused</code> expose
+state. <code>Music.stop()</code> stops
+immediately by default; <code>Music.stop(fade_ms=...)</code> fades out and completes when
+<code>AudioManager.update()</code> runs (automatically from the engine loop). A completed
+or stopped track must be inactive before <code>Music.unload()</code>.</p>
+<p><code>AudioManager.master_volume</code>, <code>sound_volume</code>, and <code>music_volume</code> independently
+control the corresponding buses. A track's own <code>volume</code> combines with master
+and music bus volume.</p>
+<h2 id="positional-audio-and-component-lifecycle">Positional audio and component lifecycle<a class="headerlink" href="#positional-audio-and-component-lifecycle" title="Permanent link">&para;</a></h2>
+<p>2D positional audio is optional. Coordinates use the engine's pixel-space
+<code>Vector2</code>. The listener can be moved directly or attached to a game object:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">star_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">AudioListener</span><span class="p">,</span> <span class="n">AudioSource</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">listener</span><span class="o">.</span><span class="n">add_component</span><span class="p">(</span><span class="n">AudioListener</span><span class="p">(</span><span class="n">engine</span><span class="o">.</span><span class="n">audio</span><span class="p">))</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">source</span><span class="o">.</span><span class="n">add_component</span><span class="p">(</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">AudioSource</span><span class="p">(</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="n">engine</span><span class="o">.</span><span class="n">audio</span><span class="p">,</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="s2">"effects/shot.wav"</span><span class="p">,</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="n">spatial</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        <span class="n">max_distance</span><span class="o">=</span><span class="mi">700</span><span class="p">,</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="n">priority</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="p">)</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Attenuation decreases linearly to zero at <code>max_distance</code>; stereo panning follows
+the source's horizontal displacement. <code>AudioSource</code> updates the source position
+while playing. It supports play-on-start, looping, volume, groups, priority,
+explicit stop, and configurable stop-on-object-destroy/scene-unload. A scene
+reload restarts sources configured with <code>play_on_start</code>.</p>
+<p><code>spatial_audio(source, listener, max_distance)</code> returns normalized attenuation
+and <code>(left_gain, right_gain)</code> for custom spatialization. It is intentionally
+separate from ordinary non-positional playback.</p>
+<h2 id="controlled-audio-events">Controlled audio events<a class="headerlink" href="#controlled-audio-events" title="Permanent link">&para;</a></h2>
+<p>Subscribe by event name to receive immutable <code>AudioEvent</code> records containing
+<code>kind</code>, the project-resolved resource path (when applicable), and mixer channel
+index (for sound effects):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">on_audio</span><span class="p">(</span><span class="n">event</span><span class="p">):</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">event</span><span class="o">.</span><span class="n">resource</span><span class="p">,</span> <span class="n">event</span><span class="o">.</span><span class="n">channel</span><span class="p">)</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">engine</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="s2">"sound_started"</span><span class="p">,</span> <span class="n">on_audio</span><span class="p">)</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">engine</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="s2">"sound_finished"</span><span class="p">,</span> <span class="n">on_audio</span><span class="p">)</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">engine</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="s2">"music_started"</span><span class="p">,</span> <span class="n">on_audio</span><span class="p">)</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">engine</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">unsubscribe</span><span class="p">(</span><span class="s2">"sound_started"</span><span class="p">,</span> <span class="n">on_audio</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Events include sound started/finished/stopped and music started/finished/
+stopped/paused/resumed. Finish events are polled from the engine loop.
+Callbacks run synchronously; callback exceptions propagate to the caller.</p>
+<h2 id="showcase-and-included-assets">Showcase and included assets<a class="headerlink" href="#showcase-and-included-assets" title="Permanent link">&para;</a></h2>
+<p>Run the interactive showcase:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">python</span> <span class="n">examples</span><span class="p">\</span><span class="n">engine</span><span class="p">\</span><span class="n">audio_showcase</span><span class="p">.</span><span class="n">py</span>
+</span></code></pre></div>
+<p>Controls: <code>1</code> and <code>2</code> play effects, <code>3</code> plays a positional pulse, <code>T</code> transitions
+music with sequential fades, <code>F</code> fades music out/in, <code>M</code> mutes all audio, <code>G</code>
+mutes the effects group, and Up/Down changes master volume. Move the mouse to move the listener. The
+included WAV loops and effects were synthesized specifically for the showcase
+and are released under CC0 1.0; see
+<a href="../../examples/engine/audio_assets/LICENSE.txt"><code>examples/engine/audio_assets/LICENSE.txt</code></a>.</p>
+<p>For a headless backend diagnostic, use <code>star-engine audio-check</code>. Automated
+tests set <code>SDL_AUDIODRIVER=dummy</code>; no speakers or audio device are required.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.sections","navigation.top","navigation.instant","navigation.footer","search.highlight","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1134 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="STAR Language, STAR Engine and STAR Studio documentation">
+      
+      
+      
+        <link rel="canonical" href="https://example.invalid/star/engine/">
+      
+      
+      
+      
+        <link rel="prev" href="../language/stdlib/">
+      
+      
+        <link rel="next" href="././">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.4">
+    
+    
+      
+        <title>STAR Engine - STAR Technologies v1.0</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="STAR Technologies v1.0" class="md-header__button md-logo" aria-label="STAR Technologies v1.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            STAR Technologies v1.0
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              STAR Engine
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="STAR Technologies v1.0" class="md-nav__button md-logo" aria-label="STAR Technologies v1.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    STAR Technologies v1.0
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tutorials
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Language
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/stdlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Standard Library
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Engine
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Engine
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#run-a-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run a script
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Public package
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#engine-and-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Engine and settings
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scenes-and-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenes and objects
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transform-and-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Transform and components
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rendering" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rendering
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#input-and-assets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Input and assets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#particles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Particles
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#physics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Physics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audio" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audio
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Profiling
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="././" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Engine API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/star/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Scripting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Python Scripting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STAR Studio
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CLI Reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DOCUMENTATION_AUDIT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Documentation Audit
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BUILDING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Building and Exporting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LAUNCH_READINESS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting Guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#run-a-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run a script
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Public package
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#engine-and-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Engine and settings
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scenes-and-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenes and objects
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transform-and-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Transform and components
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rendering" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rendering
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#input-and-assets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Input and assets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#particles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Particles
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#physics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Physics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audio" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audio
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Profiling
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="star-engine">STAR Engine<a class="headerlink" href="#star-engine" title="Permanent link">&para;</a></h1>
+<p>STAR Engine is an optional Pygame CE/Pymunk 2D runtime. It preserves a clear
+separation between scenes, objects, components, input, assets, rendering,
+physics and audio.</p>
+<h2 id="run-a-script">Run a script<a class="headerlink" href="#run-a-script" title="Permanent link">&para;</a></h2>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">star-engine</span> <span class="n">run</span> <span class="n">MyGame</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">star-engine</span> <span class="n">run</span> <span class="n">examples</span><span class="p">\</span><span class="n">star_adventure</span><span class="p">\</span><span class="n">main</span><span class="p">.</span><span class="n">st</span>
+</span></code></pre></div>
+<h2 id="public-package">Public package<a class="headerlink" href="#public-package" title="Permanent link">&para;</a></h2>
+<p>Import engine types through <code>star_engine</code> or their implementation modules.
+The API includes scenes, game objects, transforms, components, sprites,
+cameras, animation, particles, physics, audio and profiling.</p>
+<p>See the existing graphics, physics, input/assets, particles and audio guides
+listed in <code>docs/STAR_ENGINE_ROADMAP.md</code>.</p>
+<h2 id="engine-and-settings">Engine and settings<a class="headerlink" href="#engine-and-settings" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">star_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">Engine</span><span class="p">,</span> <span class="n">EngineSettings</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">settings</span> <span class="o">=</span> <span class="n">EngineSettings</span><span class="p">(</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">width</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">height</span><span class="o">=</span><span class="mi">600</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">title</span><span class="o">=</span><span class="s2">"My Game"</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">target_fps</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">)</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">with</span> <span class="n">Engine</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">project_root</span><span class="o">=</span><span class="s2">"MyGame"</span><span class="p">)</span> <span class="k">as</span> <span class="n">engine</span><span class="p">:</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">engine</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">max_frames</span><span class="o">=</span><span class="mi">600</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>Engine(...)</code> creates a Pygame window, renderer, scene manager, input manager,
+asset manager, audio manager and scripting manager. Constructor parameters are
+<code>settings=None</code>, <code>project_root=None</code>, <code>asset_directory="assets"</code>,
+<code>script_max_steps=10000</code>, and <code>profiling=False</code>. Closed engines cannot run
+again. <code>run(update=None, draw=None, on_event=None, *, max_frames=None)</code> returns
+after window close or <code>max_frames</code>.</p>
+<h2 id="scenes-and-objects">Scenes and objects<a class="headerlink" href="#scenes-and-objects" title="Permanent link">&para;</a></h2>
+<p><code>SceneManager.create_scene(name)</code>, <code>get_scene(name)</code>, <code>load_scene(scene)</code>,
+<code>unload_scene(scene)</code>, <code>remove_scene(scene)</code>, <code>update(delta_time)</code> and
+<code>render(renderer)</code> are implemented.</p>
+<p><code>Scene.create_object(name=None, *, active=True, parent=None, layer="default",
+draw_priority=0)</code> creates a uniquely identified object. <code>get_object(identifier)</code>
+accepts name or UUID. <code>find_objects(name)</code>, <code>destroy_object(obj,
+recursive=False)</code>, <code>update(delta_time)</code> and <code>render(renderer)</code> are implemented.</p>
+<p><code>GameObject</code> exposes immutable <code>id</code>, mutable <code>name</code>, <code>active</code>,
+<code>active_in_hierarchy</code>, <code>layer</code>, <code>draw_priority</code>, <code>destroyed</code>, <code>parent</code>,
+<code>children</code>, <code>components</code>, <code>transform</code>, and <code>scene</code>.
+Use <code>add_component</code>, <code>get_component</code>, <code>get_components</code>, <code>remove_component</code>,
+<code>set_parent(parent, keep_world=True)</code>, <code>destroy(recursive=False)</code>.</p>
+<h2 id="transform-and-components">Transform and components<a class="headerlink" href="#transform-and-components" title="Permanent link">&para;</a></h2>
+<p><code>Transform</code> exposes local/world <code>position</code>, <code>rotation</code>, <code>scale</code>, with
+<code>translate</code>, <code>set_world_position</code>, <code>rotate</code>, <code>set_world_rotation</code>,
+<code>set_world_scale</code>, <code>transform_point</code>, <code>inverse_transform_point</code>,
+<code>look_at</code> and hierarchy-related properties where supported.</p>
+<p><code>Component</code> lifecycle is <code>on_create</code>, <code>on_start</code>, <code>on_update</code>,
+<code>on_render</code>, <code>on_scene_load</code>, <code>on_scene_unload</code>, and <code>on_destroy</code>.
+Components expose <code>enabled</code>, <code>game_object</code>, <code>started</code> and destroyed state.</p>
+<h2 id="rendering">Rendering<a class="headerlink" href="#rendering" title="Permanent link">&para;</a></h2>
+<p><code>Renderer(surface)</code> provides <code>clear</code>, <code>draw_image</code>, <code>draw_sprite</code>, <code>draw_rect</code>,
+<code>draw_outline_rect</code>, <code>draw_circle</code>, <code>draw_ellipse</code>, <code>draw_line</code>,
+<code>draw_polygon</code>, <code>draw_particles</code>, <code>world(camera)</code>, <code>screen_space(camera?)</code>,
+and <code>opacity(factor)</code>. Screen coordinate methods reject out-of-range values.</p>
+<p><code>Camera2D(position=(0,0), *, zoom=1.0, rotation=0.0, viewport=None,
+boundaries=None, follow_smoothing=0.0)</code> provides <code>position</code>, <code>zoom</code>,
+<code>rotation</code>, <code>viewport</code>, <code>boundaries</code>, <code>follow_smoothing</code>, <code>follow_target</code>,
+<code>move</code>, <code>follow</code>, <code>update</code>, <code>world_to_screen</code>, <code>screen_to_world</code>,
+<code>viewport_rect</code>, and <code>is_point_visible</code>.</p>
+<p><code>SpriteComponent(assets, image_path, *, visible=True, flip_x=False,
+flip_y=False, alpha=255, tint=None, origin=(0.5,0.5), anchor=(0.5,0.5),
+scale=(1,1), rotation=0.0, depth=0.0, opacity=1.0)</code> exposes <code>image</code>,
+<code>visible</code>, flipping, alpha, tint, origin, anchor, scale, rotation, depth,
+opacity, <code>fade_to</code>, and <code>world_bounds</code>.</p>
+<p><code>SpriteSheet(asset_manager, image_path, frame_width, frame_height)</code> extracts
+and caches frames; <code>AnimationClip(name, frame_indices, frame_duration=0.1,
+loop=True)</code>, <code>AnimationPlayer(sheet)</code>, and <code>AnimationComponent(player)</code>
+provide delta-time playback. Player controls include <code>add_clip</code>, <code>play</code>,
+<code>pause</code>, <code>resume</code>, <code>stop</code>, <code>reset</code>, <code>update</code>, and state properties.</p>
+<p><code>RenderLayer(identifier, order, *, visible=True, enabled=True, opacity=1.0)</code>
+provides stable active sorting and per-layer opacity.</p>
+<h2 id="input-and-assets">Input and assets<a class="headerlink" href="#input-and-assets" title="Permanent link">&para;</a></h2>
+<p><code>InputManager</code> exposes keyboard held/pressed/released queries, mouse position,
+button and wheel state, actions, listeners and <code>process_event</code>.
+<code>AssetManager(project_root, *, asset_directory="assets")</code> resolves only
+project-relative asset paths, caches Pygame surfaces, and provides
+<code>load_image</code>, <code>resolve_asset_path</code>, <code>unload</code>, <code>unload_all</code> and cache counts.</p>
+<h2 id="particles">Particles<a class="headerlink" href="#particles" title="Permanent link">&para;</a></h2>
+<p><code>ParticleConfig(...)</code> validates emission and transition configuration.
+<code>ParticleEmitter(config, *, position=(0,0), seed=None, system=None)</code> provides
+<code>start</code>, <code>stop</code>, <code>pause</code>, <code>resume</code>, <code>burst</code>, <code>destroy</code> and counts.
+<code>ParticleSystem(*, max_particles=5000, max_delta_time=0.1)</code> owns emitters,
+clears particles, updates and renders all particles and provides
+<code>add_emitter</code>, <code>burst</code>, <code>clear</code>, <code>particle_count</code>, <code>emitters</code> and <code>particles</code>.</p>
+<h2 id="physics">Physics<a class="headerlink" href="#physics" title="Permanent link">&para;</a></h2>
+<p><code>PhysicsWorld(scene, ...)</code> manages fixed-step Pymunk simulation, gravity,
+bounds, fixed-step stepping, body registration, collision subscriptions,
+query APIs and cleanup. <code>RigidBody2D(body_type=dynamic, *, mass=None,
+velocity=(0,0), angular_velocity=0, gravity_scale=1, damping=0,
+angular_damping=0, fixed_rotation=False, collision_filter=None)</code> provides
+position/velocity/rotation properties and force/impulse controls.</p>
+<p>Colliders: <code>BoxCollider(size, *, sensor=False, density=1.0, friction=0.5,
+restitution=0.0, collision_filter=None)</code>, <code>CircleCollider(radius, ...)</code>,
+<code>PolygonCollider(points, ...)</code>, <code>SegmentCollider(start, end, ...)</code>.
+<code>CollisionFilter(categories=..., mask=..., group=0)</code>,
+<code>PhysicsHit</code> and <code>CollisionEvent</code> are the validated query/event values.</p>
+<h2 id="audio">Audio<a class="headerlink" href="#audio" title="Permanent link">&para;</a></h2>
+<p><code>AudioManager(asset_manager, settings=None)</code> initializes/shuts down the Pygame
+mixer and owns cached sounds and streaming music. <code>Sound</code>,
+<code>Music</code>, <code>AudioChannel</code>, <code>AudioGroup</code>, <code>AudioSource</code>, and <code>AudioListener</code>
+provide playback, volume, fade, priority/group and positional controls.
+Audio methods raise <code>AudioError</code> for mixer/device/resource failures.</p>
+<h2 id="profiling">Profiling<a class="headerlink" href="#profiling" title="Permanent link">&para;</a></h2>
+<p><code>EngineProfiler(enabled=False, spike_threshold_ms=20.0)</code> is opt-in. It provides
+<code>begin_frame</code>, <code>end_frame</code>, <code>measure(name)</code>, <code>statistics</code>,
+<code>memory_snapshot</code>, <code>start_tracing</code>, <code>stop_tracing</code> and <code>reset</code>.
+<code>Engine(..., profiling=True)</code> attaches the profiler.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../language/stdlib/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Standard Library">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Standard Library
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="././" class="md-footer__link md-footer__link--next" aria-label="Next: Engine API">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Engine API
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.sections","navigation.top","navigation.instant","navigation.footer","search.highlight","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

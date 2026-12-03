@@ -1,0 +1,4519 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STAR Studio Feedback</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --shell: #0c0d0e;
+      --panel: #141516;
+      --panel-raised: #1b1c1e;
+      --edge: #303235;
+      --text: #f0f0f0;
+      --muted: #999b9e;
+      --accent: #f5f5f5;
+      --branch-line: #55585c;
+      --branch-active: #f5f5f5;
+      font: 13px "Segoe UI", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--shell);
+      color: var(--text);
+    }
+
+    .studio {
+      display: grid;
+      grid-template-rows: 34px minmax(0, 1fr);
+      width: 100%;
+      height: 100%;
+    }
+
+    .topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px;
+      border-bottom: 1px solid #090a0b;
+      background: #222426;
+      user-select: none;
+    }
+
+    .brand {
+      color: var(--accent);
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      margin-right: 8px;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #bfc0c2;
+    }
+
+    button {
+      color: inherit;
+      font: inherit;
+    }
+
+    .menu-button,
+    .tool-button,
+    .tab {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .menu-button {
+      padding: 5px 3px;
+      background: transparent;
+      color: #bfc0c2;
+    }
+
+    .menu-button:hover,
+    .menu-button[aria-expanded="true"] {
+      color: #fff;
+    }
+
+    .menu-popup {
+      position: absolute;
+      z-index: 5;
+      top: 31px;
+      left: 112px;
+      display: none;
+      min-width: 180px;
+      padding: 4px;
+      border: 1px solid var(--edge);
+      background: #222426;
+      box-shadow: 0 8px 24px #0008;
+    }
+
+    .menu-popup.open {
+      display: grid;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 7px 10px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .menu-item:hover {
+      background: #292a2c;
+    }
+
+    .menu-shortcut,
+    .tool-shortcut {
+      color: #85888b;
+      font: 10px "Segoe UI", Arial, sans-serif;
+    }
+
+    .icon {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vertical-align: middle;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .tool-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 7px;
+      min-width: 25px;
+      height: 24px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .tool-button .icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    .icon-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+    }
+
+    .top-action-label {
+      font-size: 11px;
+    }
+
+    .tool-button:hover,
+    .tool-button.active {
+      border-color: #55585c;
+      background: #292a2c;
+      color: var(--accent);
+    }
+
+    .tool-button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(175px, 245px) minmax(350px, 1fr) minmax(220px, 320px);
+      grid-template-rows: minmax(220px, 1fr) minmax(160px, 0.62fr);
+      gap: 5px;
+      padding: 5px;
+      min-height: 0;
+      min-width: 0;
+    }
+
+    .panel {
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      border: 1px solid #090a0b;
+      border-radius: 2px;
+      background: #1c1d1f;
+      box-shadow: none;
+    }
+
+    .inspector {
+      grid-column: 3;
+      grid-row: 1 / 3;
+    }
+
+    .center {
+      grid-column: 2;
+      grid-row: 1;
+      display: grid;
+      grid-template-rows: 34px 30px minmax(0, 1fr);
+      min-width: 0;
+      background: var(--shell);
+    }
+
+    .hierarchy {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .bottom {
+      grid-column: 1 / 3;
+      grid-row: 2;
+      background: #1c1d1f;
+    }
+
+    .panel-title,
+    .tabs {
+      display: flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--edge);
+      background: transparent;
+      color: #c9cacc;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .component-menu-note {
+      padding: 6px 8px;
+      border-bottom: 1px solid #3a3c40;
+      color: #888c90;
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .panel-title {
+      justify-content: space-between;
+    }
+
+    .panel-title-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .panel-icon-button {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .panel-icon-button:hover {
+      border-color: #55585c;
+      background: #292a2c;
+      color: #fff;
+    }
+
+    .panel > .panel-title,
+    .bottom > .bottom-header {
+      margin: 0;
+      padding: 0 9px;
+      border: 0;
+      border-bottom: 1px solid #090a0b;
+      border-radius: 0;
+      background: #252628;
+    }
+
+    .bottom-header {
+      display: flex;
+      align-items: center;
+      height: 34px;
+    }
+
+    .bottom-header .tabs {
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .tabs {
+      gap: 18px;
+    }
+
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+      padding: 0 12px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      letter-spacing: 0;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .tab:hover {
+      color: var(--text);
+    }
+
+    .center-tabs {
+      gap: 0;
+      padding: 0;
+    }
+
+    .center-tabs .tab {
+      padding: 0 16px;
+    }
+
+    .tab-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .scene-tools {
+      gap: 2px;
+      padding: 0 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .scene-tools .tab {
+      gap: 6px;
+      padding: 0 9px;
+      text-transform: none;
+    }
+
+    .scene-tools .tab .icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    .scene-tools .tool-shortcut {
+      margin-left: 2px;
+    }
+
+    .viewport-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      flex: 0 0 auto;
+      margin-left: auto;
+      padding-left: 4px;
+      border-left: 1px solid var(--edge);
+    }
+
+    .viewport-control {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 22px;
+      height: 25px;
+      padding: 0 3px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .viewport-control .icon {
+      width: 13px;
+      height: 13px;
+    }
+
+    .viewport-control:hover,
+    .viewport-control[aria-pressed="true"] {
+      border-color: #55585c;
+      background: #292a2c;
+      color: #fff;
+    }
+
+    .zoom-readout {
+      min-width: 42px;
+      color: #c9cacc;
+      font-size: 10px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    #scene-status {
+      padding: 0 8px;
+      color: var(--muted);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .scene-area {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      min-width: 0;
+      margin: 10px;
+      border: 1px solid #303235;
+      border-radius: 9px;
+      background: #18191b;
+      color: #55585c;
+      font-size: 12px;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .scene-area.dragging {
+      cursor: grabbing;
+    }
+
+    .scene-world {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    .scene-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(#222426 1px, transparent 1px),
+        linear-gradient(90deg, #222426 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .scene-world.grid-hidden .scene-grid {
+      display: none;
+    }
+
+    .scene-area.game-view {
+      background: radial-gradient(ellipse at 50% 70%, #292a2c, #111213 68%);
+      cursor: default;
+    }
+
+    .scene-area.game-view .scene-grid,
+    .scene-area.game-view .transform-gizmo {
+      display: none;
+    }
+
+    .camera-frame {
+      position: absolute;
+      z-index: 2;
+      border: 1px solid #45d6f2;
+      background: #45d6f20a;
+      box-shadow: 0 0 0 1px #0e141780, 0 0 16px #45d6f233;
+      pointer-events: none;
+    }
+
+    .camera-frame::before,
+    .camera-frame::after {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-color: #45d6f2;
+      border-style: solid;
+      content: "";
+    }
+
+    .camera-frame::before {
+      top: -1px;
+      left: -1px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .camera-frame::after {
+      right: -1px;
+      bottom: -1px;
+      border-width: 0 2px 2px 0;
+    }
+
+    .camera-frame-label {
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      color: #63def5;
+      font: 9px "Segoe UI", Arial, sans-serif;
+      text-shadow: 0 1px 3px #000;
+    }
+
+    .scene-area.game-view .scene-node[data-camera="true"] {
+      display: none;
+    }
+
+    .game-camera-badge {
+      position: absolute;
+      z-index: 4;
+      top: 8px;
+      left: 8px;
+      padding: 5px 8px;
+      border: 1px solid #45d6f266;
+      border-radius: 4px;
+      background: #10191ddd;
+      color: #73e5f7;
+      font-size: 10px;
+      pointer-events: none;
+    }
+
+    .scene-node {
+      position: absolute;
+      z-index: 1;
+      width: 34px;
+      height: 34px;
+      transform: translate(-50%, -50%);
+    }
+
+    .scene-object {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid #85888b;
+      border-radius: 4px;
+      background: #303234;
+      color: #f0f0f0;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .scene-object.text-renderer {
+      width: max-content;
+      min-width: 34px;
+      max-width: 180px;
+      height: auto;
+      min-height: 26px;
+      padding: 4px 8px;
+      border-color: transparent;
+      background: #17191bd9;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .scene-node.selected .scene-object {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .scene-area[data-tool="select"] .scene-object {
+      cursor: pointer;
+    }
+
+    .transform-gizmo {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .gizmo-axis {
+      position: absolute;
+      display: block;
+      padding: 0;
+      border: 0;
+      background: #d7d8da;
+      cursor: grab;
+      pointer-events: auto;
+    }
+
+    .gizmo-axis-x {
+      top: -1px;
+      left: 0;
+      width: 72px;
+      height: 2px;
+      background: #ff6268;
+    }
+
+    .gizmo-axis-y {
+      top: -72px;
+      left: -1px;
+      width: 2px;
+      height: 72px;
+      background: #65e58d;
+    }
+
+    .gizmo-axis-x::after,
+    .gizmo-axis-y::after {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border: 2px solid #f5f5f5;
+      border-radius: 2px;
+      background: #303234;
+      content: "";
+    }
+
+    .gizmo-axis-x::after {
+      top: 50%;
+      right: -4px;
+      transform: translateY(-50%);
+    }
+
+    .gizmo-axis-y::after {
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .gizmo-axis-x::after {
+      border-color: #ff6268;
+    }
+
+    .gizmo-axis-y::after {
+      border-color: #65e58d;
+    }
+
+    .gizmo-axis-x::before,
+    .gizmo-axis-y::before {
+      position: absolute;
+      color: #fff;
+      font: 700 9px "Segoe UI", Arial, sans-serif;
+      text-shadow: 0 1px 3px #000;
+    }
+
+    .gizmo-axis-x::before {
+      top: -12px;
+      right: -3px;
+      content: "X";
+    }
+
+    .gizmo-axis-y::before {
+      top: -4px;
+      left: 5px;
+      content: "Y";
+    }
+
+    .gizmo-rotate-ring {
+      position: absolute;
+      top: -39px;
+      left: -39px;
+      width: 78px;
+      height: 78px;
+      border: 1px solid #ffd166;
+      border-radius: 50%;
+      background: #ffffff08;
+      cursor: grab;
+      pointer-events: auto;
+    }
+
+    .gizmo-rotate-ring::after {
+      position: absolute;
+      top: -4px;
+      left: calc(50% - 4px);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffd166;
+      content: "";
+    }
+
+    .gizmo-scale-handle {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border: 2px solid #f5f5f5;
+      border-radius: 2px;
+      background: #4aa3ff;
+      cursor: nwse-resize;
+      pointer-events: auto;
+    }
+
+    .gizmo-scale-handle.top-left {
+      top: -34px;
+      left: -34px;
+    }
+
+    .gizmo-scale-handle.top-right {
+      top: -34px;
+      left: 22px;
+    }
+
+    .gizmo-scale-handle.bottom-left {
+      top: 22px;
+      left: -34px;
+    }
+
+    .gizmo-scale-handle.bottom-right {
+      top: 22px;
+      left: 22px;
+    }
+
+    .scene-caption {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      pointer-events: none;
+    }
+
+    .placeholder {
+      padding: 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--accent);
+    }
+
+    .hierarchy-content {
+      height: calc(100% - 46px);
+      overflow: auto;
+      padding: 8px 10px 12px;
+      scrollbar-color: #55585c #171819;
+      scrollbar-width: thin;
+    }
+
+    .project-tree::-webkit-scrollbar,
+    .hierarchy-content::-webkit-scrollbar,
+    .inspector-content::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+
+    .project-tree::-webkit-scrollbar-track,
+    .hierarchy-content::-webkit-scrollbar-track,
+    .inspector-content::-webkit-scrollbar-track {
+      border-radius: 6px;
+      background: #171819;
+    }
+
+    .project-tree::-webkit-scrollbar-thumb,
+    .hierarchy-content::-webkit-scrollbar-thumb,
+    .inspector-content::-webkit-scrollbar-thumb {
+      border: 2px solid #171819;
+      border-radius: 6px;
+      background: #55585c;
+    }
+
+    .project-tree::-webkit-scrollbar-thumb:hover,
+    .hierarchy-content::-webkit-scrollbar-thumb:hover,
+    .inspector-content::-webkit-scrollbar-thumb:hover {
+      background: #777a7e;
+    }
+
+    .hierarchy-object {
+      position: relative;
+    }
+
+    .hierarchy-object-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+      height: 30px;
+      padding: 0 6px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: #bfc0c2;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .hierarchy-object-row:hover {
+      color: #fff;
+      background: #242527;
+    }
+
+    .hierarchy-object-row.selected {
+      color: #fff;
+      background: #292a2c;
+    }
+
+    .hierarchy-object-row .chevron {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      color: var(--muted);
+      transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .hierarchy-chevron.empty {
+      visibility: hidden;
+    }
+
+    .hierarchy-chevron {
+      flex: 0 0 18px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .hierarchy-chevron:hover {
+      color: #fff;
+    }
+
+    .hierarchy-object-select {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .hierarchy-object.collapsed > .hierarchy-object-row .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .hierarchy-object-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      color: #aeb0b3;
+    }
+
+    .hierarchy-object-name {
+      overflow: hidden;
+      flex: 1;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hierarchy-row-actions {
+      display: none;
+      align-items: center;
+    }
+
+    .hierarchy-object-row:hover .hierarchy-row-actions,
+    .hierarchy-object-row.selected .hierarchy-row-actions {
+      display: flex;
+    }
+
+    .hierarchy-row-action {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 0;
+      border-radius: 3px;
+      background: transparent;
+      color: #bfc0c2;
+      cursor: pointer;
+    }
+
+    .hierarchy-row-action:hover {
+      background: #414346;
+      color: #fff;
+    }
+
+    .hierarchy-children {
+      position: relative;
+      margin-left: 15px;
+      padding-left: 11px;
+      border-left: 1px solid #44484c;
+    }
+
+    .hierarchy-root-list {
+      margin-left: 5px;
+      padding-left: 12px;
+    }
+
+    .hierarchy-children > .hierarchy-object::before {
+      position: absolute;
+      top: 15px;
+      left: -12px;
+      width: 9px;
+      border-top: 1px solid #44484c;
+      content: "";
+    }
+
+    .hierarchy-root-list > .hierarchy-object::before {
+      left: -13px;
+    }
+
+    .hierarchy-object > .branch-fold {
+      padding-top: 2px;
+    }
+
+    .hierarchy-object.collapsed > .branch-fold {
+      grid-template-rows: 0fr;
+    }
+
+    .branch-group {
+      --branch-row: 34px;
+      position: relative;
+    }
+
+    .branch-heading {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 34px;
+      padding: 0 7px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: #f0f0f0;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .branch-heading:hover {
+      background: #242527;
+    }
+
+    .branch-heading .chevron {
+      display: inline-block;
+      width: 22px;
+      color: var(--muted);
+      transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .branch-group.collapsed .branch-heading .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .branch-fold {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 300ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .branch-group.collapsed .branch-fold {
+      grid-template-rows: 0fr;
+    }
+
+    .branch-fold-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .branch-list {
+      position: relative;
+      display: grid;
+      padding: 2px 0 4px 23px;
+    }
+
+    .branch-lines {
+      position: absolute;
+      top: 2px;
+      left: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .branch-base,
+    .branch-reach {
+      fill: none;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .branch-base {
+      stroke: var(--branch-line);
+    }
+
+    .branch-reach {
+      stroke: var(--branch-active);
+      transition: stroke-dashoffset 420ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    @keyframes branch-line-draw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes branch-marker-travel {
+      to {
+        transform: translateY(var(--marker-offset));
+        opacity: 1;
+      }
+    }
+
+    .branch-marker {
+      fill: var(--branch-active);
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .branch-marker.visible {
+      opacity: 1;
+    }
+
+    .branch-item {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      height: var(--branch-row);
+      padding: 0 8px 0 10px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: #bfc0c2;
+      font: inherit;
+      text-align: left;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 180ms ease, background 180ms ease;
+    }
+
+    .branch-item:hover {
+      color: #fff;
+    }
+
+    .branch-item.active {
+      background: #292a2c;
+      color: #fff;
+    }
+
+    .branch-item-icon {
+      width: 16px;
+      color: #aeb0b3;
+      text-align: center;
+    }
+
+    .inspector-field {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .inspector-field input[type="text"],
+    .inspector-field input[type="number"] {
+      width: 100%;
+      min-width: 0;
+      padding: 5px 6px;
+      border: 1px solid #303235;
+      border-radius: 4px;
+      outline: none;
+      background: #141516;
+      color: var(--text);
+    }
+
+    .inspector-field input:focus {
+      border-color: #a7aaad;
+    }
+
+    .inspector-content {
+      height: calc(100% - 46px);
+      overflow: auto;
+      padding-bottom: 12px;
+      scrollbar-color: #55585c #171819;
+      scrollbar-width: thin;
+    }
+
+    .component-list {
+      display: grid;
+      gap: 6px;
+      padding: 8px 10px;
+    }
+
+    .component-card {
+      overflow: hidden;
+      border: 1px solid #303235;
+      border-radius: 5px;
+      background: #191a1c;
+    }
+
+    .component-card.disabled {
+      opacity: 0.62;
+    }
+
+    .component-card-heading {
+      display: flex;
+      align-items: center;
+      min-height: 31px;
+      padding: 0 4px 0 8px;
+      background: #222426;
+      color: #d7d8da;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .component-fold-button {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 1;
+      min-width: 0;
+      min-height: 30px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .component-fold-chevron {
+      color: #85888b;
+      font-size: 10px;
+      transition: transform 160ms ease;
+    }
+
+    .component-card.collapsed .component-fold-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .component-enabled {
+      width: 14px;
+      height: 14px;
+      margin: 0 4px 0 2px;
+      accent-color: #9daebf;
+      cursor: pointer;
+    }
+
+    .component-remove {
+      width: 22px;
+      height: 24px;
+      border: 0;
+      border-radius: 3px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .component-remove:hover,
+    .component-remove:focus-visible {
+      background: #3a3c40;
+      color: #fff;
+    }
+
+    .component-card-body {
+      padding: 5px 0 7px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .component-card.collapsed .component-card-body {
+      display: none;
+    }
+
+    .component-field {
+      display: grid;
+      grid-template-columns: minmax(75px, 0.8fr) minmax(0, 1.2fr);
+      align-items: center;
+      gap: 8px;
+      min-height: 29px;
+      padding: 3px 9px;
+      color: #aeb0b3;
+      font-size: 11px;
+    }
+
+    .component-field > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .component-field input[type="text"],
+    .component-field input[type="number"],
+    .component-field select {
+      width: 100%;
+      min-width: 0;
+      height: 24px;
+      padding: 2px 6px;
+      border: 1px solid #35373a;
+      border-radius: 3px;
+      outline: none;
+      background: #131415;
+      color: #e4e5e6;
+      font: 11px "Segoe UI", Arial, sans-serif;
+    }
+
+    .component-field input[type="color"] {
+      width: 100%;
+      height: 24px;
+      padding: 2px;
+      border: 1px solid #35373a;
+      border-radius: 3px;
+      background: #131415;
+      cursor: pointer;
+    }
+
+    .component-field input:focus,
+    .component-field select:focus {
+      border-color: #8998a7;
+    }
+
+    .component-field input[type="checkbox"] {
+      justify-self: start;
+      accent-color: #9daebf;
+    }
+
+    .component-vector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    .component-vector input {
+      min-width: 0;
+    }
+
+    .component-card.disabled .component-card-body {
+      opacity: 0.48;
+    }
+
+    .component-note {
+      margin: 0;
+      padding: 8px 10px;
+      color: #999da1;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .component-option:disabled {
+      color: #7d8083;
+      cursor: default;
+    }
+
+    .add-component-wrap {
+      position: relative;
+      padding: 4px 10px 10px;
+    }
+
+    .add-component-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      height: 30px;
+      border: 1px dashed #55585c;
+      border-radius: 4px;
+      background: transparent;
+      color: #c9cacc;
+      cursor: pointer;
+    }
+
+    .add-component-button:hover {
+      border-color: #a7aaad;
+      background: #222426;
+      color: #fff;
+    }
+
+    .component-menu {
+      position: absolute;
+      z-index: 4;
+      right: 10px;
+      bottom: 42px;
+      left: 10px;
+      display: none;
+      max-height: min(60vh, 420px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 4px;
+      border: 1px solid var(--edge);
+      border-radius: 5px;
+      background: #222426;
+      box-shadow: 0 8px 24px #0008;
+    }
+
+    .component-menu.open {
+      display: grid;
+    }
+
+    .component-menu-category {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      min-height: 31px;
+      padding: 0 7px;
+      border: 0;
+      border-radius: 3px;
+      background: #222426;
+      color: #92969a;
+      font: 700 10px "Segoe UI", Arial, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .component-menu-category:hover {
+      color: #e4e6e8;
+      background: #2a2c2e;
+    }
+
+    .component-category-chevron {
+      display: inline-block;
+      color: #8d9297;
+      font-size: 11px;
+      transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .component-menu-group.collapsed .component-category-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .component-menu-fold {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 300ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .component-menu-group.collapsed .component-menu-fold {
+      grid-template-rows: 0fr;
+    }
+
+    .component-menu-fold-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .component-menu-items {
+      display: grid;
+      gap: 2px;
+      padding: 3px 0 5px 14px;
+    }
+
+    .component-menu-search {
+      position: sticky;
+      z-index: 1;
+      top: 0;
+      width: 100%;
+      height: 29px;
+      padding: 4px 8px;
+      border: 1px solid #3a3c40;
+      border-radius: 3px;
+      outline: none;
+      background: #161719;
+      color: #e1e3e5;
+      font: 11px "Segoe UI", Arial, sans-serif;
+    }
+
+    .component-menu-search:focus {
+      border-color: #8998a7;
+    }
+
+    .component-menu-empty {
+      padding: 9px 8px;
+      color: #92969a;
+      font-size: 10px;
+    }
+
+    .component-icon {
+      display: inline-grid;
+      flex: 0 0 18px;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+    }
+
+    .component-icon svg {
+      display: block;
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.7;
+    }
+
+    .component-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 8px;
+      border: 0;
+      border-radius: 3px;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .component-option > span:nth-child(2) {
+      flex: 1;
+    }
+
+    .component-option-state {
+      color: #777d82;
+      font-size: 9px;
+      text-align: right;
+    }
+
+    .component-option:disabled {
+      color: #72767a;
+      cursor: not-allowed;
+    }
+
+    .component-option:hover {
+      background: #303234;
+    }
+
+    .component-option.create-custom {
+      margin-top: 4px;
+      border-top: 1px solid #3a3c40;
+      color: #e2e4e6;
+      font-weight: 600;
+    }
+
+    .custom-component-dialog {
+      width: min(680px, calc(100vw - 28px));
+      max-width: 680px;
+      max-height: min(86vh, 760px);
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid #484b4f;
+      border-radius: 5px;
+      background: #1c1d1f;
+      color: var(--text);
+      box-shadow: 0 18px 60px #000b;
+    }
+
+    .custom-component-dialog::backdrop {
+      background: #0009;
+      backdrop-filter: blur(2px);
+    }
+
+    .custom-dialog-layout {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      max-height: inherit;
+    }
+
+    .custom-dialog-header,
+    .custom-dialog-footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #303235;
+      background: #252628;
+    }
+
+    .custom-dialog-header h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .custom-dialog-header p {
+      margin: 3px 0 0;
+      color: #999b9e;
+      font-size: 11px;
+    }
+
+    .custom-dialog-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 0.9fr);
+      gap: 14px;
+      min-height: 0;
+      overflow: auto;
+      padding: 14px 16px;
+    }
+
+    .custom-form {
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .custom-form label,
+    .custom-field-row label {
+      display: grid;
+      gap: 5px;
+      color: #bfc0c2;
+      font-size: 11px;
+    }
+
+    .custom-form input[type="text"],
+    .custom-field-row input[type="text"],
+    .custom-field-row input[type="number"],
+    .custom-field-row select {
+      width: 100%;
+      min-width: 0;
+      height: 29px;
+      padding: 4px 7px;
+      border: 1px solid #3a3c40;
+      border-radius: 3px;
+      outline: none;
+      background: #111213;
+      color: var(--text);
+      font: 12px "Segoe UI", Arial, sans-serif;
+    }
+
+    .custom-form input:focus,
+    .custom-field-row input:focus,
+    .custom-field-row select:focus {
+      border-color: #8998a7;
+    }
+
+    .custom-field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      color: #d7d8da;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .custom-fields {
+      display: grid;
+      gap: 6px;
+    }
+
+    .custom-field-row {
+      display: grid;
+      grid-template-columns: minmax(75px, 1fr) 92px minmax(62px, 0.8fr) 24px;
+      align-items: end;
+      gap: 6px;
+      padding: 7px;
+      border: 1px solid #303235;
+      border-radius: 3px;
+      background: #202123;
+    }
+
+    .custom-field-row input[type="checkbox"] {
+      justify-self: start;
+      height: 29px;
+      margin: 0;
+      accent-color: #9daebf;
+    }
+
+    .custom-field-row input[type="color"] {
+      width: 100%;
+      height: 29px;
+      padding: 2px;
+      border: 1px solid #3a3c40;
+      border-radius: 3px;
+      background: #111213;
+    }
+
+    .custom-field-row .vector-default {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+
+    .custom-field-remove {
+      width: 24px;
+      height: 29px;
+      border: 0;
+      border-radius: 3px;
+      background: transparent;
+      color: #999b9e;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .custom-field-remove:hover {
+      background: #383a3d;
+      color: #fff;
+    }
+
+    .custom-add-field,
+    .custom-dialog-button {
+      min-height: 29px;
+      padding: 0 10px;
+      border: 1px solid #43464a;
+      border-radius: 3px;
+      background: #2a2b2d;
+      color: #e1e2e3;
+      font: 11px "Segoe UI", Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .custom-add-field:hover,
+    .custom-dialog-button:hover {
+      background: #36383b;
+      color: #fff;
+    }
+
+    .custom-dialog-button.primary {
+      border-color: #778391;
+      background: #3a4652;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .custom-dialog-button.primary:hover {
+      background: #465564;
+    }
+
+    .custom-dialog-button.cancel {
+      margin-left: auto;
+    }
+
+    .custom-preview {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      border: 1px solid #303235;
+      border-radius: 3px;
+      background: #111213;
+    }
+
+    .custom-preview-title {
+      padding: 8px 9px;
+      border-bottom: 1px solid #303235;
+      color: #aeb0b3;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .custom-preview code {
+      flex: 1;
+      min-height: 200px;
+      overflow: auto;
+      padding: 10px;
+      color: #d7d8da;
+      font: 10px/1.5 Consolas, monospace;
+      white-space: pre;
+      tab-size: 4;
+    }
+
+    .custom-dialog-note {
+      padding: 8px 10px;
+      border-top: 1px solid #303235;
+      color: #929599;
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .custom-dialog-note code {
+      display: inline;
+      min-height: 0;
+      overflow: visible;
+      padding: 0;
+      color: #d7d8da;
+      font: 10px Consolas, monospace;
+    }
+
+    .custom-dialog-error {
+      min-height: 14px;
+      color: #f0b4b4;
+      font-size: 11px;
+    }
+
+    @media (max-width: 620px) {
+      .custom-dialog-body {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .custom-preview code {
+        min-height: 130px;
+      }
+    }
+
+    .vector-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .component-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-top: 1px solid var(--edge);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .project-tree {
+      display: block;
+      height: calc(100% - 34px);
+      overflow: auto;
+      padding: 8px 12px;
+      color: #bfc0c2;
+      font-size: 12px;
+      position: relative;
+      transition: background 160ms ease, outline-color 160ms ease;
+    }
+
+    .project-tree.drag-over {
+      outline: 1px dashed #c9cacc;
+      outline-offset: -6px;
+      background: #ffffff08;
+    }
+
+    .project-tree.console-root {
+      padding: 0;
+    }
+
+    .project-browser {
+      display: grid;
+      grid-template-columns: minmax(125px, 185px) minmax(0, 1fr);
+      height: calc(100% - 34px);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .project-sidebar {
+      min-height: 0;
+      overflow: auto;
+      padding: 8px 6px;
+      border-right: 1px solid #090a0b;
+      color: #bfc0c2;
+      scrollbar-color: #55585c #171819;
+      scrollbar-width: thin;
+    }
+
+    .project-sidebar-label {
+      padding: 7px 8px 4px;
+      color: #818488;
+      font-size: 9px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .project-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      height: 25px;
+      padding: 0 7px;
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
+      color: #bfc0c2;
+      font-size: 11px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .project-nav-item:hover,
+    .project-nav-item.active {
+      background: #37393c;
+      color: #fff;
+    }
+
+    .project-nav-item .project-file-icon {
+      width: 13px;
+      flex: 0 0 13px;
+    }
+
+    .asset-area {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .asset-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 29px;
+      padding: 0 10px;
+      border-bottom: 1px solid #090a0b;
+      background: #202123;
+      color: #c9cacc;
+      font-size: 10px;
+    }
+
+    .asset-breadcrumb button {
+      padding: 2px 3px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .asset-breadcrumb button:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+      align-content: start;
+      gap: 5px;
+      min-height: 0;
+      flex: 1;
+      overflow: auto;
+      padding: 9px;
+      scrollbar-color: #55585c #171819;
+      scrollbar-width: thin;
+    }
+
+    .asset-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 5px;
+      min-width: 0;
+      min-height: 82px;
+      padding: 7px 4px 5px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      background: transparent;
+      color: #c9cacc;
+      cursor: pointer;
+    }
+
+    .asset-card:hover {
+      border-color: #3a3c40;
+      background: #292a2c;
+    }
+
+    .asset-card.selected {
+      border-color: #596675;
+      background: #35414d;
+      color: #fff;
+    }
+
+    .asset-card-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 42px;
+      color: #aeb8c2;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .asset-card-icon.folder {
+      color: #8d9ba7;
+      filter: drop-shadow(0 2px 1px #0008);
+    }
+
+    .asset-card-name {
+      max-width: 100%;
+      overflow: hidden;
+      font-size: 9px;
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .asset-card-meta {
+      color: #85888b;
+      font-size: 8px;
+    }
+
+    .project-drop-hint {
+      grid-column: 1 / -1;
+      align-self: start;
+      margin: 6px;
+      padding: 10px;
+      border: 1px dashed #414346;
+      border-radius: 2px;
+      color: #85888b;
+      font-size: 10px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .bottom-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: auto;
+    }
+
+    .bottom-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 25px;
+      padding: 0 8px;
+      border: 1px solid #3a3c40;
+      border-radius: 4px;
+      background: #242527;
+      color: #d7d8da;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .bottom-action:hover:not(:disabled) {
+      background: #303235;
+      color: #fff;
+    }
+
+    .bottom-action[hidden] {
+      display: none;
+    }
+
+    .bottom-action:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .bottom-action .icon {
+      width: 13px;
+      height: 13px;
+    }
+
+    .project-root {
+      width: 100%;
+    }
+
+    .project-file-icon {
+      width: 16px;
+      color: #aeb0b3;
+      text-align: center;
+    }
+
+    .console-output {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      color: #d0d1d2;
+      font: 12px Consolas, monospace;
+    }
+
+    .console-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 5px 12px;
+      border-bottom: 1px solid #292b2e;
+    }
+
+    .console-filters {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .console-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 24px;
+      padding: 0 7px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      color: #999b9e;
+      font: 10px "Segoe UI", Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .console-filter:hover,
+    .console-filter.active {
+      border-color: #414346;
+      background: #242527;
+      color: #f0f0f0;
+    }
+
+    .console-count {
+      color: #777a7e;
+      font: 10px Consolas, monospace;
+    }
+
+    .console-search {
+      width: min(220px, 28vw);
+      height: 24px;
+      margin-left: auto;
+      padding: 0 8px;
+      border: 1px solid #303235;
+      border-radius: 4px;
+      outline: none;
+      background: #141516;
+      color: var(--text);
+      font: 11px "Segoe UI", Arial, sans-serif;
+    }
+
+    .console-search:focus {
+      border-color: #777a7e;
+    }
+
+    .console-clear {
+      width: 26px;
+      padding: 0;
+    }
+
+    .console-entries {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      padding: 5px 0;
+      scrollbar-color: #55585c #171819;
+      scrollbar-width: thin;
+    }
+
+    .console-entry {
+      display: grid;
+      grid-template-columns: 58px 62px minmax(0, 1fr);
+      align-items: baseline;
+      gap: 7px;
+      min-height: 25px;
+      padding: 5px 12px;
+      border-bottom: 1px solid #ffffff08;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .console-entry:hover {
+      background: #ffffff08;
+    }
+
+    .console-time {
+      color: #66696d;
+      font-size: 10px;
+    }
+
+    .console-level {
+      color: #bfc0c2;
+      font: 600 9px "Segoe UI", Arial, sans-serif;
+      letter-spacing: 0.07em;
+    }
+
+    .console-entry.warning .console-level {
+      color: #d7d8da;
+    }
+
+    .console-entry.error .console-level {
+      color: #fff;
+    }
+
+    .console-message {
+      color: #c9cacc;
+    }
+
+    .console-empty {
+      padding: 18px 12px;
+      color: #777a7e;
+      font: 11px "Segoe UI", Arial, sans-serif;
+      text-align: center;
+    }
+
+    .console-empty[hidden] {
+      display: none;
+    }
+
+    .console-output .error {
+      color: #f0f0f0;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 8;
+      right: 16px;
+      bottom: 16px;
+      display: none;
+      max-width: min(460px, calc(100vw - 32px));
+      padding: 9px 13px;
+      border: 1px solid var(--edge);
+      border-radius: 3px;
+      background: #222426;
+      color: var(--text);
+      line-height: 1.5;
+      box-shadow: 0 5px 20px #0008;
+    }
+
+    .toast.visible {
+      display: block;
+    }
+
+    @media (max-width: 760px) {
+      .workspace {
+        grid-template-columns: 150px minmax(220px, 1fr) 175px;
+        grid-template-rows: minmax(200px, 1fr) minmax(145px, 0.62fr);
+      }
+
+      .topbar {
+        gap: 7px;
+        padding: 0 6px;
+      }
+
+      .menu {
+        gap: 6px;
+      }
+
+      .brand {
+        margin-right: 0;
+        font-size: 11px;
+      }
+
+      .menu-button {
+        padding: 5px 1px;
+        font-size: 11px;
+      }
+
+      .scene-tools .tab {
+        padding: 0 5px;
+      }
+
+      .top-action-label {
+        display: none;
+      }
+
+      .scene-tools .tool-shortcut,
+      #scene-status {
+        display: none;
+      }
+
+      .viewport-control#zoom-fit,
+      .viewport-control#frame-active-camera {
+        display: none;
+      }
+
+      .viewport-control {
+        min-width: 19px;
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .toolbar {
+        left: auto;
+        right: 6px;
+        transform: none;
+      }
+
+      .scene-tools [data-tool] > span:not(.icon-slot),
+      .scene-tools .tool-shortcut {
+        display: none;
+      }
+
+      .scene-tools [data-tool] {
+        flex: 0 0 29px;
+        justify-content: center;
+        padding: 0;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .workspace {
+        grid-template-columns: 132px minmax(190px, 1fr) 150px;
+        gap: 3px;
+        padding: 3px;
+      }
+
+      .center-tabs .tab {
+        padding: 0 9px;
+      }
+
+      .bottom-action:not(.console-clear) span:last-child {
+        display: none;
+      }
+
+      .project-browser {
+        grid-template-columns: 105px minmax(0, 1fr);
+      }
+
+      .asset-grid {
+        grid-template-columns: repeat(auto-fill, minmax(67px, 1fr));
+        padding: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="studio">
+    <header class="topbar">
+      <div class="brand">STAR STUDIO</div>
+      <nav class="menu" aria-label="Main menu">
+        <button class="menu-button" data-menu="File" aria-expanded="false">File</button>
+        <button class="menu-button" data-menu="Edit" aria-expanded="false">Edit</button>
+        <button class="menu-button" data-menu="Assets" aria-expanded="false">Assets</button>
+        <button class="menu-button" data-menu="GameObject" aria-expanded="false">GameObject</button>
+        <button class="menu-button" data-menu="Component" aria-expanded="false">Component</button>
+        <button class="menu-button" data-menu="Window" aria-expanded="false">Window</button>
+        <button class="menu-button" data-menu="Help" aria-expanded="false">Help</button>
+      </nav>
+      <div class="toolbar" aria-label="Quick actions">
+        <button class="tool-button" id="add-object" title="Create object (Alt+A)" aria-label="Create object"><span class="icon-slot" data-icon="plus"></span><span class="top-action-label">Add</span></button>
+        <button class="tool-button" id="play-button" title="Play preview (Space)" aria-label="Play preview" aria-pressed="false"><span class="icon-slot" data-icon="play"></span><span class="top-action-label">Play</span></button>
+        <button class="tool-button" id="stop-button" title="Stop preview (Space)" aria-label="Stop preview" aria-pressed="false" disabled><span class="icon-slot" data-icon="stop"></span><span class="top-action-label">Stop</span></button>
+      </div>
+      <div class="menu-popup" id="menu-popup" role="menu"></div>
+    </header>
+
+    <section class="workspace" aria-label="Editor workspace">
+      <aside class="panel inspector">
+        <div class="panel-title">Inspector</div>
+        <div id="inspector-content" class="inspector-content placeholder">Select something to see its settings.</div>
+      </aside>
+
+      <section class="center" aria-label="Scene and game workspace">
+        <div class="tabs center-tabs" role="tablist" aria-label="Workspace">
+          <button class="tab active" data-center-tab="scene" role="tab" aria-selected="true"><span class="tab-label"><span data-icon="scene"></span>2D Scene</span></button>
+          <button class="tab" data-center-tab="game" role="tab" aria-selected="false"><span class="tab-label"><span data-icon="game"></span>Game</span></button>
+        </div>
+        <div class="tabs scene-tools">
+          <button class="tab active" data-tool="select" title="Select tool (Q)"><span data-icon="select"></span><span>Select</span><kbd class="tool-shortcut">Q</kbd></button>
+          <button class="tab" data-tool="move" title="Move tool (W)"><span data-icon="move"></span><span>Move</span><kbd class="tool-shortcut">W</kbd></button>
+          <button class="tab" data-tool="rotate" title="Rotate tool (E)"><span data-icon="rotate"></span><span>Rotate</span><kbd class="tool-shortcut">E</kbd></button>
+          <button class="tab" data-tool="scale" title="Scale tool (R)"><span data-icon="scale"></span><span>Scale</span><kbd class="tool-shortcut">R</kbd></button>
+          <div class="viewport-controls" aria-label="Viewport controls">
+            <button class="viewport-control" id="grid-toggle" type="button" aria-pressed="true" title="Toggle grid (G)"><span data-icon="grid"></span></button>
+            <button class="viewport-control" id="snap-toggle" type="button" aria-pressed="false" title="Toggle grid snapping (Shift+G)"><span data-icon="snap"></span></button>
+            <button class="viewport-control" id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out (-)">−</button>
+            <span class="zoom-readout" id="scene-status" aria-live="polite">100%</span>
+            <button class="viewport-control" id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in (+)">+</button>
+            <button class="viewport-control" id="zoom-fit" type="button" aria-label="Fit scene" title="Reset zoom and pan">⌂</button>
+            <button class="viewport-control" id="frame-active-camera" type="button" aria-label="Frame active camera" title="Frame active camera (Shift+C)"><span data-icon="camera"></span></button>
+          </div>
+        </div>
+        <div class="scene-area" id="scene-area" aria-label="Scene canvas"></div>
+      </section>
+
+      <aside class="panel hierarchy">
+        <div class="panel-title">
+          <span>Hierarchy</span>
+          <span class="panel-title-actions">
+            <button class="panel-icon-button" id="add-child" title="Add child to selected object (Alt+Insert)" aria-label="Add child to selected object"><span data-icon="add-child"></span></button>
+            <button class="panel-icon-button" id="add-root-object" title="Add object (Alt+A)" aria-label="Add object"><span data-icon="plus"></span></button>
+          </span>
+        </div>
+        <div id="hierarchy-items"></div>
+      </aside>
+
+      <section class="panel bottom" aria-label="Project and console">
+        <div class="bottom-header">
+          <div class="tabs" role="tablist" aria-label="Bottom panel">
+            <button class="tab active" data-bottom-tab="project" role="tab" aria-selected="true"><span class="tab-label"><span data-icon="folder"></span>Project</span></button>
+            <button class="tab" data-bottom-tab="console" role="tab" aria-selected="false"><span class="tab-label"><span data-icon="console"></span>Console</span></button>
+          </div>
+          <div class="bottom-actions">
+            <button class="bottom-action" id="import-assets" type="button" title="Import image, audio, font, STAR, or JSON files">
+              <span data-icon="import"></span><span>Import Assets</span>
+            </button>
+            <button class="bottom-action console-clear" id="clear-console" type="button" title="Clear console logs" aria-label="Clear console logs" hidden>
+              <span data-icon="trash"></span>
+            </button>
+          </div>
+        </div>
+        <div id="bottom-content" class="project-tree"></div>
+        <input id="asset-file-input" type="file" accept=".png,.jpg,.jpeg,.webp,.svg,.wav,.mp3,.ogg,.flac,.ttf,.otf,.st,.json" multiple hidden>
+      </section>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="custom-component-dialog" id="custom-component-dialog" aria-labelledby="custom-component-title">
+    <form class="custom-dialog-layout" id="custom-component-form" method="dialog">
+      <header class="custom-dialog-header">
+        <div>
+          <h2 id="custom-component-title">Create STAR Component</h2>
+          <p>Generate a STAR script with Inspector fields and lifecycle actions.</p>
+        </div>
+      </header>
+      <div class="custom-dialog-body">
+        <div class="custom-form">
+          <label for="custom-component-name">Component name</label>
+          <input id="custom-component-name" name="componentName" type="text" value="NewBehaviour" autocomplete="off" spellcheck="false">
+          <section>
+            <div class="custom-field-header">
+              <span>Inspector fields</span>
+              <button class="custom-add-field" id="custom-add-field" type="button">+ Add Field</button>
+            </div>
+            <div class="custom-fields" id="custom-fields"></div>
+          </section>
+          <div class="custom-dialog-error" id="custom-dialog-error" role="alert"></div>
+        </div>
+        <div class="custom-preview">
+          <div class="custom-preview-title">STAR source preview (.st)</div>
+          <code id="custom-script-preview"></code>
+          <div class="custom-dialog-note">
+            Create &amp; Add downloads a <code>.st</code> script and adds a preview entry to the selected object.
+            Attach the script to a real object through Python <code>ScriptComponent</code>; this standalone mockup does not connect to the engine.
+          </div>
+        </div>
+      </div>
+      <footer class="custom-dialog-footer">
+        <button class="custom-dialog-button cancel" id="custom-component-cancel" type="button">Cancel</button>
+        <button class="custom-dialog-button primary" type="submit">Create &amp; Add</button>
+      </footer>
+    </form>
+  </dialog>
+  <script>
+    const iconMarkup = {
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      play: '<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
+      stop: '<rect x="6" y="6" width="12" height="12" rx="1"/>',
+      select: '<path d="m5 3 12 13-6 1-3 5z"/>',
+      move: '<path d="M12 3v18M3 12h18M12 3l-3 3m3-3 3 3m-3 15-3-3m3 3 3-3M3 12l3-3m-3 3 3 3m15-3-3-3m3 3-3 3"/>',
+      rotate: '<path d="M20 11a8 8 0 0 0-14-5L4 8m0-4v4h4"/><path d="M4 13a8 8 0 0 0 14 5l2-2m0 4v-4h-4"/>',
+      scale: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M8 16 16 8"/>',
+      'add-child': '<rect x="3" y="4" width="8" height="6" rx="1"/><path d="M7 10v5h10M17 15v5m-2-2 2 2 2-2"/>',
+      grid: '<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/>',
+      snap: '<path d="M8 3v3m8-3v3M5 8h14M5 12h14M5 16h14M8 21v-3m8 3v-3"/>',
+      camera: '<path d="M3 7h12v10H3zM15 10l6-3v10l-6-3M6 4h6"/>',
+      folder: '<path d="M3 6h7l2 2h9v10H3z"/>',
+      scene: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/>',
+      game: '<path d="M7 8h10a4 4 0 0 1 4 4v4a2 2 0 0 1-3.4 1.4L15 15h-6l-2.6 2.4A2 2 0 0 1 3 16v-4a4 4 0 0 1 4-4z"/><path d="M8 10v4m-2-2h4m6-1h.01M18 13h.01"/>',
+      console: '<path d="m5 7 5 5-5 5m7 0h7"/>',
+      components: '<path d="M12 3 4 7.5 12 12l8-4.5z"/><path d="m4 12 8 4.5 8-4.5M4 16.5 12 21l8-4.5"/>',
+      trash: '<path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/>',
+      keyboard: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h.01M10 9h.01M13 9h.01M16 9h.01M7 12h.01M10 12h.01M13 12h.01M16 12h.01M8 15h8"/>',
+      import: '<path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/>',
+    };
+
+    const componentVisuals = {
+      "Transform": { color: "#b9c3cf", path: "M12 3v18M3 12h18M12 3l-3 3m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3m15-3-3-3m3 3-3 3" },
+      "Sprite Renderer": { color: "#ffd166", path: "M4 5h16v14H4zM8 15l3-4 2 2 2-3 3 5M8 9h.01" },
+      "Text Renderer": { color: "#f4d35e", path: "M4 5h16M12 5v14M8 19h8M8 9l4-4 4 4" },
+      "Parallax Layer": { color: "#8ab4f8", path: "M3 18h18M4 15l4-6 3 4 3-8 6 10M5 5h3M16 5h3" },
+      "Camera 2D": { color: "#45d6f2", path: "M3 7h12v10H3zM15 10l6-3v10l-6-3M6 4h6" },
+      "Animation": { color: "#bc8cff", path: "M4 5h16v14H4zM9 8l6 4-6 4zM2 3v18m20-18v18" },
+      "RigidBody 2D": { color: "#ff9f6e", path: "M12 3l8 5v8l-8 5-8-5V8zM12 3v18M4 8l8 5 8-5" },
+      "Box Collider 2D": { color: "#ff6268", path: "M4 4h16v16H4zM4 4l16 16M20 4 4 20" },
+      "Circle Collider 2D": { color: "#ff6268", path: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 12h.01" },
+      "Segment Collider 2D": { color: "#ff6268", path: "M4 18 20 6M4 18l4-.5M20 6l-4 .5" },
+      "Polygon Collider 2D": { color: "#ff6268", path: "m12 3 9 16H3zM12 3v4" },
+      "Audio Source": { color: "#65e58d", path: "M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4" },
+      "Audio Listener": { color: "#65e58d", path: "M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 10v1a7 7 0 0 0 14 0v-1M12 18v3m-4 0h8" },
+      "Particle System": { color: "#ffb454", path: "M12 12h.01M5 6h.01M18 5h.01M7 17h.01M18 16h.01M12 3v3m7 1-2 2m4 5h-3M6 8 4 6m2 8H3m8 3v4" },
+    };
+
+    function createComponentIcon(component) {
+      const visual = componentVisuals[component] || { color: "#9daebf", path: "M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" };
+      const slot = document.createElement("span");
+      slot.className = "component-icon";
+      slot.style.color = visual.color;
+      slot.setAttribute("aria-hidden", "true");
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      const path = document.createElementNS(svg.namespaceURI, "path");
+      path.setAttribute("d", visual.path);
+      svg.append(path);
+      slot.append(svg);
+      return slot;
+    }
+
+    function setIcons() {
+      document.querySelectorAll("[data-icon]").forEach((slot) => {
+        const path = iconMarkup[slot.dataset.icon];
+        if (!path) return;
+        slot.classList.add("icon-slot");
+        slot.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
+      });
+    }
+
+    const objects = [
+      { id: "player", name: "Player", x: 48, y: 58, type: "Character", components: ["Transform", "Sprite Renderer"] },
+      {
+        id: "camera",
+        name: "Camera",
+        x: 48,
+        y: 58,
+        type: "Camera",
+        components: ["Transform", "Camera 2D"],
+        componentSettings: { "Camera 2D": { primary: true, zoom: 1, rotation: 0, followTarget: "Player" } },
+      },
+      { id: "star", name: "Star", x: 70, y: 38, type: "Collectible", components: ["Transform", "Sprite Renderer"] },
+      { id: "ground", name: "Ground", x: 48, y: 82, type: "Ground", components: ["Transform", "Sprite Renderer", "RigidBody 2D", "Box Collider 2D"] },
+    ];
+    let selectedId = "player";
+    let activeCenterTab = "scene";
+    let activeBottomTab = "project";
+    let activeTool = "select";
+    let playing = false;
+    let sceneZoom = 1;
+    let scenePanX = 0;
+    let scenePanY = 0;
+    let sceneGridVisible = true;
+    let snapToGrid = false;
+    let sceneGesture = null;
+    let hierarchyExpanded = true;
+    const collapsedHierarchyObjects = new Set();
+    const collapsedComponentCategories = new Set();
+    let componentMenuQuery = "";
+    let activeProjectItem = "main.st";
+    let activeProjectFolder = "Assets";
+    const importedAssets = [];
+    const customComponentDefinitions = [];
+    let assetSequence = 0;
+    let consoleFilter = "all";
+    let consoleQuery = "";
+    const consoleLogs = [];
+    let objectSequence = 1;
+    let toastTimer;
+    const sceneArea = document.querySelector("#scene-area");
+    const inspector = document.querySelector("#inspector-content");
+    const hierarchy = document.querySelector("#hierarchy-items");
+    const bottomContent = document.querySelector("#bottom-content");
+    const popup = document.querySelector("#menu-popup");
+    const customComponentDialog = document.querySelector("#custom-component-dialog");
+    document.querySelector("#custom-component-name").addEventListener("input", updateCustomScriptPreview);
+    document.querySelector("#custom-add-field").addEventListener("click", () => {
+      const fields = readCustomFieldRows();
+      const names = new Set(fields.map((field) => field.name));
+      let number = fields.length + 1;
+      while (names.has(`field${number}`)) number += 1;
+      fields.push({ name: `field${number}`, type: "number", defaultValue: 0 });
+      renderCustomFieldRows(fields);
+      updateCustomScriptPreview();
+    });
+    document.querySelector("#custom-component-cancel").addEventListener("click", () => customComponentDialog.close());
+    document.querySelector("#custom-component-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const componentName = document.querySelector("#custom-component-name").value.trim();
+      const fields = readCustomFieldRows();
+      if (addCustomComponentDefinition(componentName, fields)) customComponentDialog.close();
+    });
+    const menuActions = {
+      File: ["New Scene", "Save Scene"],
+      Edit: ["Undo", "Redo"],
+      Assets: ["Import Assets"],
+      GameObject: ["Add Object", "Add Child Object", "Delete Selected"],
+      Component: ["Add Component", "Create STAR Component"],
+      Window: ["Toggle Inspector", "Toggle Hierarchy", "Toggle Project / Console"],
+      Help: ["Keyboard Shortcuts", "About STAR Studio"],
+    };
+    const menuShortcuts = {
+      "New Scene": "Ctrl+Alt+N",
+      "Save Scene": "Ctrl+S",
+      "Import Assets": "Ctrl+Shift+I",
+      "Add Object": "Alt+A",
+      "Add Child Object": "Alt+Insert",
+      "Delete Selected": "Delete",
+    };
+
+    function showToast(message) {
+      const toast = document.querySelector("#toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("visible"), 1800);
+    }
+
+    const starReservedWords = new Set([
+      "remember", "set", "change", "show", "if", "otherwise", "end", "repeat", "times", "while",
+      "until", "create", "action", "do", "return", "as", "to", "by", "true", "false", "null",
+      "and", "or", "not", "is", "greater", "less", "equal", "stop", "continue", "repeating",
+      "try", "handle", "error",
+    ]);
+
+    function defaultCustomFieldValue(type) {
+      if (type === "boolean") return false;
+      if (type === "string") return "";
+      if (type === "Color") return "#ffffff";
+      if (type === "Vector2") return { x: 0, y: 0 };
+      return 0;
+    }
+
+    function readCustomFieldRows() {
+      return [...document.querySelectorAll(".custom-field-row")].map((row) => {
+        const name = row.querySelector(".custom-field-name").value.trim();
+        const type = row.querySelector(".custom-field-type").value;
+        const value = row.querySelector(".custom-field-default");
+        let defaultValue;
+        if (type === "boolean") defaultValue = value?.type === "checkbox" ? value.checked : false;
+        else if (type === "Vector2") {
+          const x = row.querySelector('[data-axis="x"]');
+          const y = row.querySelector('[data-axis="y"]');
+          defaultValue = {
+            x: Number(x?.value) || 0,
+            y: Number(y?.value) || 0,
+          };
+        } else if (type === "integer") defaultValue = Number.parseInt(value?.value, 10) || 0;
+        else if (type === "number") defaultValue = Number(value?.value) || 0;
+        else defaultValue = value?.value || (type === "Color" ? "#ffffff" : "");
+        return { name, type, defaultValue };
+      });
+    }
+
+    function renderCustomFieldRows(fields) {
+      const container = document.querySelector("#custom-fields");
+      container.replaceChildren();
+      fields.forEach((field, index) => {
+        const row = document.createElement("div");
+        row.className = "custom-field-row";
+        const nameLabel = document.createElement("label");
+        nameLabel.textContent = "Field";
+        const nameInput = document.createElement("input");
+        nameInput.className = "custom-field-name";
+        nameInput.type = "text";
+        nameInput.value = field.name;
+        nameInput.autocomplete = "off";
+        nameInput.spellcheck = false;
+        nameLabel.append(nameInput);
+
+        const typeLabel = document.createElement("label");
+        typeLabel.textContent = "Type";
+        const typeSelect = document.createElement("select");
+        typeSelect.className = "custom-field-type";
+        for (const type of ["integer", "number", "string", "boolean", "Color", "Vector2"]) {
+          const option = document.createElement("option");
+          option.value = type;
+          option.textContent = type;
+          typeSelect.append(option);
+        }
+        typeSelect.value = field.type;
+        typeLabel.append(typeSelect);
+
+        const defaultLabel = document.createElement("label");
+        defaultLabel.textContent = "Default";
+        const remove = document.createElement("button");
+        remove.className = "custom-field-remove";
+        remove.type = "button";
+        remove.textContent = "×";
+        remove.title = "Remove field";
+        remove.setAttribute("aria-label", `Remove field ${field.name || index + 1}`);
+        const updatePreview = () => updateCustomScriptPreview();
+        nameInput.addEventListener("input", updatePreview);
+        typeSelect.addEventListener("change", () => {
+          const currentFields = readCustomFieldRows();
+          currentFields[index].type = typeSelect.value;
+          currentFields[index].defaultValue = defaultCustomFieldValue(typeSelect.value);
+          renderCustomFieldRows(currentFields);
+          updateCustomScriptPreview();
+        });
+        remove.addEventListener("click", () => {
+          const currentFields = readCustomFieldRows();
+          currentFields.splice(index, 1);
+          renderCustomFieldRows(currentFields);
+          updateCustomScriptPreview();
+        });
+        if (field.type === "boolean") {
+          const defaultInput = document.createElement("input");
+          defaultInput.className = "custom-field-default";
+          defaultInput.type = "checkbox";
+          defaultInput.checked = Boolean(field.defaultValue);
+          defaultInput.addEventListener("change", updatePreview);
+          defaultLabel.append(defaultInput);
+        } else if (field.type === "Color") {
+          const defaultInput = document.createElement("input");
+          defaultInput.className = "custom-field-default";
+          defaultInput.type = "color";
+          defaultInput.value = /^#[0-9a-f]{6}$/i.test(field.defaultValue) ? field.defaultValue : "#ffffff";
+          defaultInput.addEventListener("input", updatePreview);
+          defaultLabel.append(defaultInput);
+        } else if (field.type === "Vector2") {
+          const vector = document.createElement("div");
+          vector.className = "vector-default";
+          for (const axis of ["x", "y"]) {
+            const input = document.createElement("input");
+            input.type = "number";
+            input.dataset.axis = axis;
+            input.step = "0.1";
+            input.value = field.defaultValue?.[axis] ?? 0;
+            input.setAttribute("aria-label", `${field.name} ${axis.toUpperCase()} default`);
+            input.addEventListener("input", updatePreview);
+            vector.append(input);
+          }
+          defaultLabel.append(vector);
+        } else {
+          const defaultInput = document.createElement("input");
+          defaultInput.className = "custom-field-default";
+          defaultInput.type = field.type === "string" ? "text" : "number";
+          defaultInput.step = field.type === "integer" ? "1" : "any";
+          defaultInput.value = field.defaultValue;
+          defaultInput.addEventListener("input", updatePreview);
+          defaultLabel.append(defaultInput);
+        }
+        row.append(nameLabel, typeLabel, defaultLabel, remove);
+        container.append(row);
+      });
+    }
+
+    function isValidStarIdentifier(value) {
+      return /^[A-Za-z_][A-Za-z0-9_]*$/.test(value) && !starReservedWords.has(value.toLowerCase());
+    }
+
+    function formatStarNumber(value) {
+      const number = Number(value);
+      if (!Number.isFinite(number)) return "0.0";
+      const formatted = String(number);
+      return formatted.includes(".") || formatted.includes("e") ? formatted : `${formatted}.0`;
+    }
+
+    function starLiteral(field) {
+      if (field.type === "Vector2") {
+        return `[${formatStarNumber(field.defaultValue.x)}, ${formatStarNumber(field.defaultValue.y)}]`;
+      }
+      if (field.type === "Color") {
+        const hex = /^#[0-9a-f]{6}$/i.test(field.defaultValue) ? field.defaultValue.slice(1) : "ffffff";
+        const channels = [0, 2, 4].map((index) => Number.parseInt(hex.slice(index, index + 2), 16) / 255);
+        return `[${channels.map(formatStarNumber).join(", ")}]`;
+      }
+      if (field.type === "string") return JSON.stringify(field.defaultValue);
+      if (field.type === "boolean") return field.defaultValue ? "true" : "false";
+      if (field.type === "integer") return String(Math.trunc(Number(field.defaultValue) || 0));
+      return formatStarNumber(field.defaultValue);
+    }
+
+    function starFieldDeclaration(field) {
+      return `remember ${field.name} as ${starLiteral(field)}`;
+    }
+
+    function generateCustomComponentScript(componentName, fields) {
+      const declarations = fields.map(starFieldDeclaration);
+      const actions = [
+        ["on_create", [], "Runs once when the script component is created."],
+        ["on_start", [], "Runs when its scene starts."],
+        ["on_update", ["delta_time"], "Runs once per frame."],
+        ["on_destroy", [], "Runs when the script component is removed."],
+      ];
+      return [
+        `# STAR component: ${componentName}`,
+        ...(declarations.length ? [...declarations, ""] : []),
+        ...actions.flatMap(([name, parameters, description]) => [
+          `create action ${name}${parameters.length ? `(${parameters.join(", ")})` : ""}`,
+          `# ${description}`,
+          "end",
+          "",
+        ]),
+      ].join("\n");
+    }
+
+    function validateCustomComponent(componentName, fields) {
+      if (!isValidStarIdentifier(componentName)) {
+        return "Use a valid STAR component name (letters, digits, underscores; it cannot start with a digit or be a STAR keyword).";
+      }
+      if (customComponentDefinitions.some((entry) => entry.name === componentName)) {
+        return "That component name is already in use.";
+      }
+      const names = new Set();
+      for (const field of fields) {
+        if (!isValidStarIdentifier(field.name)) return `“${field.name || "Field"}” is not a valid STAR field name.`;
+        if (names.has(field.name)) return `The field “${field.name}” is listed more than once.`;
+        names.add(field.name);
+      }
+      return "";
+    }
+
+    function updateCustomScriptPreview() {
+      const componentName = document.querySelector("#custom-component-name").value.trim();
+      const fields = readCustomFieldRows();
+      const issue = validateCustomComponent(componentName, fields);
+      document.querySelector("#custom-dialog-error").textContent = issue;
+      document.querySelector("#custom-script-preview").textContent = !issue
+        ? generateCustomComponentScript(componentName, fields)
+        : `# ${issue}`;
+    }
+
+    function openCustomComponentDialog() {
+      if (!objects.some((object) => object.id === selectedId)) {
+        showToast("Select a GameObject before creating a component");
+        return;
+      }
+      const dialog = document.querySelector("#custom-component-dialog");
+      let componentName = "NewBehaviour";
+      let suffix = 2;
+      while (customComponentDefinitions.some((definition) => definition.name === componentName)) {
+        componentName = `NewBehaviour${suffix++}`;
+      }
+      document.querySelector("#custom-component-name").value = componentName;
+      document.querySelector("#custom-dialog-error").textContent = "";
+      renderCustomFieldRows([{ name: "speed", type: "number", defaultValue: 5 }]);
+      updateCustomScriptPreview();
+      dialog.showModal();
+      document.querySelector("#custom-component-name").focus();
+      document.querySelector("#custom-component-name").select();
+    }
+
+    function addCustomComponentDefinition(componentName, fields) {
+      const object = objects.find((item) => item.id === selectedId);
+      if (!object) {
+        document.querySelector("#custom-dialog-error").textContent = "Select a GameObject before creating a component.";
+        return false;
+      }
+      const issue = validateCustomComponent(componentName, fields);
+      if (issue) {
+        document.querySelector("#custom-dialog-error").textContent = issue;
+        return false;
+      }
+      const definition = { name: componentName, fields: fields.map((field) => ({ ...field })) };
+      customComponentDefinitions.push(definition);
+      object.components ??= ["Transform"];
+      object.componentSettings ??= {};
+      object.componentEnabled ??= {};
+      if (!object.components.includes(componentName)) object.components.push(componentName);
+      object.componentSettings[componentName] = Object.fromEntries(
+        fields.map((field) => [
+          field.name,
+          field.defaultValue && typeof field.defaultValue === "object"
+            ? { ...field.defaultValue }
+            : field.defaultValue,
+        ]),
+      );
+      object.componentEnabled[componentName] = true;
+      renderInspector();
+      showToast(`${componentName} STAR component created`);
+
+      const script = generateCustomComponentScript(componentName, fields);
+      const file = new Blob([script], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${componentName}.st`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      addConsoleLog("info", `Generated STAR component script ${componentName}.st.`);
+      return true;
+    }
+
+    function addConsoleLog(level, message) {
+      consoleLogs.push({ level, message: String(message), time: new Date().toLocaleTimeString([], { hour12: false }) });
+      if (consoleLogs.length > 300) consoleLogs.shift();
+      if (activeBottomTab === "console") renderConsoleEntries();
+    }
+
+    function renderConsoleEntries() {
+      const entries = bottomContent.querySelector(".console-entries");
+      if (!entries) return;
+      entries.replaceChildren();
+      const query = consoleQuery.trim().toLowerCase();
+      const visibleLogs = consoleLogs.filter((log) =>
+        (consoleFilter === "all" || log.level === consoleFilter)
+        && (!query || log.message.toLowerCase().includes(query))
+      );
+      for (const log of visibleLogs) {
+        const row = document.createElement("div");
+        row.className = `console-entry ${log.level}`;
+        const time = document.createElement("span");
+        time.className = "console-time";
+        time.textContent = log.time;
+        const level = document.createElement("span");
+        level.className = "console-level";
+        level.textContent = log.level.toUpperCase();
+        const message = document.createElement("span");
+        message.className = "console-message";
+        message.textContent = log.message;
+        row.append(time, level, message);
+        entries.append(row);
+      }
+      const empty = bottomContent.querySelector(".console-empty");
+      if (empty) empty.hidden = visibleLogs.length !== 0;
+      for (const button of bottomContent.querySelectorAll(".console-filter")) {
+        const count = button.querySelector(".console-count");
+        const level = button.dataset.logFilter;
+        count.textContent = level === "all"
+          ? String(consoleLogs.length)
+          : String(consoleLogs.filter((log) => log.level === level).length);
+        button.classList.toggle("active", consoleFilter === level);
+        button.setAttribute("aria-pressed", String(consoleFilter === level));
+      }
+      entries.scrollTop = entries.scrollHeight;
+    }
+
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function formatPolygonVertices(vertices) {
+      return vertices.map((point) => point.join(",")).join("; ");
+    }
+
+    function parsePolygonVertices(source) {
+      const points = String(source).split(";").map((point) => point.trim()).filter(Boolean);
+      if (points.length < 3) throw new Error("A polygon needs at least three vertices.");
+      const vertices = points.map((point) => {
+        const coordinates = point.split(",").map((coordinate) => coordinate.trim());
+        if (coordinates.length !== 2 || coordinates.some((coordinate) => coordinate === "")) {
+          throw new Error("Enter polygon vertices as x,y pairs separated by semicolons.");
+        }
+        const [x, y] = coordinates.map(Number);
+        if (!Number.isFinite(x) || !Number.isFinite(y)) {
+          throw new Error("Polygon coordinates must be finite numbers.");
+        }
+        return [x, y];
+      });
+      if (new Set(vertices.map((point) => point.join(","))).size < 3) {
+        throw new Error("A polygon needs at least three distinct vertices.");
+      }
+      return vertices;
+    }
+
+    function importAssetFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      const kinds = {
+        png: ["Image", "◈"], jpg: ["Image", "◈"], jpeg: ["Image", "◈"], webp: ["Image", "◈"], svg: ["Image", "◈"],
+        wav: ["Audio", "♫"], mp3: ["Audio", "♫"], ogg: ["Audio", "♫"], flac: ["Audio", "♫"],
+        ttf: ["Font", "T"], otf: ["Font", "T"],
+        st: ["STAR Script", "⌘"], json: ["Data", "{}"],
+      };
+      let added = 0;
+      for (const file of files) {
+        try {
+          const extension = file.name.split(".").pop().toLowerCase();
+          const kind = kinds[extension];
+          if (!kind) {
+            addConsoleLog("warning", `Skipped "${file.name}": unsupported asset type.`);
+            continue;
+          }
+          const duplicate = importedAssets.some((asset) => asset.name.toLowerCase() === file.name.toLowerCase())
+            || ["player.png", "star.png"].includes(file.name.toLowerCase());
+          if (duplicate) {
+            addConsoleLog("warning", `Skipped "${file.name}": an asset with that name already exists.`);
+            continue;
+          }
+          importedAssets.push({
+            id: `imported-${++assetSequence}`,
+            name: file.name,
+            size: file.size,
+            kind: kind[0],
+            icon: kind[1],
+          });
+          added += 1;
+        } catch (error) {
+          addConsoleLog("error", `Could not import a selected file: ${error instanceof Error ? error.message : String(error)}`);
+        }
+      }
+      if (added) {
+        const summary = `${added} asset${added === 1 ? "" : "s"} added to this preview; files are not copied to disk.`;
+        addConsoleLog("info", summary);
+        const latestAsset = importedAssets[importedAssets.length - 1];
+        activeProjectItem = latestAsset.id;
+        if (activeBottomTab === "project") {
+          activeProjectFolder = "Assets";
+          renderBottom();
+          const selectedFile = bottomContent.querySelector(".asset-card[aria-current='true']");
+          selectedFile?.scrollIntoView({ block: "nearest" });
+        }
+        renderInspector();
+        showToast(summary);
+      } else if (files.length) {
+        showToast("No new supported assets were added. See Console for details.");
+      }
+    }
+
+    function getSceneCamera() {
+      const cameras = objects.filter((object) =>
+        object.components?.includes("Camera 2D")
+        && object.componentEnabled?.["Camera 2D"] !== false
+      );
+      return cameras.find((object) => object.componentSettings?.["Camera 2D"]?.primary === true)
+        || cameras[0]
+        || null;
+    }
+
+    function cameraTarget(camera) {
+      const settings = camera?.componentSettings?.["Camera 2D"] || {};
+      if (!settings.followTarget || settings.followTarget === "None") return camera;
+      return objects.find((object) => object.name === settings.followTarget) || camera;
+    }
+
+    function renderScene() {
+      sceneArea.replaceChildren();
+      sceneArea.classList.toggle("game-view", activeCenterTab === "game");
+      sceneArea.dataset.tool = activeTool;
+      const camera = getSceneCamera();
+      const cameraSettings = camera?.componentSettings?.["Camera 2D"] || {};
+      const cameraZoom = Math.max(0.25, Math.min(3.5, Number(cameraSettings.zoom) || 1));
+      const cameraRotation = Number(cameraSettings.rotation) || 0;
+      const world = document.createElement("div");
+      world.className = "scene-world";
+      const grid = document.createElement("div");
+      grid.className = "scene-grid";
+      world.append(grid);
+
+      if (activeCenterTab === "game") {
+        const badge = document.createElement("div");
+        badge.className = "game-camera-badge";
+        badge.textContent = camera
+          ? `◉ ${camera.name} · ${cameraZoom.toFixed(2)}×`
+          : "No active 2D camera · using editor view";
+        sceneArea.append(badge);
+        const caption = document.createElement("div");
+        caption.className = "scene-caption";
+        caption.textContent = playing ? "Game running · click Stop to return" : "Game preview · camera-framed scene · press Play to test";
+        sceneArea.append(caption);
+      }
+
+      if (camera && activeCenterTab === "scene") {
+        const target = cameraTarget(camera) || camera;
+        const frame = document.createElement("div");
+        frame.className = "camera-frame";
+        frame.dataset.cameraId = camera.id;
+        frame.style.left = `${target.x}%`;
+        frame.style.top = `${target.y}%`;
+        const frameSize = Math.min(92, 60 / cameraZoom);
+        frame.style.width = `${frameSize}%`;
+        frame.style.height = `${frameSize}%`;
+        frame.style.transform = `translate(-50%, -50%) rotate(${-cameraRotation}deg)`;
+        const label = document.createElement("span");
+        label.className = "camera-frame-label";
+        label.textContent = `GAME VIEW · ${camera.name}`;
+        frame.append(label);
+        world.append(frame);
+      }
+
+      for (const object of objects) {
+        const spriteRendererEnabled = !object.components?.includes("Sprite Renderer")
+          || object.componentEnabled?.["Sprite Renderer"] !== false;
+        const textSettings = object.componentSettings?.["Text Renderer"];
+        const textRendererEnabled = object.components?.includes("Text Renderer")
+          && object.componentEnabled?.["Text Renderer"] !== false
+          && textSettings?.visible !== false;
+        if (activeCenterTab === "game" && object === camera) continue;
+        if (object.visible === false || (!spriteRendererEnabled && !textRendererEnabled)) continue;
+        if (
+          activeCenterTab === "game"
+          && object.components?.includes("Text Renderer")
+          && !textRendererEnabled
+          && !object.components?.includes("Sprite Renderer")
+        ) continue;
+        const node = document.createElement("div");
+        node.className = `scene-node${object.id === selectedId ? " selected" : ""}`;
+        node.dataset.objectId = object.id;
+        node.dataset.camera = String(object.components?.includes("Camera 2D") || false);
+        node.style.left = `${object.x}%`;
+        node.style.top = `${object.y}%`;
+
+        const item = document.createElement("button");
+        item.className = "scene-object";
+        item.type = "button";
+        const spriteSettings = object.componentSettings?.["Sprite Renderer"];
+        item.textContent = textRendererEnabled
+          ? (textSettings.text || "")
+          : spriteSettings?.image
+          ? "◈"
+          : object.type === "Camera" ? "◉" : object.name === "Star" ? "★" : object.name === "Ground" ? "▬" : "●";
+        item.title = object.name;
+        if (textRendererEnabled) {
+          item.classList.add("text-renderer");
+          item.style.fontSize = `${textSettings.fontSize || 24}px`;
+          item.style.color = textSettings.color || "#ffffff";
+          item.style.textAlign = textSettings.alignment || "left";
+        } else if (spriteSettings?.tint) {
+          item.style.color = spriteSettings.tint;
+        }
+        item.style.transform = `rotate(${object.rotation ?? 0}deg) scale(${object.scale ?? 1}) scaleX(${spriteSettings?.flipX ? -1 : 1}) scaleY(${spriteSettings?.flipY ? -1 : 1})`;
+        item.style.zIndex = String(Number(textRendererEnabled ? textSettings.depth : spriteSettings?.depth || 0) + 1);
+        item.setAttribute("aria-label", object.name);
+        item.addEventListener("pointerdown", (event) => {
+          if (event.button !== 0 || activeCenterTab !== "scene") return;
+          event.preventDefault();
+          event.stopPropagation();
+          selectObject(object.id);
+          if (activeTool === "move") beginSceneGesture(event, "move", object);
+        });
+        node.append(item);
+
+        if (object.id === selectedId && activeCenterTab === "scene") {
+          const gizmo = document.createElement("div");
+          gizmo.className = `transform-gizmo gizmo-${activeTool}`;
+          if (activeTool === "move") {
+            gizmo.append(
+              createGizmoHandle("gizmo-axis gizmo-axis-x", "Move along X", (event) => beginSceneGesture(event, "move-x", object)),
+              createGizmoHandle("gizmo-axis gizmo-axis-y", "Move along Y", (event) => beginSceneGesture(event, "move-y", object)),
+            );
+          } else if (activeTool === "rotate") {
+            gizmo.append(createGizmoHandle("gizmo-rotate-ring", "Rotate object", (event) => beginSceneGesture(event, "rotate", object)));
+          } else if (activeTool === "scale") {
+            ["top-left", "top-right", "bottom-left", "bottom-right"].forEach((corner) => {
+              gizmo.append(createGizmoHandle(`gizmo-scale-handle ${corner}`, `Scale object from ${corner}`, (event) => beginSceneGesture(event, "scale", object)));
+            });
+          }
+          node.append(gizmo);
+        }
+        world.append(node);
+      }
+      sceneArea.append(world);
+      if (activeCenterTab === "scene") {
+        const caption = document.createElement("div");
+        caption.className = "scene-caption";
+        caption.textContent = "X red · Y green · Rotate amber · Scale blue · drag to transform · middle-click to pan";
+        sceneArea.append(caption);
+      }
+      syncSceneViewport();
+    }
+
+    function createGizmoHandle(className, label, onPointerDown) {
+      const handle = document.createElement("button");
+      handle.className = className;
+      handle.type = "button";
+      handle.title = label;
+      handle.setAttribute("aria-label", label);
+      handle.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        onPointerDown(event);
+      });
+      return handle;
+    }
+
+    function syncSceneViewport() {
+      const world = sceneArea.querySelector(".scene-world");
+      if (world) {
+        if (activeCenterTab === "game") {
+          const camera = getSceneCamera();
+          const target = camera ? cameraTarget(camera) : null;
+          if (camera && target) {
+            const settings = camera.componentSettings?.["Camera 2D"] || {};
+            const zoom = Math.max(0.25, Math.min(3.5, Number(settings.zoom) || 1));
+            const rotation = Number(settings.rotation) || 0;
+            const panX = (50 - target.x) / 100 * sceneArea.clientWidth * zoom;
+            const panY = (50 - target.y) / 100 * sceneArea.clientHeight * zoom;
+            world.style.transform = `translate(${panX}px, ${panY}px) rotate(${-rotation}deg) scale(${zoom})`;
+            document.querySelector("#scene-status").textContent = `CAM ${zoom.toFixed(2)}×`;
+          } else {
+            world.style.transform = `translate(${scenePanX}px, ${scenePanY}px) scale(${sceneZoom})`;
+            document.querySelector("#scene-status").textContent = `${Math.round(sceneZoom * 100)}%`;
+          }
+        } else {
+          world.style.transform = `translate(${scenePanX}px, ${scenePanY}px) scale(${sceneZoom})`;
+          document.querySelector("#scene-status").textContent = `${Math.round(sceneZoom * 100)}%`;
+        }
+        world.classList.toggle("grid-hidden", !sceneGridVisible);
+      }
+      sceneArea.dataset.tool = activeTool;
+      document.querySelector("#grid-toggle").setAttribute("aria-pressed", String(sceneGridVisible));
+      document.querySelector("#snap-toggle").setAttribute("aria-pressed", String(snapToGrid));
+    }
+
+    function beginSceneGesture(event, mode, object = null) {
+      sceneGesture = {
+        pointerId: event.pointerId,
+        mode,
+        object,
+        lastX: event.clientX,
+        lastY: event.clientY,
+        startAngle: object ? angleToObject(event.clientX, event.clientY, object) : 0,
+        initialRotation: object?.rotation ?? 0,
+        initialScale: object?.scale ?? 1,
+      };
+      sceneArea.classList.add("dragging");
+      sceneArea.setPointerCapture(event.pointerId);
+    }
+
+    function angleToObject(clientX, clientY, object) {
+      const node = sceneArea.querySelector(`.scene-node[data-object-id="${object.id}"]`);
+      if (!node) return 0;
+      const bounds = node.getBoundingClientRect();
+      return Math.atan2(clientY - (bounds.top + bounds.height / 2), clientX - (bounds.left + bounds.width / 2));
+    }
+
+    function snapSceneCoordinate(value, size) {
+      if (!snapToGrid) return value;
+      return Math.round((value / 100 * size) / 32) * 32 / size * 100;
+    }
+
+    function updateSceneNode(object) {
+      const node = sceneArea.querySelector(`.scene-node[data-object-id="${object.id}"]`);
+      if (node) {
+        node.style.left = `${object.x}%`;
+        node.style.top = `${object.y}%`;
+        const button = node.querySelector(".scene-object");
+        const spriteSettings = object.componentSettings?.["Sprite Renderer"];
+        button.style.transform = `rotate(${object.rotation ?? 0}deg) scale(${object.scale ?? 1}) scaleX(${spriteSettings?.flipX ? -1 : 1}) scaleY(${spriteSettings?.flipY ? -1 : 1})`;
+        if (spriteSettings?.tint) button.style.color = spriteSettings.tint;
+      }
+      const xInput = inspector.querySelector('[data-component="Transform"][data-setting="x"]');
+      const yInput = inspector.querySelector('[data-component="Transform"][data-setting="y"]');
+      const rotationInput = inspector.querySelector('[data-component="Transform"][data-setting="rotation"]');
+      const scaleInput = inspector.querySelector('[data-component="Transform"][data-setting="scale"]');
+      if (xInput) xInput.value = Math.round(object.x * 10) / 10;
+      if (yInput) yInput.value = Math.round(object.y * 10) / 10;
+      if (rotationInput) rotationInput.value = Math.round(object.rotation ?? 0);
+      if (scaleInput) scaleInput.value = Math.round((object.scale ?? 1) * 10) / 10;
+      syncCameraFramePosition();
+    }
+
+    function syncCameraFramePosition() {
+      const camera = getSceneCamera();
+      const frame = sceneArea.querySelector(".camera-frame");
+      if (!camera || !frame) return;
+      const target = cameraTarget(camera) || camera;
+      frame.style.left = `${target.x}%`;
+      frame.style.top = `${target.y}%`;
+    }
+
+    function finishSceneGesture(event) {
+      if (!sceneGesture || (event && event.pointerId !== sceneGesture.pointerId)) return;
+      sceneGesture = null;
+      sceneArea.classList.remove("dragging");
+    }
+
+    sceneArea.addEventListener("pointerdown", (event) => {
+      if (activeCenterTab !== "scene") return;
+      if (event.button === 1 || (event.button === 0 && event.altKey)) {
+        event.preventDefault();
+        beginSceneGesture(event, "pan");
+      }
+    });
+
+    sceneArea.addEventListener("pointermove", (event) => {
+      if (!sceneGesture || event.pointerId !== sceneGesture.pointerId) return;
+      const dx = event.clientX - sceneGesture.lastX;
+      const dy = event.clientY - sceneGesture.lastY;
+      sceneGesture.lastX = event.clientX;
+      sceneGesture.lastY = event.clientY;
+
+      if (sceneGesture.mode === "pan") {
+        scenePanX += dx;
+        scenePanY += dy;
+        syncSceneViewport();
+        return;
+      }
+
+      const object = sceneGesture.object;
+      if (!object) return;
+      if (sceneGesture.mode === "move" || sceneGesture.mode === "move-x") {
+        object.x = Math.max(0, Math.min(100, snapSceneCoordinate(object.x + dx / (sceneArea.clientWidth * sceneZoom) * 100, sceneArea.clientWidth)));
+      }
+      if (sceneGesture.mode === "move" || sceneGesture.mode === "move-y") {
+        object.y = Math.max(0, Math.min(100, snapSceneCoordinate(object.y + dy / (sceneArea.clientHeight * sceneZoom) * 100, sceneArea.clientHeight)));
+      }
+      if (sceneGesture.mode === "rotate") {
+        const angle = angleToObject(event.clientX, event.clientY, object);
+        let rotation = sceneGesture.initialRotation + (angle - sceneGesture.startAngle) * 180 / Math.PI;
+        if (snapToGrid) rotation = Math.round(rotation / 15) * 15;
+        object.rotation = rotation;
+      }
+      if (sceneGesture.mode === "scale") {
+        const delta = (dx - dy) / (100 * sceneZoom);
+        let scale = Math.max(0.1, Math.min(3, sceneGesture.initialScale + delta));
+        if (snapToGrid) scale = Math.round(scale * 10) / 10;
+        object.scale = scale;
+      }
+      updateSceneNode(object);
+    });
+
+    sceneArea.addEventListener("pointerup", finishSceneGesture);
+    sceneArea.addEventListener("pointercancel", finishSceneGesture);
+    sceneArea.addEventListener("lostpointercapture", finishSceneGesture);
+    sceneArea.addEventListener("contextmenu", (event) => event.preventDefault());
+    sceneArea.addEventListener("wheel", (event) => {
+      if (activeCenterTab !== "scene") return;
+      event.preventDefault();
+      zoomScene(event.deltaY < 0 ? 1.1 : 1 / 1.1, event.clientX, event.clientY);
+    }, { passive: false });
+
+    function zoomScene(factor, clientX = null, clientY = null) {
+      const nextZoom = Math.max(0.25, Math.min(3.5, sceneZoom * factor));
+      if (nextZoom === sceneZoom) return;
+      const ratio = nextZoom / sceneZoom;
+      if (clientX !== null && clientY !== null) {
+        const bounds = sceneArea.getBoundingClientRect();
+        const offsetX = clientX - bounds.left - bounds.width / 2;
+        const offsetY = clientY - bounds.top - bounds.height / 2;
+        scenePanX = offsetX - (offsetX - scenePanX) * ratio;
+        scenePanY = offsetY - (offsetY - scenePanY) * ratio;
+      }
+      sceneZoom = nextZoom;
+      syncSceneViewport();
+    }
+
+    function focusSelectedObject() {
+      const object = objects.find((item) => item.id === selectedId);
+      if (!object) return;
+      scenePanX = (50 - object.x) / 100 * sceneArea.clientWidth * sceneZoom;
+      scenePanY = (50 - object.y) / 100 * sceneArea.clientHeight * sceneZoom;
+      syncSceneViewport();
+    }
+
+    function frameActiveCamera() {
+      const camera = getSceneCamera();
+      if (!camera) {
+        showToast("Add and enable a Camera 2D component first");
+        return;
+      }
+      activeCenterTab = "scene";
+      setTabGroup("centerTab", "scene", "[data-center-tab]");
+      selectObject(camera.id);
+      const target = cameraTarget(camera) || camera;
+      scenePanX = (50 - target.x) / 100 * sceneArea.clientWidth * sceneZoom;
+      scenePanY = (50 - target.y) / 100 * sceneArea.clientHeight * sceneZoom;
+      syncSceneViewport();
+    }
+
+    function renderBranchList(container, entries, activeId, onSelect, rowHeight = 34) {
+      const list = document.createElement("div");
+      list.className = "branch-list";
+      list.style.setProperty("--branch-row", `${rowHeight}px`);
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.classList.add("branch-lines");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("width", "24");
+      svg.setAttribute("height", String(entries.length * rowHeight + 4));
+      svg.setAttribute("viewBox", `0 0 24 ${entries.length * rowHeight + 4}`);
+      if (entries.length) {
+        const lastY = rowHeight / 2 + (entries.length - 1) * rowHeight;
+        const trunk = document.createElementNS(svg.namespaceURI, "path");
+        trunk.classList.add("branch-base");
+        trunk.setAttribute("d", `M5 ${rowHeight / 2} V${lastY}`);
+        svg.append(trunk);
+
+        entries.forEach((entry, index) => {
+          const y = rowHeight / 2 + index * rowHeight;
+          const reach = document.createElementNS(svg.namespaceURI, "path");
+          reach.classList.add("branch-base");
+          reach.setAttribute("d", `M5 ${y} C8 ${y}, 8 ${y}, 12 ${y} H23`);
+          svg.append(reach);
+          if (entry.id === activeId) {
+            const activePath = document.createElementNS(svg.namespaceURI, "path");
+            activePath.classList.add("branch-reach");
+            activePath.setAttribute("d", `M5 ${rowHeight / 2} V${y} C5 ${y + 3}, 8 ${y}, 12 ${y} H23`);
+            svg.append(activePath);
+            const marker = document.createElementNS(svg.namespaceURI, "circle");
+            marker.classList.add("branch-marker");
+            marker.setAttribute("cx", "5");
+            marker.setAttribute("cy", String(rowHeight / 2));
+            marker.setAttribute("r", "2.6");
+            svg.append(marker);
+            requestAnimationFrame(() => {
+              const length = activePath.getTotalLength();
+              activePath.style.strokeDasharray = `${length}`;
+              activePath.style.strokeDashoffset = `${length}`;
+              requestAnimationFrame(() => {
+                activePath.style.strokeDashoffset = "0";
+                marker.setAttribute("cy", String(y));
+                marker.classList.add("visible");
+              });
+            });
+          }
+        });
+      }
+      list.append(svg);
+      entries.forEach((entry) => {
+        const item = document.createElement("button");
+        item.className = `branch-item${entry.id === activeId ? " active" : ""}`;
+        item.type = "button";
+        item.setAttribute("aria-current", entry.id === activeId ? "true" : "false");
+        const icon = document.createElement("span");
+        icon.className = "branch-item-icon";
+        icon.textContent = entry.icon;
+        const label = document.createElement("span");
+        label.textContent = entry.label;
+        item.append(icon, label);
+        item.addEventListener("click", () => onSelect(entry.id));
+        list.append(item);
+      });
+      container.append(list);
+    }
+
+    function getObjectIcon(object) {
+      if (object.type === "Camera") return "◉";
+      if (object.type === "Ground") return "▬";
+      if (object.type === "Collectible") return "◇";
+      return "●";
+    }
+
+    function renderHierarchy() {
+      hierarchy.replaceChildren();
+      hierarchy.className = "hierarchy-content";
+      const group = document.createElement("div");
+      group.className = `branch-group${hierarchyExpanded ? "" : " collapsed"}`;
+      const heading = document.createElement("button");
+      heading.className = "branch-heading hierarchy-root-heading";
+      heading.type = "button";
+      heading.setAttribute("aria-expanded", String(hierarchyExpanded));
+      heading.innerHTML = `<span class="chevron">▾</span><span>▣</span><span>Sunlit Meadow</span>`;
+      heading.addEventListener("click", () => {
+        hierarchyExpanded = !hierarchyExpanded;
+        group.classList.toggle("collapsed", !hierarchyExpanded);
+        heading.setAttribute("aria-expanded", String(hierarchyExpanded));
+      });
+      const fold = document.createElement("div");
+      fold.className = "branch-fold";
+      const inner = document.createElement("div");
+      inner.className = "branch-fold-inner";
+      const rootList = document.createElement("div");
+      rootList.className = "hierarchy-children hierarchy-root-list";
+      function appendObject(parent, object) {
+        const children = objects.filter((item) => item.parentId === object.id);
+        const node = document.createElement("div");
+        node.className = `hierarchy-object${children.length && collapsedHierarchyObjects.has(object.id) ? " collapsed" : ""}`;
+        node.dataset.objectId = object.id;
+
+        const row = document.createElement("div");
+        row.className = `hierarchy-object-row${object.id === selectedId ? " selected" : ""}`;
+        const toggle = document.createElement("button");
+        toggle.className = `hierarchy-row-action hierarchy-chevron${children.length ? "" : " empty"}`;
+        toggle.type = "button";
+        toggle.setAttribute("aria-label", children.length ? `${collapsedHierarchyObjects.has(object.id) ? "Expand" : "Collapse"} ${object.name}` : "No child objects");
+        toggle.setAttribute("aria-expanded", String(!collapsedHierarchyObjects.has(object.id)));
+        toggle.textContent = "▾";
+        toggle.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (!children.length) return;
+          if (collapsedHierarchyObjects.has(object.id)) collapsedHierarchyObjects.delete(object.id);
+          else collapsedHierarchyObjects.add(object.id);
+          node.classList.toggle("collapsed", collapsedHierarchyObjects.has(object.id));
+          toggle.setAttribute("aria-expanded", String(!collapsedHierarchyObjects.has(object.id)));
+        });
+
+        const select = document.createElement("button");
+        select.className = "hierarchy-object-select";
+        select.type = "button";
+        select.setAttribute("aria-current", object.id === selectedId ? "true" : "false");
+        select.innerHTML = `<span class="hierarchy-object-icon">${getObjectIcon(object)}</span><span class="hierarchy-object-name"></span>`;
+        select.querySelector(".hierarchy-object-name").textContent = object.name;
+        select.addEventListener("click", () => selectObject(object.id));
+
+        const actions = document.createElement("span");
+        actions.className = "hierarchy-row-actions";
+        const add = document.createElement("button");
+        add.className = "hierarchy-row-action";
+        add.type = "button";
+        add.title = `Add child to ${object.name}`;
+        add.setAttribute("aria-label", `Add child to ${object.name}`);
+        add.innerHTML = '<span data-icon="plus"></span>';
+        add.addEventListener("click", (event) => {
+          event.stopPropagation();
+          addChildObject(object.id);
+        });
+        const remove = document.createElement("button");
+        remove.className = "hierarchy-row-action";
+        remove.type = "button";
+        remove.title = `Delete ${object.name}`;
+        remove.setAttribute("aria-label", `Delete ${object.name}`);
+        remove.innerHTML = '<span data-icon="trash"></span>';
+        remove.addEventListener("click", (event) => {
+          event.stopPropagation();
+          selectObject(object.id);
+          deleteSelected();
+        });
+        actions.append(add, remove);
+        row.append(toggle, select, actions);
+        node.append(row);
+
+        if (children.length) {
+          const childFold = document.createElement("div");
+          childFold.className = "branch-fold";
+          const childFoldInner = document.createElement("div");
+          childFoldInner.className = "branch-fold-inner";
+          const childList = document.createElement("div");
+          childList.className = "hierarchy-children";
+          children.forEach((child) => appendObject(childList, child));
+          childFoldInner.append(childList);
+          childFold.append(childFoldInner);
+          node.append(childFold);
+        }
+        parent.append(node);
+      }
+      objects.filter((object) => !object.parentId).forEach((object) => appendObject(rootList, object));
+      inner.append(rootList);
+      fold.append(inner);
+      group.append(heading, fold);
+      hierarchy.append(group);
+      setIcons();
+    }
+
+    function renderInspector() {
+      const object = objects.find((item) => item.id === selectedId);
+      if (!object) {
+        inspector.className = "inspector-content placeholder";
+        inspector.textContent = "Select something to see its settings.";
+        return;
+      }
+      object.components ??= ["Transform"];
+      object.componentSettings ??= {};
+      object.componentEnabled ??= {};
+      object.collapsedComponents ??= [];
+      inspector.className = "inspector-content";
+      inspector.innerHTML = `
+        <label class="inspector-field">Name
+          <input type="text" id="object-name" value="">
+        </label>
+        <label class="inspector-field">Type
+          <input type="text" value="" readonly>
+        </label>
+        <div class="component-heading"><span>Components</span><span>${object.components.length}</span></div>
+        <div class="component-list"></div>
+        <div class="add-component-wrap">
+          <div class="component-menu" id="component-menu"></div>
+          <button class="add-component-button" id="add-component-button" type="button"><span data-icon="plus"></span>Add Component</button>
+        </div>`;
+      const componentList = inspector.querySelector(".component-list");
+      const imageAssets = ["player.png", "star.png", ...importedAssets.filter((asset) => asset.kind === "Image").map((asset) => asset.name)];
+      const audioAssets = importedAssets.filter((asset) => asset.kind === "Audio").map((asset) => asset.name);
+
+      const schemas = {
+        "Transform": [
+          { label: "Position", keys: ["x", "y"], type: "vector", min: -100, max: 200, step: 0.1 },
+          { label: "Rotation", key: "rotation", type: "number", min: -360, max: 360, step: 1 },
+          { label: "Scale", key: "scale", type: "number", min: 0.1, max: 10, step: 0.1 },
+          { label: "Visible", key: "visible", type: "checkbox" },
+        ],
+        "Sprite Renderer": [
+          { label: "Image", key: "image", type: "select", options: imageAssets },
+          { label: "Tint", key: "tint", type: "color" },
+          { label: "Opacity", key: "opacity", type: "number", min: 0, max: 1, step: 0.05 },
+          { label: "Depth", key: "depth", type: "number", min: -10000, max: 10000, step: 1 },
+          { label: "Rotation", key: "rotation", type: "number", min: -360, max: 360, step: 1 },
+          { label: "Scale", vectorSetting: "scale", keys: ["scale.x", "scale.y"], type: "vector", min: 0.01, max: 100, step: 0.1 },
+          { label: "Visible", key: "visible", type: "checkbox" },
+          { label: "Flip X", key: "flipX", type: "checkbox" },
+          { label: "Flip Y", key: "flipY", type: "checkbox" },
+        ],
+        "Text Renderer": [
+          { label: "Text", key: "text", type: "text" },
+          { label: "Font Size", key: "fontSize", type: "number", min: 1, max: 256, step: 1 },
+          { label: "Color", key: "color", type: "color" },
+          { label: "Alignment", key: "alignment", type: "select", options: ["left", "center", "right"] },
+          { label: "Depth", key: "depth", type: "number", min: -10000, max: 10000, step: 1 },
+          { label: "Visible", key: "visible", type: "checkbox" },
+        ],
+        "Parallax Layer": [
+          { label: "Image", key: "image", type: "select", options: imageAssets },
+          { label: "Scroll Speed", vectorSetting: "speed", keys: ["speed.x", "speed.y"], type: "vector", min: -10, max: 10, step: 0.05 },
+          { label: "Repeat", key: "repeat", type: "checkbox" },
+          { label: "Scale", vectorSetting: "scale", keys: ["scale.x", "scale.y"], type: "vector", min: 0.01, max: 100, step: 0.1 },
+          { label: "Opacity", key: "opacity", type: "number", min: 0, max: 1, step: 0.05 },
+          { label: "Depth", key: "depth", type: "number", min: -10000, max: 10000, step: 1 },
+        ],
+        "Camera 2D": [
+            { label: "Primary Camera", key: "primary", type: "checkbox" },
+            { label: "Zoom", key: "zoom", type: "number", min: 0.01, max: 100, step: 0.1 },
+            { label: "Rotation", key: "rotation", type: "number", min: -360, max: 360, step: 1 },
+            { label: "Follow Target", key: "followTarget", type: "select", options: ["None", ...objects.filter((entry) => entry.id !== object.id).map((entry) => entry.name)] },
+          ],
+        "RigidBody 2D": [
+          { label: "Body Type", key: "bodyType", type: "select", options: [{ value: "dynamic", label: "Dynamic" }, { value: "static", label: "Static" }, { value: "kinematic", label: "Kinematic" }] },
+          { label: "Mass", key: "mass", type: "number", min: 0.01, max: 100000, step: 0.1 },
+          { label: "Gravity Scale", key: "gravityScale", type: "number", min: -100, max: 100, step: 0.1 },
+          { label: "Velocity", vectorSetting: "velocity", keys: ["velocity.x", "velocity.y"], type: "vector", min: -100000, max: 100000, step: 0.1 },
+          { label: "Angular Velocity", key: "angularVelocity", type: "number", min: -3600, max: 3600, step: 0.1 },
+          { label: "Active", key: "active", type: "checkbox" },
+        ],
+        "Box Collider 2D": [
+          { label: "Size", vectorSetting: "size", keys: ["size.x", "size.y"], type: "vector", min: 0.01, max: 100000, step: 0.1 },
+          { label: "Offset", vectorSetting: "offset", keys: ["offset.x", "offset.y"], type: "vector", min: -100000, max: 100000, step: 0.1 },
+          { label: "Rotation", key: "rotation", type: "number", min: -360, max: 360, step: 1 },
+          { label: "Friction", key: "friction", type: "number", min: 0, max: 100, step: 0.05 },
+          { label: "Restitution", key: "restitution", type: "number", min: 0, max: 1, step: 0.05 },
+          { label: "Sensor", key: "sensor", type: "checkbox" },
+        ],
+        "Circle Collider 2D": [
+          { label: "Radius", key: "radius", type: "number", min: 0.01, max: 100000, step: 0.1 },
+          { label: "Offset", vectorSetting: "offset", keys: ["offset.x", "offset.y"], type: "vector", min: -100000, max: 100000, step: 0.1 },
+          { label: "Friction", key: "friction", type: "number", min: 0, max: 100, step: 0.05 },
+          { label: "Restitution", key: "restitution", type: "number", min: 0, max: 1, step: 0.05 },
+          { label: "Sensor", key: "sensor", type: "checkbox" },
+        ],
+        "Segment Collider 2D": [
+          { label: "Start", vectorSetting: "start", keys: ["start.x", "start.y"], type: "vector", min: -100000, max: 100000, step: 0.1 },
+          { label: "End", vectorSetting: "end", keys: ["end.x", "end.y"], type: "vector", min: -100000, max: 100000, step: 0.1 },
+          { label: "Radius", key: "radius", type: "number", min: 0, max: 100000, step: 0.1 },
+          { label: "Friction", key: "friction", type: "number", min: 0, max: 100, step: 0.05 },
+          { label: "Restitution", key: "restitution", type: "number", min: 0, max: 1, step: 0.05 },
+          { label: "Sensor", key: "sensor", type: "checkbox" },
+        ],
+        "Polygon Collider 2D": [
+          { label: "Vertices (x,y; ...)", key: "vertices", type: "vertices" },
+          { label: "Friction", key: "friction", type: "number", min: 0, max: 100, step: 0.05 },
+          { label: "Restitution", key: "restitution", type: "number", min: 0, max: 1, step: 0.05 },
+          { label: "Sensor", key: "sensor", type: "checkbox" },
+        ],
+        "Audio Source": [
+          { label: "Sound", key: "sound", type: "select", options: audioAssets },
+          { label: "Play On Start", key: "playOnStart", type: "checkbox" },
+          { label: "Loop", key: "loop", type: "checkbox" },
+          { label: "Volume", key: "volume", type: "number", min: 0, max: 1, step: 0.05 },
+          { label: "Spatial Audio", key: "spatial", type: "checkbox" },
+          { label: "Max Distance", key: "maxDistance", type: "number", min: 1, max: 100000, step: 1 },
+        ],
+        "Particle System": [
+          { label: "Max Particles", key: "maxParticles", type: "number", min: 0, max: 1000000, step: 1 },
+          { label: "Max Delta Time", key: "maxDeltaTime", type: "number", min: 0.001, max: 1, step: 0.01 },
+        ],
+        "Star Script": [
+          { label: "Script", key: "script", type: "select", options: ["main.st", ...importedAssets.filter((asset) => asset.kind === "STAR Script").map((asset) => asset.name)] },
+        ],
+      };
+      const componentNotes = {
+        "Camera 2D": "Frames the Game preview around this object's Transform or the selected target. Runtime camera behavior is owned by the Python engine's scene Camera2D.",
+        "Text Renderer": "Text settings preview in this mockup. Python currently provides TextRenderer as a drawing helper, not an attachable GameObject component.",
+        "Parallax Layer": "Layer settings preview in this mockup. Python provides ParallaxLayer for ParallaxBackground; scene attachment is not wired here.",
+        "Animation": "Uses a configured AnimationPlayer and AnimationClip from the Python engine.",
+        "Audio Listener": "Uses this object's world position as the 2D audio listener position.",
+        "Star Script": "STAR actions run in the Python engine. Top-level remember values are the script's editable fields.",
+      };
+      for (const definition of customComponentDefinitions) {
+        schemas[definition.name] = definition.fields.map((field) => {
+          if (field.type === "Vector2") {
+            return {
+              label: field.name,
+              keys: [`${field.name}.x`, `${field.name}.y`],
+              vectorSetting: field.name,
+              type: "vector",
+              min: -100000,
+              max: 100000,
+              step: 0.1,
+            };
+          }
+          if (field.type === "Color") return { label: field.name, key: field.name, type: "color" };
+          if (field.type === "boolean") return { label: field.name, key: field.name, type: "checkbox" };
+          if (field.type === "string") return { label: field.name, key: field.name, type: "text" };
+          return {
+            label: field.name,
+            key: field.name,
+            type: "number",
+            min: field.type === "integer" ? -2147483648 : -100000,
+            max: field.type === "integer" ? 2147483647 : 100000,
+            step: field.type === "integer" ? 1 : 0.1,
+          };
+        });
+      }
+      const defaults = {
+        "Sprite Renderer": { image: "player.png", tint: "#ffffff", opacity: 1, depth: 0, rotation: 0, scale: { x: 1, y: 1 }, visible: true, flipX: false, flipY: false },
+        "Text Renderer": { text: "Text", fontSize: 24, color: "#ffffff", alignment: "left", depth: 0, visible: true },
+        "Parallax Layer": { image: imageAssets[0] || "", speed: { x: 0.5, y: 0.5 }, repeat: true, scale: { x: 1, y: 1 }, opacity: 1, depth: -10 },
+        "Camera 2D": { primary: true, zoom: 1, rotation: 0, followTarget: "Player" },
+        "RigidBody 2D": { bodyType: "dynamic", mass: 1, gravityScale: 1, velocity: { x: 0, y: 0 }, angularVelocity: 0, active: true },
+        "Box Collider 2D": { size: { x: 32, y: 32 }, offset: { x: 0, y: 0 }, rotation: 0, friction: 0.7, restitution: 0, sensor: false },
+        "Circle Collider 2D": { radius: 16, offset: { x: 0, y: 0 }, friction: 0.7, restitution: 0, sensor: false },
+        "Segment Collider 2D": { start: { x: -16, y: 0 }, end: { x: 16, y: 0 }, radius: 0, friction: 0.7, restitution: 0, sensor: false },
+        "Polygon Collider 2D": { vertices: [[-16, -16], [16, -16], [0, 16]], friction: 0.7, restitution: 0, sensor: false },
+        "Audio Source": { sound: audioAssets[0] || "", playOnStart: false, loop: false, volume: 1, spatial: false, maxDistance: 1000 },
+        "Audio Listener": {},
+        "Particle System": { maxParticles: 5000, maxDeltaTime: 0.1 },
+        "Star Script": { script: "main.st" },
+      };
+
+      function createFieldControl(component, field, settings) {
+        const values = field.vectorSetting
+          ? [settings[field.vectorSetting]?.x ?? 0, settings[field.vectorSetting]?.y ?? 0]
+          : field.keys ? field.keys.map((key) => object[key] ?? (component === "Transform" ? 0 : settings[key]))
+          : [component === "Transform" ? (object[field.key] ?? (field.key === "scale" ? 1 : field.key === "visible" ? true : 0)) : settings[field.key]];
+        const makeInput = (key, value, label) => {
+          const input = field.type === "select" ? document.createElement("select") : document.createElement("input");
+          if (input instanceof HTMLInputElement) input.type = field.type === "vector" ? "number" : field.type;
+          input.setAttribute("aria-label", `${component} ${field.label}${label ? ` ${label}` : ""}`);
+          input.dataset.component = component;
+          input.dataset.setting = key;
+          input.dataset.transform = String(component === "Transform");
+          if (input.type === "checkbox") {
+            input.checked = Boolean(value);
+          } else if (input instanceof HTMLSelectElement) {
+            for (const choice of field.options) {
+              const option = document.createElement("option");
+              option.value = typeof choice === "string" ? choice : choice.value;
+              option.textContent = typeof choice === "string" ? choice : choice.label;
+              input.append(option);
+            }
+            const optionValues = field.options.map((choice) => typeof choice === "string" ? choice : choice.value);
+            input.value = optionValues.includes(value) ? value : optionValues[0];
+          } else {
+            input.value = field.type === "vertices" && Array.isArray(value)
+              ? formatPolygonVertices(value)
+              : value ?? "";
+            if (input.type === "number") {
+              if (field.min !== undefined) input.min = String(field.min);
+              if (field.max !== undefined) input.max = String(field.max);
+              if (field.step !== undefined) input.step = String(field.step);
+            }
+          }
+          return input;
+        };
+        if (field.type === "vector") {
+          const vector = document.createElement("div");
+          vector.className = "component-vector";
+          vector.append(
+            makeInput(field.keys[0], values[0], "X"),
+            makeInput(field.keys[1], values[1], "Y"),
+          );
+          return vector;
+        }
+        return makeInput(field.key, values[0]);
+      }
+
+      object.components.forEach((component) => {
+        object.componentEnabled[component] ??= true;
+        if (component !== "Transform") {
+          const defaultSettings = component === "Camera 2D"
+            ? { ...defaults[component], primary: objects.find((item) => item.components?.includes("Camera 2D"))?.id === object.id }
+            : defaults[component];
+          object.componentSettings[component] ??= structuredClone(defaultSettings || {});
+        }
+        const settings = object.componentSettings[component] || {};
+        const collapsed = object.collapsedComponents.includes(component);
+        const card = document.createElement("section");
+        card.className = `component-card${collapsed ? " collapsed" : ""}${object.componentEnabled[component] ? "" : " disabled"}`;
+        const cardHeading = document.createElement("div");
+        cardHeading.className = "component-card-heading";
+        const fold = document.createElement("button");
+        fold.className = "component-fold-button";
+        fold.type = "button";
+        fold.setAttribute("aria-expanded", String(!collapsed));
+        const chevron = document.createElement("span");
+        chevron.className = "component-fold-chevron";
+        chevron.textContent = "▼";
+        const name = document.createElement("span");
+        name.textContent = component;
+        fold.append(chevron, createComponentIcon(component), name);
+        fold.addEventListener("click", () => {
+          const isCollapsed = object.collapsedComponents.includes(component);
+          object.collapsedComponents = isCollapsed
+            ? object.collapsedComponents.filter((entry) => entry !== component)
+            : [...object.collapsedComponents, component];
+          card.classList.toggle("collapsed", !isCollapsed);
+          fold.setAttribute("aria-expanded", String(isCollapsed));
+        });
+        cardHeading.append(fold);
+        const enabled = document.createElement("input");
+        enabled.className = "component-enabled";
+        enabled.type = "checkbox";
+        enabled.checked = object.componentEnabled[component];
+        enabled.title = component === "Transform" ? "Transform is always enabled" : `Enable ${component}`;
+        enabled.setAttribute("aria-label", enabled.title);
+        enabled.disabled = component === "Transform";
+        enabled.addEventListener("change", () => {
+          object.componentEnabled[component] = enabled.checked;
+          card.classList.toggle("disabled", !enabled.checked);
+          card.querySelectorAll(".component-card-body input, .component-card-body select").forEach((control) => {
+            control.disabled = !enabled.checked;
+          });
+          renderScene();
+        });
+        cardHeading.append(enabled);
+        if (component !== "Transform") {
+          const remove = document.createElement("button");
+          remove.className = "component-remove";
+          remove.type = "button";
+          remove.textContent = "×";
+          remove.title = `Remove ${component}`;
+          remove.addEventListener("click", () => {
+            if (component === "RigidBody 2D" && object.components.some((entry) => entry.endsWith("Collider 2D"))) {
+              showToast("Remove this object's colliders before removing its Rigidbody");
+              return;
+            }
+            if (component === "Sprite Renderer" && object.components.includes("Animation")) {
+              showToast("Remove Animation before removing Sprite Renderer");
+              return;
+            }
+            object.components = object.components.filter((entry) => entry !== component);
+            delete object.componentSettings[component];
+            delete object.componentEnabled[component];
+            renderInspector();
+            showToast(`${component} removed`);
+          });
+          cardHeading.append(remove);
+        }
+        const body = document.createElement("div");
+        body.className = "component-card-body";
+        for (const field of schemas[component] || []) {
+          const row = document.createElement("label");
+          row.className = "component-field";
+          const fieldLabel = document.createElement("span");
+          fieldLabel.textContent = field.label;
+          row.append(fieldLabel, createFieldControl(component, field, settings));
+          body.append(row);
+        }
+        if (componentNotes[component]) {
+          const note = document.createElement("p");
+          note.className = "component-note";
+          note.textContent = componentNotes[component];
+          body.append(note);
+        }
+        for (const input of body.querySelectorAll("input, select")) {
+          input.disabled = component !== "Transform" && !object.componentEnabled[component];
+          input.addEventListener("change", () => {
+            const key = input.dataset.setting;
+            const isTransform = input.dataset.transform === "true";
+            let value = input.type === "checkbox" ? input.checked : input.value;
+            if (component === "Polygon Collider 2D" && key === "vertices") {
+              try {
+                settings.vertices = parsePolygonVertices(value);
+                input.value = formatPolygonVertices(settings.vertices);
+              } catch (error) {
+                input.value = formatPolygonVertices(settings.vertices);
+                showToast(error instanceof Error ? error.message : String(error));
+              }
+              return;
+            }
+            if (input.type === "number") {
+              value = Number(value);
+              if (!Number.isFinite(value)) {
+                const [settingKey, subKey] = key.split(".");
+                value = isTransform
+                  ? (object[key] ?? 0)
+                  : (subKey ? (settings[settingKey]?.[subKey] ?? 0) : (settings[key] ?? 0));
+              }
+              const min = input.min === "" ? -Infinity : Number(input.min);
+              const max = input.max === "" ? Infinity : Number(input.max);
+              value = Math.min(max, Math.max(min, value));
+              if (Number(input.step) === 1) value = Math.round(value);
+              input.value = String(value);
+            }
+            if (isTransform) {
+              object[key] = value;
+              renderScene();
+            } else {
+              const [settingKey, subKey] = key.split(".");
+              if (subKey) {
+                settings[settingKey] = { ...(settings[settingKey] || {}), [subKey]: value };
+              } else {
+                settings[key] = value;
+              }
+              if (component === "Camera 2D" && key === "primary" && value) {
+                for (const other of objects) {
+                  if (other === object || !other.components?.includes("Camera 2D")) continue;
+                  if (other.componentSettings?.["Camera 2D"]) {
+                    other.componentSettings["Camera 2D"].primary = false;
+                  }
+                }
+              }
+              if (["Sprite Renderer", "Text Renderer", "Parallax Layer", "Camera 2D"].includes(component)) {
+                renderScene();
+              }
+            }
+          });
+        }
+        card.append(cardHeading, body);
+        componentList.append(card);
+      });
+
+      const componentMenu = inspector.querySelector("#component-menu");
+      const catalogNote = document.createElement("div");
+      catalogNote.className = "component-menu-note";
+      catalogNote.textContent = "No total-component cap · one instance of each type per object";
+      componentMenu.append(catalogNote);
+      const search = document.createElement("input");
+      search.className = "component-menu-search";
+      search.type = "search";
+      search.placeholder = "Search 2D components…";
+      search.setAttribute("aria-label", "Search available components");
+      search.value = componentMenuQuery;
+      componentMenu.append(search);
+      const componentGroups = [
+        { category: "Rendering & Camera", components: ["Sprite Renderer", "Text Renderer", "Camera 2D"] },
+        { category: "Backgrounds", components: ["Parallax Layer"] },
+        { category: "Animation", components: ["Animation"] },
+        { category: "Physics 2D", components: ["RigidBody 2D", "Box Collider 2D", "Circle Collider 2D", "Segment Collider 2D", "Polygon Collider 2D"] },
+        { category: "Audio 2D", components: ["Audio Source", "Audio Listener"] },
+        { category: "Particles", components: ["Particle System"] },
+        { category: "STAR Scripts", components: ["Star Script", ...customComponentDefinitions.map((definition) => definition.name)] },
+      ];
+      const componentUnavailableReason = (component) => {
+        if (object.components.includes(component)) return "Already added to this object";
+        if (component.endsWith("Collider 2D") && !object.components.includes("RigidBody 2D")) {
+          return "Add RigidBody 2D first";
+        }
+        if (component === "Animation" && !object.components.includes("Sprite Renderer")) {
+          return "Add Sprite Renderer first";
+        }
+        if (component === "Audio Source" && audioAssets.length === 0) {
+          return "Import an audio asset first";
+        }
+        return "";
+      };
+      const renderedGroups = [];
+      for (const group of componentGroups) {
+        const groupElement = document.createElement("section");
+        groupElement.className = "component-menu-group";
+        groupElement.dataset.category = group.category;
+        const heading = document.createElement("button");
+        heading.className = "component-menu-category";
+        heading.type = "button";
+        heading.setAttribute("aria-expanded", String(!collapsedComponentCategories.has(group.category)));
+        const chevron = document.createElement("span");
+        chevron.className = "component-category-chevron";
+        chevron.textContent = "▾";
+        const categoryLabel = document.createElement("span");
+        categoryLabel.textContent = group.category;
+        heading.append(chevron, categoryLabel);
+        const fold = document.createElement("div");
+        fold.className = "component-menu-fold";
+        const foldInner = document.createElement("div");
+        foldInner.className = "component-menu-fold-inner";
+        const items = document.createElement("div");
+        items.className = "component-menu-items";
+        foldInner.append(items);
+        fold.append(foldInner);
+        groupElement.append(heading, fold);
+        componentMenu.append(groupElement);
+        renderedGroups.push({ category: group.category, element: groupElement, heading, fold, items });
+        heading.addEventListener("click", () => {
+          if (collapsedComponentCategories.has(group.category)) {
+            collapsedComponentCategories.delete(group.category);
+          } else {
+            collapsedComponentCategories.add(group.category);
+          }
+          applyComponentMenuFilter();
+        });
+        for (const component of group.components) {
+          const option = document.createElement("button");
+          option.className = "component-option";
+          option.type = "button";
+          option.dataset.component = component;
+          const unavailableReason = componentUnavailableReason(component);
+          const label = document.createElement("span");
+          label.textContent = component;
+          const state = document.createElement("span");
+          state.className = "component-option-state";
+          state.textContent = object.components.includes(component)
+            ? "Added"
+            : unavailableReason || "";
+          option.append(createComponentIcon(component), label, state);
+          option.disabled = Boolean(unavailableReason);
+          option.title = unavailableReason;
+          option.addEventListener("click", () => {
+            if (componentUnavailableReason(component)) return;
+            const existingCamera = component === "Camera 2D" ? getSceneCamera() : null;
+            object.components.push(component);
+            if (component === "Camera 2D") {
+              object.componentSettings[component] = {
+                ...structuredClone(defaults[component]),
+                primary: !existingCamera,
+              };
+            }
+            const definition = customComponentDefinitions.find((entry) => entry.name === component);
+            if (definition) {
+              object.componentSettings[component] = Object.fromEntries(
+                definition.fields.map((field) => [
+                  field.name,
+                  field.defaultValue && typeof field.defaultValue === "object"
+                    ? { ...field.defaultValue }
+                    : field.defaultValue,
+                ]),
+              );
+              object.componentEnabled[component] = true;
+            }
+            renderInspector();
+            showToast(`${component} added`);
+          });
+          items.append(option);
+        }
+      }
+      const noMatches = document.createElement("div");
+      noMatches.className = "component-menu-empty";
+      noMatches.textContent = "No matching 2D components.";
+      componentMenu.append(noMatches);
+      const createCustom = document.createElement("button");
+      createCustom.className = "component-option create-custom";
+      createCustom.type = "button";
+      createCustom.textContent = "Create STAR Component…";
+      createCustom.addEventListener("click", () => {
+        componentMenu.classList.remove("open");
+        openCustomComponentDialog();
+      });
+      componentMenu.append(createCustom);
+      function applyComponentMenuFilter() {
+        const query = componentMenuQuery.trim().toLowerCase();
+        let visibleOptions = 0;
+        for (const group of renderedGroups) {
+          const options = [...group.items.querySelectorAll(".component-option")];
+          let visibleInGroup = 0;
+          for (const option of options) {
+            const matches = !query || option.dataset.component.toLowerCase().includes(query);
+            option.hidden = !matches;
+            if (matches) visibleInGroup += 1;
+          }
+          group.element.hidden = visibleInGroup === 0;
+          visibleOptions += visibleInGroup;
+          const collapsed = collapsedComponentCategories.has(group.category);
+          group.element.classList.toggle("collapsed", collapsed);
+          group.heading.setAttribute("aria-expanded", String(!collapsed));
+          group.fold.inert = collapsed;
+        }
+        noMatches.hidden = visibleOptions !== 0;
+      }
+      search.addEventListener("input", () => {
+        componentMenuQuery = search.value;
+        applyComponentMenuFilter();
+      });
+      applyComponentMenuFilter();
+      inspector.querySelector("#add-component-button").addEventListener("click", () => {
+        componentMenu.classList.toggle("open");
+      });
+      inspector.querySelector("#object-name").value = object.name;
+      inspector.querySelector("#object-name").addEventListener("change", (event) => {
+        const name = event.target.value.trim();
+        if (!name) {
+          event.target.value = object.name;
+          return;
+        }
+        object.name = name;
+        renderHierarchy();
+        renderScene();
+      });
+      inspector.querySelector('[readonly]').value = object.type;
+      setIcons();
+    }
+
+    function selectObject(id) {
+      selectedId = id;
+      let selected = objects.find((object) => object.id === id);
+      while (selected?.parentId) {
+        collapsedHierarchyObjects.delete(selected.parentId);
+        selected = objects.find((object) => object.id === selected.parentId);
+      }
+      renderHierarchy();
+      renderInspector();
+      renderScene();
+    }
+
+    function renderBottom() {
+      const previousScrollTop = bottomContent.scrollTop;
+      bottomContent.replaceChildren();
+      if (activeBottomTab === "project") {
+        bottomContent.classList.remove("console-root");
+        const project = {
+          label: "Sunlit Meadow",
+          icon: "▣",
+          children: [
+            {
+              label: "Scenes",
+              icon: "▣",
+              children: [
+                { id: "main.scene", label: "main.scene", icon: "◫" },
+                { id: "title.scene", label: "title.scene", icon: "◫" },
+              ],
+            },
+            {
+              label: "Scripts",
+              icon: "⌘",
+              children: [
+                { id: "main.st", label: "main.st", icon: "⌘" },
+                {
+                  label: "modules",
+                  icon: "▣",
+                  children: [
+                    { id: "modules/dealer.st", label: "dealer.st", icon: "⌘" },
+                  ],
+                },
+              ],
+            },
+            {
+              label: "Assets",
+              icon: "◇",
+              children: [
+                { id: "player.png", label: "player.png", icon: "◇" },
+                { id: "star.png", label: "star.png", icon: "◇" },
+                ...importedAssets.map((asset) => ({
+                  id: asset.id,
+                  label: asset.name,
+                  icon: asset.icon,
+                  kind: asset.kind,
+                  size: asset.size,
+                })),
+              ],
+            },
+          ],
+        };
+
+        function getFolder(path) {
+          let folder = project;
+          for (const part of path.split("/")) {
+            folder = folder.children.find((child) => child.label === part && child.children);
+            if (!folder) return null;
+          }
+          return folder;
+        }
+
+        function appendNavigation(folder, parentPath = "", depth = 0) {
+          for (const child of folder.children) {
+            if (!child.children) continue;
+            const path = parentPath ? `${parentPath}/${child.label}` : child.label;
+            const button = document.createElement("button");
+            button.className = `project-nav-item${activeProjectFolder === path ? " active" : ""}`;
+            button.type = "button";
+            button.style.paddingLeft = `${7 + depth * 12}px`;
+            button.setAttribute("aria-current", String(activeProjectFolder === path));
+            const icon = document.createElement("span");
+            icon.className = "project-file-icon";
+            icon.textContent = child.icon;
+            const label = document.createElement("span");
+            label.textContent = child.label;
+            button.append(icon, label);
+            button.addEventListener("click", () => {
+              activeProjectFolder = path;
+              renderBottom();
+            });
+            sidebar.append(button);
+            appendNavigation(child, path, depth + 1);
+          }
+        }
+
+        const sidebar = document.createElement("nav");
+        sidebar.className = "project-sidebar";
+        sidebar.setAttribute("aria-label", "Project folders");
+        const favoritesLabel = document.createElement("div");
+        favoritesLabel.className = "project-sidebar-label";
+        favoritesLabel.textContent = "Favorites";
+        sidebar.append(favoritesLabel);
+        for (const favorite of [
+          { id: "main.scene", label: "Main Scene", icon: "◫", folder: "Scenes" },
+          { id: "main.st", label: "Main Script", icon: "⌘", folder: "Scripts" },
+        ]) {
+          const button = document.createElement("button");
+          button.className = "project-nav-item";
+          button.type = "button";
+          button.innerHTML = `<span class="project-file-icon">${favorite.icon}</span><span>${favorite.label}</span>`;
+          button.addEventListener("click", () => {
+            activeProjectFolder = favorite.folder;
+            activeProjectItem = favorite.id;
+            renderBottom();
+          });
+          sidebar.append(button);
+        }
+        const foldersLabel = document.createElement("div");
+        foldersLabel.className = "project-sidebar-label";
+        foldersLabel.textContent = project.label;
+        sidebar.append(foldersLabel);
+        appendNavigation(project);
+
+        const activeFolder = getFolder(activeProjectFolder) || project;
+        const assetArea = document.createElement("div");
+        assetArea.className = "asset-area";
+        const breadcrumb = document.createElement("div");
+        breadcrumb.className = "asset-breadcrumb";
+        const pathParts = activeProjectFolder.split("/");
+        let currentPath = "";
+        for (const part of pathParts) {
+          currentPath = currentPath ? `${currentPath}/${part}` : part;
+          const crumbPath = currentPath;
+          const crumb = document.createElement("button");
+          crumb.type = "button";
+          crumb.textContent = part;
+          crumb.addEventListener("click", () => {
+            activeProjectFolder = crumbPath;
+            renderBottom();
+          });
+          breadcrumb.append(crumb);
+          if (part !== pathParts[pathParts.length - 1]) {
+            const separator = document.createElement("span");
+            separator.textContent = "›";
+            breadcrumb.append(separator);
+          }
+        }
+        const grid = document.createElement("div");
+        grid.className = "asset-grid";
+        for (const child of activeFolder.children || []) {
+          const isFolder = Array.isArray(child.children);
+          const card = document.createElement("button");
+          card.className = `asset-card${child.id === activeProjectItem ? " selected" : ""}`;
+          card.type = "button";
+          card.setAttribute("aria-current", String(child.id === activeProjectItem));
+          const icon = document.createElement("span");
+          icon.className = `asset-card-icon${isFolder ? " folder" : ""}`;
+          icon.textContent = isFolder ? "▰" : child.icon;
+          const label = document.createElement("span");
+          label.className = "asset-card-name";
+          label.textContent = child.label;
+          card.append(icon, label);
+          if (child.kind) {
+            card.title = `${child.kind} · ${formatFileSize(child.size)} · Preview only`;
+            const meta = document.createElement("span");
+            meta.className = "asset-card-meta";
+            meta.textContent = formatFileSize(child.size);
+            card.append(meta);
+          }
+          card.addEventListener("click", () => {
+            if (isFolder) {
+              activeProjectFolder = `${activeProjectFolder}/${child.label}`;
+              renderBottom();
+              return;
+            }
+            activeProjectItem = child.id;
+            renderBottom();
+            showToast(child.kind
+              ? `${child.label} · ${child.kind} · ${formatFileSize(child.size)} · preview only`
+              : `${child.id} selected`);
+          });
+          grid.append(card);
+        }
+        if (activeProjectFolder === "Assets") {
+          const dropHint = document.createElement("div");
+          dropHint.className = "project-drop-hint";
+          dropHint.textContent = "Drop files here to add them to this preview";
+          grid.append(dropHint);
+        }
+        assetArea.append(breadcrumb, grid);
+        bottomContent.classList.remove("console-root");
+        bottomContent.classList.add("project-root", "project-browser");
+        bottomContent.append(sidebar, assetArea);
+        bottomContent.scrollTop = previousScrollTop;
+        document.querySelector("#import-assets").hidden = false;
+        document.querySelector("#clear-console").hidden = true;
+      } else {
+        bottomContent.classList.remove("project-root");
+        bottomContent.classList.add("console-root");
+        const output = document.createElement("div");
+        output.className = "console-output";
+        const toolbar = document.createElement("div");
+        toolbar.className = "console-toolbar";
+        const filters = document.createElement("div");
+        filters.className = "console-filters";
+        for (const [level, label] of [["all", "All"], ["info", "Info"], ["warning", "Warning"], ["error", "Error"]]) {
+          const button = document.createElement("button");
+          button.className = "console-filter";
+          button.type = "button";
+          button.dataset.logFilter = level;
+          button.setAttribute("aria-label", `${label} logs`);
+          button.setAttribute("aria-pressed", String(consoleFilter === level));
+          button.innerHTML = `${label}<span class="console-count">0</span>`;
+          button.addEventListener("click", () => {
+            consoleFilter = level;
+            renderConsoleEntries();
+          });
+          filters.append(button);
+        }
+        const search = document.createElement("input");
+        search.className = "console-search";
+        search.type = "search";
+        search.placeholder = "Filter messages...";
+        search.setAttribute("aria-label", "Filter console messages");
+        search.value = consoleQuery;
+        search.addEventListener("input", () => {
+          consoleQuery = search.value;
+          renderConsoleEntries();
+        });
+        toolbar.append(filters, search);
+        const entries = document.createElement("div");
+        entries.className = "console-entries";
+        entries.setAttribute("role", "log");
+        entries.setAttribute("aria-live", "polite");
+        const empty = document.createElement("div");
+        empty.className = "console-empty";
+        empty.textContent = "No logs match this filter.";
+        empty.hidden = true;
+        output.append(toolbar, entries, empty);
+        bottomContent.append(output);
+        bottomContent.classList.remove("project-root");
+        document.querySelector("#import-assets").hidden = true;
+        document.querySelector("#clear-console").hidden = false;
+        renderConsoleEntries();
+      }
+    }
+
+    function addObject(parentId = null) {
+      const number = objectSequence++;
+      const parent = objects.find((item) => item.id === parentId);
+      const object = {
+        id: `object-${Date.now()}-${number}`,
+        name: parent ? "Child Object" : `Object ${objects.filter((item) => !item.parentId).length + 1}`,
+        x: parent ? Math.min(92, parent.x + 7) : 30 + Math.random() * 40,
+        y: parent ? Math.max(8, parent.y - 7) : 30 + Math.random() * 35,
+        type: "Object",
+        parentId,
+        components: ["Transform", "Sprite Renderer"],
+      };
+      objects.push(object);
+      selectObject(object.id);
+      showToast(parent ? `Child added to ${parent.name}` : `${object.name} added`);
+    }
+
+    function addChildObject(parentId = selectedId) {
+      const parent = objects.find((item) => item.id === parentId);
+      if (!parent) {
+        showToast("Select an object to add a child");
+        return;
+      }
+      addObject(parent.id);
+    }
+
+    function deleteSelected() {
+      const index = objects.findIndex((object) => object.id === selectedId);
+      if (index < 0) {
+        showToast("Select an object first");
+        return;
+      }
+      const removed = objects[index];
+      const removedIds = new Set([removed.id]);
+      let expanded;
+      do {
+        expanded = false;
+        objects.forEach((object) => {
+          if (removedIds.has(object.parentId) && !removedIds.has(object.id)) {
+            removedIds.add(object.id);
+            expanded = true;
+          }
+        });
+      } while (expanded);
+      objects.splice(0, objects.length, ...objects.filter((object) => !removedIds.has(object.id)));
+      removedIds.forEach((id) => collapsedHierarchyObjects.delete(id));
+      selectedId = objects.some((object) => object.id === removed.parentId)
+        ? removed.parentId
+        : objects.find((object) => !object.parentId)?.id ?? null;
+      renderHierarchy();
+      renderInspector();
+      renderScene();
+      showToast(removedIds.size > 1 ? `${removed.name} and its children deleted` : `${removed.name} deleted`);
+    }
+
+    function setTabGroup(attribute, value, selector) {
+      document.querySelectorAll(selector).forEach((tab) => {
+        const active = tab.dataset[attribute] === value;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+    }
+
+    function runMenuAction(menu, action) {
+      popup.classList.remove("open");
+      document.querySelectorAll(".menu-button").forEach((button) => button.setAttribute("aria-expanded", "false"));
+      if (action === "Add Object") return addObject();
+      if (action === "Add Child Object") return addChildObject();
+      if (action === "Delete Selected") return deleteSelected();
+      if (action === "Add Component") {
+        const addComponentButton = inspector.querySelector("#add-component-button");
+        if (!addComponentButton) return showToast("Select an object before adding a component");
+        addComponentButton.click();
+        return;
+      }
+      if (action === "Create STAR Component") return openCustomComponentDialog();
+      if (action === "Import Assets") {
+        activeBottomTab = "project";
+        setTabGroup("bottomTab", activeBottomTab, "[data-bottom-tab]");
+        renderBottom();
+        return document.querySelector("#asset-file-input").click();
+      }
+      if (action === "Toggle Inspector") {
+        document.querySelector(".inspector").hidden = !document.querySelector(".inspector").hidden;
+        return;
+      }
+      if (action === "Toggle Hierarchy") {
+        document.querySelector(".hierarchy").hidden = !document.querySelector(".hierarchy").hidden;
+        return;
+      }
+      if (action === "Toggle Project / Console") {
+        document.querySelector(".bottom").hidden = !document.querySelector(".bottom").hidden;
+        return;
+      }
+      if (action === "Save Scene") {
+        addConsoleLog("warning", "Save Scene is not connected in this standalone frontend preview; the existing backend was not changed.");
+        return showToast("Save Scene is a preview action here");
+      }
+      if (action === "New Scene") {
+        objects.splice(0, objects.length);
+        selectedId = null;
+        collapsedHierarchyObjects.clear();
+        renderHierarchy();
+        renderInspector();
+        renderScene();
+        return showToast("New scene created");
+      }
+      if (action === "Keyboard Shortcuts") {
+        return showToast("Q Select · W Move · E Rotate · R Scale · Alt+A Add Object · Alt+Insert Add Child · Ctrl+S Save · Ctrl+Alt+N New Scene · Delete Remove · Space Play/Stop");
+      }
+      showToast(`${action} selected`);
+    }
+
+    document.querySelectorAll(".menu-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const isOpen = popup.classList.contains("open") && popup.dataset.menu === button.dataset.menu;
+        popup.replaceChildren();
+        popup.dataset.menu = button.dataset.menu;
+        if (!isOpen) {
+          for (const action of menuActions[button.dataset.menu]) {
+            const item = document.createElement("button");
+            item.className = "menu-item";
+            item.role = "menuitem";
+            const label = document.createElement("span");
+            label.textContent = action;
+            item.append(label);
+            if (menuShortcuts[action]) {
+              const shortcut = document.createElement("kbd");
+              shortcut.className = "menu-shortcut";
+              shortcut.textContent = menuShortcuts[action];
+              item.append(shortcut);
+            }
+            item.addEventListener("click", () => runMenuAction(button.dataset.menu, action));
+            popup.append(item);
+          }
+          popup.classList.add("open");
+        } else {
+          popup.classList.remove("open");
+        }
+        document.querySelectorAll(".menu-button").forEach((other) => {
+          other.setAttribute("aria-expanded", String(!isOpen && other === button));
+        });
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".topbar")) {
+        popup.classList.remove("open");
+        document.querySelectorAll(".menu-button").forEach((button) => button.setAttribute("aria-expanded", "false"));
+      }
+    });
+
+    document.querySelectorAll("[data-center-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeCenterTab = tab.dataset.centerTab;
+        setTabGroup("centerTab", activeCenterTab, "[data-center-tab]");
+        renderScene();
+      });
+    });
+
+    document.querySelectorAll("[data-bottom-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeBottomTab = tab.dataset.bottomTab;
+        setTabGroup("bottomTab", activeBottomTab, "[data-bottom-tab]");
+        renderBottom();
+      });
+    });
+
+    const assetFileInput = document.querySelector("#asset-file-input");
+    document.querySelector("#import-assets").addEventListener("click", () => assetFileInput.click());
+    assetFileInput.addEventListener("change", () => {
+      importAssetFiles(assetFileInput.files);
+      assetFileInput.value = "";
+    });
+    document.querySelector("#clear-console").addEventListener("click", () => {
+      consoleLogs.length = 0;
+      consoleFilter = "all";
+      consoleQuery = "";
+      const search = bottomContent.querySelector(".console-search");
+      if (search) search.value = "";
+      renderConsoleEntries();
+      showToast("Console cleared");
+    });
+    bottomContent.addEventListener("dragover", (event) => {
+      if (!Array.from(event.dataTransfer?.types || []).includes("Files")) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "copy";
+      bottomContent.classList.add("drag-over");
+    });
+    bottomContent.addEventListener("dragleave", (event) => {
+      if (!bottomContent.contains(event.relatedTarget)) bottomContent.classList.remove("drag-over");
+    });
+    bottomContent.addEventListener("drop", (event) => {
+      if (!Array.from(event.dataTransfer?.types || []).includes("Files")) return;
+      event.preventDefault();
+      bottomContent.classList.remove("drag-over");
+      importAssetFiles(event.dataTransfer.files);
+    });
+
+    function setActiveTool(toolName) {
+      activeTool = toolName;
+      document.querySelectorAll("[data-tool]").forEach((tool) => {
+        const active = tool.dataset.tool === toolName;
+        tool.classList.toggle("active", active);
+        tool.setAttribute("aria-pressed", String(active));
+      });
+      renderScene();
+    }
+
+    document.querySelectorAll("[data-tool]").forEach((tool) => {
+      tool.setAttribute("aria-pressed", String(tool.dataset.tool === activeTool));
+      tool.addEventListener("click", () => setActiveTool(tool.dataset.tool));
+    });
+
+    document.querySelector("#add-object").addEventListener("click", () => addObject());
+    document.querySelector("#add-root-object").addEventListener("click", () => addObject());
+    document.querySelector("#add-child").addEventListener("click", () => addChildObject());
+    document.querySelector("#grid-toggle").addEventListener("click", () => {
+      sceneGridVisible = !sceneGridVisible;
+      syncSceneViewport();
+    });
+    document.querySelector("#snap-toggle").addEventListener("click", () => {
+      snapToGrid = !snapToGrid;
+      syncSceneViewport();
+    });
+    document.querySelector("#zoom-in").addEventListener("click", () => zoomScene(1.2));
+    document.querySelector("#zoom-out").addEventListener("click", () => zoomScene(1 / 1.2));
+    document.querySelector("#zoom-fit").addEventListener("click", () => {
+      sceneZoom = 1;
+      scenePanX = 0;
+      scenePanY = 0;
+      syncSceneViewport();
+    });
+    document.querySelector("#frame-active-camera").addEventListener("click", frameActiveCamera);
+    document.addEventListener("keydown", (event) => {
+      const target = event.target;
+      const typing = target instanceof HTMLElement
+        && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+      if (typing && !(event.ctrlKey && event.key.toLowerCase() === "s")) return;
+
+      const key = event.key.toLowerCase();
+      if (event.ctrlKey && event.altKey && key === "n") {
+        event.preventDefault();
+        return runMenuAction("File", "New Scene");
+      }
+      if (event.ctrlKey && event.shiftKey && key === "i") {
+        event.preventDefault();
+        return runMenuAction("Assets", "Import Assets");
+      }
+      if (event.ctrlKey && key === "s") {
+        event.preventDefault();
+        return runMenuAction("File", "Save Scene");
+      }
+      if (event.altKey && key === "a") {
+        event.preventDefault();
+        return addObject();
+      }
+      if (event.altKey && event.key === "Insert") {
+        event.preventDefault();
+        return addChildObject();
+      }
+      if (event.key === "Delete" || event.key === "Backspace") {
+        event.preventDefault();
+        return deleteSelected();
+      }
+      if (!event.ctrlKey && !event.altKey && !event.metaKey && key === "g") {
+        event.preventDefault();
+        if (event.shiftKey) snapToGrid = !snapToGrid;
+        else sceneGridVisible = !sceneGridVisible;
+        syncSceneViewport();
+        return;
+      }
+      if (!event.ctrlKey && !event.altKey && !event.metaKey && (key === "+" || key === "=")) {
+        event.preventDefault();
+        return zoomScene(1.2);
+      }
+      if (!event.ctrlKey && !event.altKey && !event.metaKey && key === "-") {
+        event.preventDefault();
+        return zoomScene(1 / 1.2);
+      }
+      if (!event.ctrlKey && !event.altKey && !event.metaKey && key === "home") {
+        event.preventDefault();
+        sceneZoom = 1;
+        scenePanX = 0;
+        scenePanY = 0;
+        return syncSceneViewport();
+      }
+      if (!event.ctrlKey && !event.altKey && !event.metaKey && event.shiftKey && key === "c") {
+        event.preventDefault();
+        return frameActiveCamera();
+      }
+      if (!event.ctrlKey && !event.altKey && !event.metaKey) {
+        const tool = { q: "select", w: "move", e: "rotate", r: "scale" }[key];
+        if (tool) {
+          event.preventDefault();
+          setActiveTool(tool);
+        } else if (event.code === "Space") {
+          event.preventDefault();
+          (playing ? document.querySelector("#stop-button") : document.querySelector("#play-button")).click();
+        } else if (key === "f" && selectedId) {
+          event.preventDefault();
+          focusSelectedObject();
+        }
+      }
+    });
+
+    document.querySelector("#play-button").addEventListener("click", () => {
+      playing = true;
+      activeCenterTab = "game";
+      setTabGroup("centerTab", "game", "[data-center-tab]");
+      document.querySelector("#play-button").classList.add("active");
+      document.querySelector("#play-button").setAttribute("aria-pressed", "true");
+      document.querySelector("#stop-button").disabled = false;
+      document.querySelector("#stop-button").setAttribute("aria-pressed", "false");
+      addConsoleLog("info", "Game preview started.");
+      renderBottom();
+      renderScene();
+      showToast("Game started");
+    });
+    document.querySelector("#stop-button").addEventListener("click", () => {
+      if (!playing) return;
+      playing = false;
+      activeCenterTab = "scene";
+      setTabGroup("centerTab", "scene", "[data-center-tab]");
+      document.querySelector("#play-button").classList.remove("active");
+      document.querySelector("#play-button").setAttribute("aria-pressed", "false");
+      document.querySelector("#stop-button").disabled = true;
+      document.querySelector("#stop-button").setAttribute("aria-pressed", "false");
+      addConsoleLog("info", "Game preview stopped.");
+      renderBottom();
+      renderScene();
+      showToast("Game stopped");
+    });
+
+    consoleLogs.push({
+      level: "info",
+      message: "STAR Studio ready. Project and asset changes in this mockup are preview-only.",
+      time: new Date().toLocaleTimeString([], { hour12: false }),
+    });
+    setIcons();
+    renderHierarchy();
+    renderInspector();
+    renderBottom();
+    renderScene();
+  </script>
+</body>
+</html>
