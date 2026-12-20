@@ -43,7 +43,7 @@ additive      ::= multiplicative (("+" | "-") multiplicative)* ;
 multiplicative::= unary (("*" | "/" | "%") unary)* ;
 unary         ::= ("+" | "-" | "NOT") unary
                 | primary ;
-primary       ::= integer | float | string | "true" | "false" | "null"
+primary       ::= integer | float | string | "yes" | "no" | "nothing"
                 | identifier | list | dictionary | call_expression
                 | "(" expression ")" ;
 collection_suffix
@@ -55,13 +55,13 @@ This specification describes the implemented STAR interpreter. Keywords are case
 
 ## Values and variables
 
-The value types are integer, floating-point number, string, boolean, null, list, and dictionary. Booleans are `true` and `false`; the null value is `null`. Strings use single or double quotes and support `\\`, `\"`, `\'`, `\n`, `\r`, and `\t` escapes.
+The value types are integer, floating-point number, string, boolean, nothing, list, and dictionary. Booleans are `yes` and `no`; the nothing value is `nothing`. Strings use single or double quotes and support `\\`, `\"`, `\'`, `\n`, `\r`, and `\t` escapes.
 
 ```star
 remember score as 10
 remember player_name as "Alex"
-remember ready as true
-remember absent as null
+remember ready as yes
+remember absent as nothing
 set score to 20
 change score by 1
 ```
@@ -131,7 +131,7 @@ show greet()
 show greet("STAR")
 ```
 
-Actions without a `return` produce `null`. Bare `return` also returns `null`. Actions can be invoked in expressions or as statements with `do`.
+Actions without a `return` produce `nothing`. Bare `return` also returns `nothing`. Actions can be invoked in expressions or as statements with `do`.
 
 ## Collections
 

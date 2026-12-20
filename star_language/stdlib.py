@@ -113,6 +113,12 @@ def _math_functions() -> dict[str, NativeFunction]:
         "floor": unary_math("floor", math.floor),
         "ceiling": unary_math("ceiling", math.ceil),
         "square": unary_math("square", lambda value: value * value),
+        "sqrt": unary_math("sqrt", math.sqrt),
+        "pi": _make_function("pi", 0, 0, lambda *_: math.pi),
+        "e": _make_function("e", 0, 0, lambda *_: math.e),
+        "tan": unary_math("tan", math.tan),
+        "pow": _make_function("pow", 2, 2, lambda args, line, col, _: math.pow(_number(args[0], "pow", line, col), _number(args[1], "pow", line, col))),
+        "sign": unary_math("sign", lambda x: 1 if x > 0 else (-1 if x < 0 else 0)),
         "min": min_max("min", min),
         "max": min_max("max", max),
     }
@@ -179,8 +185,18 @@ def _text_functions() -> dict[str, NativeFunction]:
         value = _string(args[0], "text.trim", line, col)
         return value.strip()
 
+    def at(args, line, col, _):
+        value = _string(args[0], "text.at", line, col)
+        index = args[1]
+        if type(index) is not int:
+            raise RuntimeStarError("text.at expects an integer index", line, col)
+        if index < 0 or index >= len(value):
+            raise RuntimeStarError("text.at index is out of range", line, col)
+        return value[index]
+
     return {
         "length": _make_function("text.length", 1, 1, lambda args, line, col, _: len(args[0]) if type(args[0]) in (str, list, dict) else _bad_type("text.length", line, col)),
+        "at": _make_function("text.at", 2, 2, at),
         "uppercase": _make_function("text.uppercase", 1, 1, lambda args, line, col, _: _string(args[0], "text.uppercase", line, col).upper()),
         "lowercase": _make_function("text.lowercase", 1, 1, lambda args, line, col, _: _string(args[0], "text.lowercase", line, col).lower()),
         "trim": _make_function("text.trim", 1, 1, trim),

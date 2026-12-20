@@ -47,11 +47,11 @@ class RuntimeAndCliTests(unittest.TestCase):
     def test_cli_prints_booleans_null_and_collections_as_star_values(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "values.st"
-            path.write_text('show true\nshow null\nshow ["a", false]\n', encoding="utf-8")
+            path.write_text('show yes\nshow nothing\nshow ["a", no]\n', encoding="utf-8")
             output = io.StringIO()
             with contextlib.redirect_stdout(output):
                 self.assertEqual(main([str(path)]), 0)
-            self.assertEqual(output.getvalue().splitlines(), ["true", "null", '["a",false]'])
+            self.assertEqual(output.getvalue().splitlines(), ["yes", "nothing", '["a",no]'])
 
     def test_cli_file_not_found_and_syntax_error_codes(self):
         error = io.StringIO()

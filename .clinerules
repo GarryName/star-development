@@ -1,0 +1,9 @@
+# Project: 2D Unity-style game engine in Python
+- Working folder: Game Engine
+- Runtime: pygame-ce. Physics: pymunk. Editor: PySide6.
+- engine/ must never import from editor/.
+- Objects use GameObject + Component. Scenes are versioned JSON.
+- Do only the task asked. Don't add extra features.
+- Add pytest tests for engine logic and run them.
+- After each task, say what changed and how I can check it.
+- Ask before adding a dependency or changing the architecture.

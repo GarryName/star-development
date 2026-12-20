@@ -15,7 +15,7 @@ PRECEDENCE = {"or": 1, "and": 2, "comparison": 3, "+": 4, "-": 4, "*": 5, "/": 5
 RESERVED_WORDS = {
     "remember", "set", "change", "show", "if", "otherwise", "end", "repeat",
     "times", "while", "until", "create", "action", "do", "return", "as", "to",
-    "by", "true", "false", "null", "and", "or", "not", "is", "greater", "less", "equal",
+    "by", "yes", "no", "nothing", "and", "or", "not", "is", "greater", "less", "equal",
     "stop", "break", "continue", "repeating",
     "try", "handle", "error",
     "div",
@@ -224,11 +224,11 @@ class Parser:
             left = self._template(token) if token.kind == "STRING" and "${" in str(token.value) else ast.Literal(token.line, token.column, token.value)
         elif token.kind == "IDENT":
             word = str(token.value).casefold()
-            if word == "true":
+            if word == "yes":
                 left = ast.Literal(token.line, token.column, True)
-            elif word == "false":
+            elif word == "no":
                 left = ast.Literal(token.line, token.column, False)
-            elif word == "null":
+            elif word == "nothing":
                 left = ast.Literal(token.line, token.column, None)
             elif word == "not":
                 left = ast.Unary(token.line, token.column, "not", self._expression(6))
@@ -313,10 +313,10 @@ class Parser:
         self._skip_newlines()
         while not self._check("}"):
             key = self._peek()
-            if key.kind not in ("IDENT", "STRING", "NUMBER"):
-                raise ParseError("Expected a dictionary key", key.line, key.column)
+            if key.kind not in ("IDENT", "STRING"):
+                raise ParseError("Dictionary keys must be strings", key.line, key.column)
             self._advance()
-            key_name = key.value
+            key_name = str(key.value)
             if key_name in keys:
                 raise ParseError(f"Duplicate dictionary key {key_name!r}", key.line, key.column)
             keys.add(key_name)

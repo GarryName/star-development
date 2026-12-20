@@ -16,7 +16,7 @@ class ToolingTests(unittest.TestCase):
         source = (
             "remember result as (1 + 2) * 3\n"
             'show "result=${result}"\n'
-            "if result is greater than 5 AND true\nshow result\notherwise\nshow 0\nend\n"
+            "if result is greater than 5 AND yes\nshow result\notherwise\nshow 0\nend\n"
         )
         formatted = format_program(source)
         output = []
@@ -91,13 +91,13 @@ class ToolingTests(unittest.TestCase):
     def test_cli_format_check_and_write(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "messy.st"
-            path.write_text("if true\nshow 1\nend\n", encoding="utf-8")
+            path.write_text("if yes\nshow 1\nend\n", encoding="utf-8")
             stderr = io.StringIO()
             with contextlib.redirect_stderr(stderr):
                 self.assertEqual(main(["fmt", str(path), "--check"]), 1)
             self.assertIn("needs formatting", stderr.getvalue())
             self.assertEqual(main(["fmt", str(path), "--write"]), 0)
-            self.assertEqual(path.read_text(encoding="utf-8"), "if true\n    show 1\nend\n")
+            self.assertEqual(path.read_text(encoding="utf-8"), "if yes\n    show 1\nend\n")
 
     def test_cli_static_check_warnings_and_errors(self):
         with tempfile.TemporaryDirectory() as directory:

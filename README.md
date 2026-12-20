@@ -1,7 +1,6 @@
 # STAR Language v1.0
 
-STAR Technologies v1.0 packages the STAR Language interpreter, the 2D
-STAR Engine and the STAR Studio desktop shell.
+STAR v1.0 packages the STAR Language interpreter and standard library.
 
 STAR is a small, independent programming language with an English-like syntax. The interpreter is written in Python; STAR programs are parsed and executed as STAR, never as Python code. It has no NVIDIA API requirement and no runtime dependencies.
 
@@ -48,13 +47,13 @@ Keywords and the comparison/logical phrases are case-insensitive; identifiers ar
 ```star
 remember score as 10
 remember player_name as "Alex"
-remember alive as true
+remember alive as yes
 set score to score + 5
 change score by 1
 show score
 ```
 
-Values are integers, floating-point numbers, strings (single or double quoted), booleans (`true`/`false`), and `null`. Integers are limited to 13,280 bits (about 4,000 decimal digits), and floating-point values must be finite. Arithmetic supports `+`, `-`, `*`, `/`, `%`, unary signs, and parentheses. `+` also concatenates two strings. Division produces a floating-point result.
+Values are integers, floating-point numbers, strings (single or double quoted), booleans (`yes`/`no`), and `nothing`. Integers are limited to 13,280 bits (about 4,000 decimal digits), and floating-point values must be finite. Arithmetic supports `+`, `-`, `*`, `/`, `%`, unary signs, and parentheses. `+` also concatenates two strings. Division produces a floating-point result.
 
 Conditions use `is equal to`, `is not equal to`, `is greater than`, `is less than`, `is greater than or equal to`, or `is less than or equal to`. Logical precedence is `NOT`, then `AND`, then `OR`; arithmetic binds more tightly than comparisons.
 
@@ -163,76 +162,23 @@ show t.uppercase("star")
 
 The modules are `math`, `random`, `text`, `json`, `files`, `time`, `collections`, and `console`. Use `console.ask(prompt?)` to read a line of terminal input. Function names and signatures are documented by `star docs` and in [CLI_REFERENCE.md](CLI_REFERENCE.md). File functions are restricted to paths under the entry program directory; `files.read` and `files.write` are capped at 10 MiB.
 
-## Example project
+## Example projects
 
-[STAR Table Blackjack](examples/blackjack/README.md) is a standalone interactive STAR project demonstrating the language features through v1.0, including module imports, collections, standard-library calls, error handling, and project-local save data. Run it with `star examples\blackjack\main.st`.
+See `examples/` for runnable STAR programs covering collections, functions, modules, error handling, text adventures, scheduling, search engines, hash chains, consensus simulation, graph analytics, compilers, task scheduling, neural networks, SAT solving, ray tracing, physics, symbolic math, B-tree databases, genetic algorithms, compression, and game-tree minimax.
 
-## STAR Engine STAR scripting
+## Examples list
 
-The optional STAR Engine package provides the Pygame CE window and game loop, primitive drawing, scenes, game objects, hierarchical transforms, lifecycle-managed components, keyboard/mouse input, safe cached image loading, sprite components, scene-level 2D cameras, sprite sheets, time-based sprite animation, ordered rendering layers, composited opacity, parallax backgrounds, cached-font text drawing, a delta-time 2D particle system, an optional Pymunk-backed physics API, and a complete optional Pygame CE mixer audio system. v1.0 also provides controlled STAR-script integration with isolated interpreters, project-confined scripts, source-located errors, lifecycle callbacks and opaque engine handles.
+## Standalone builds
 
-Install the engine dependency and editable project entry point:
-
-```powershell
-python -m pip install -e ".[engine]"
-star-engine --version
-star-engine
-```
-
-Starting `star-engine` opens the moving-shape demo until the window is closed. Verify audio initialization with `star-engine audio-check`. Run examples with `python examples\engine\moving_shape.py`, `python examples\engine\scenes.py`, `python examples\engine\input_assets_demo.py`, `python examples\engine\sprite_camera_demo.py`, `python examples\engine\animation_demo.py`, `python examples\engine\render_layers_demo.py`, `python examples\engine\particle_showcase.py`, `python examples\engine\physics_playground.py`, and `python examples\engine\audio_showcase.py`. The audio showcase controls are displayed in its window; its original synthesized sounds/music are licensed CC0 in `examples\engine\audio_assets\LICENSE.txt`. Audio installation, API, and file formats are documented in [docs/STAR_ENGINE_AUDIO.md](docs/STAR_ENGINE_AUDIO.md). Public input and asset APIs are documented in [docs/STAR_ENGINE_INPUT_ASSETS.md](docs/STAR_ENGINE_INPUT_ASSETS.md); graphics and particles in [docs/STAR_ENGINE_GRAPHICS.md](docs/STAR_ENGINE_GRAPHICS.md) and [docs/STAR_ENGINE_PARTICLES.md](docs/STAR_ENGINE_PARTICLES.md); physics in [docs/STAR_ENGINE_PHYSICS.md](docs/STAR_ENGINE_PHYSICS.md); the staged roadmap is in [docs/STAR_ENGINE_ROADMAP.md](docs/STAR_ENGINE_ROADMAP.md). The base `star-language` install does not require Pygame CE, Pymunk, or audio packages.
-
-Run a STAR-scripted engine project directly:
+The base STAR Language package has no game-engine dependency and runs anywhere Python 3.10+ runs. To build a standalone executable for your platform, use PyInstaller against the `star_language` entry point:
 
 ```powershell
-star-engine run examples\star_adventure\main.st
+python -m pip install pyinstaller
+python -m PyInstaller --noconfirm --onefile star_language/cli.py --name star
+.\dist\star.exe --version
 ```
 
-See [the STAR Adventure project](examples/star_adventure/README.md) and
-[the STAR scripting API](docs/STAR_ENGINE_SCRIPTING.md).
-
-### Performance profiling
-
-Pass `profiling=True` to `Engine` to enable opt-in frame and memory diagnostics:
-
-```python
-engine = Engine(project_root=root, profiling=True)
-engine.run(max_frames=600)
-print(engine.profiler.statistics())
-print(engine.profiler.memory_snapshot())
-```
-
-Run the repeatable headless object benchmark with:
-
-```powershell
-python examples\engine\performance_benchmark.py
-```
-
-The baseline, environment and limitations are recorded in
-[docs/performance/BASELINE.md](docs/performance/BASELINE.md).
-
-Particle emitter controls, limits, variation, time-step behavior and showcase
-details are documented in [docs/STAR_ENGINE_PARTICLES.md](docs/STAR_ENGINE_PARTICLES.md).
-
-Run the physics playground with `python examples\engine\physics_playground.py`;
-it demonstrates rigid bodies, platforms, material settings, sensors, debug
-rendering and object spawning. `python examples\engine\physics_benchmark.py`
-measures physics and headless rendering at multiple body counts. See the
-[physics API guide](docs/STAR_ENGINE_PHYSICS.md). Pymunk is included in the
-optional `engine` extra; the base STAR Language package remains independent of
-Pygame CE and Pymunk.
-
-### Build a standalone Windows executable
-
-From the project directory, install the engine build tools and create a single-file executable:
-
-```powershell
-python -m pip install -e ".[engine-build]"
-python -m PyInstaller --noconfirm --clean --distpath dist-v1.0-final --workpath build-v1.0-final star-engine.spec
-.\dist-v1.0-final\star-engine.exe --version
-.\dist-v1.0-final\star-engine.exe audio-check
-```
-
-The verified v1.0 executable is `dist-v1.0-final\star-engine.exe`. It bundles the engine, Pygame CE (including its audio mixer backend), Pymunk and the STAR scripting bridge; users can run it without installing Python or those packages. `audio-check` initializes the audio device and confirms the packaged mixer; opening the executable starts the moving-shape window. Run `star-engine.exe run examples\star_adventure\main.st` from a project layout that includes that relative project. Rebuild on Windows for the Windows executable.
+Optional engine extras (Pygame CE, Pymunk, STAR Studio) were removed from this open-source release; only the core STAR Language interpreter and standard library ship here.
 
 ## Errors and debugging
 
@@ -276,7 +222,6 @@ A STAR program can then `use host engine as game`. Native actions receive deep-c
 - [LANGUAGE_SPEC.md](LANGUAGE_SPEC.md) — implemented syntax and runtime semantics.
 - [CLI_REFERENCE.md](CLI_REFERENCE.md) — commands, options, and exit codes.
 - [COMPATIBILITY.md](COMPATIBILITY.md) — backward-compatibility policy.
-- [BUILD_STATUS.md](BUILD_STATUS.md) — milestone and verification record.
 
 ## Development
 
@@ -286,6 +231,6 @@ Run the automated suite using the installed Python interpreter:
 python -m unittest discover -s tests -v
 ```
 
-See `examples\` for runnable programs, including [collections.st](examples/collections.st) and [modules_demo.st](examples/modules_demo.st). The existing `1.py` STAR Agent is separate and remains unchanged.
+See `examples\` for runnable programs, including `examples\01_basics.st`, `examples\03_collections.st`, `examples\04_modules.st`, and the advanced examples numbered `11` through `27`.
 
-Run the dependency-free microbenchmark with `python benchmarks\benchmark_interpreter.py`. AST slotting reduced the benchmark parse peak from 4,651 bytes to 2,764 bytes in the recorded Windows/Python 3.14 run; timing varies between runs. STAR targets Python 3.10+ and uses platform-neutral Python and filesystem APIs; Linux/macOS execution has not been separately validated in this environment.
+Run the automated test suite with `python -m unittest discover -s tests -v`. STAR targets Python 3.10+ and uses platform-neutral Python and filesystem APIs; Linux/macOS execution has not been separately validated in this environment.

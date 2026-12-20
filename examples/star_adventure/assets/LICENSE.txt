@@ -1,5 +1,0 @@
-Generated placeholder artwork
-
-The adventurer and star gem PNG files in this directory were generated
-procedurally for this project. They are original project assets and may be
-used, modified, and redistributed with this project under the project license.

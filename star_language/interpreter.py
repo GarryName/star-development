@@ -395,8 +395,8 @@ class Interpreter:
                 collection[key] = value
                 return
             if type(collection) is dict:
-                if type(key) not in (str, int, float):
-                    raise RuntimeStarError("Dictionary indices must be strings or numbers", target.line, target.column)
+                if type(key) is not str:
+                    raise RuntimeStarError("Dictionary indices must be strings", target.line, target.column)
                 if key not in collection:
                     raise RuntimeStarError(f"Dictionary has no key {key!r}", target.line, target.column)
                 collection[key] = value
@@ -430,8 +430,8 @@ class Interpreter:
                     raise RuntimeStarError(f"List index {key} is out of range", target.line, target.column)
                 return collection[key], lambda value: collection.__setitem__(key, value)
             if type(collection) is dict:
-                if type(key) not in (str, int, float):
-                    raise RuntimeStarError("Dictionary indices must be strings or numbers", target.line, target.column)
+                if type(key) is not str:
+                    raise RuntimeStarError("Dictionary indices must be strings", target.line, target.column)
                 if key not in collection:
                     raise RuntimeStarError(f"Dictionary has no key {key!r}", target.line, target.column)
                 return collection[key], lambda value: collection.__setitem__(key, value)
@@ -447,8 +447,8 @@ class Interpreter:
                 raise RuntimeStarError(f"List index {key} is out of range", expression.line, expression.column)
             return collection[key]  # Python handles negative indices natively
         if type(collection) is dict:
-            if type(key) not in (str, int, float):
-                raise RuntimeStarError("Dictionary indices must be strings or numbers", expression.line, expression.column)
+            if type(key) is not str:
+                raise RuntimeStarError("Dictionary indices must be strings", expression.line, expression.column)
             if key not in collection:
                 raise RuntimeStarError(f"Dictionary has no key {key!r}", expression.line, expression.column)
             return collection[key]
@@ -509,6 +509,9 @@ class Interpreter:
 
     @classmethod
     def _deep_equal(cls, left: object, right: object, seen: set[tuple[int, int]]) -> bool:
+        # Numeric types (int/float) should compare by value, not type
+        if type(left) in (int, float) and type(right) in (int, float):
+            return left == right
         if type(left) is not type(right):
             return False
         if type(left) not in (list, dict):
@@ -595,11 +598,11 @@ class Interpreter:
     @classmethod
     def _format_value(cls, value: object, active: set[int] | None = None) -> str:
         if value is None:
-            return "null"
+            return "nothing"
         if value is True:
-            return "true"
+            return "yes"
         if value is False:
-            return "false"
+            return "no"
         if active is None:
             active = set()
         if type(value) is list:
@@ -644,18 +647,18 @@ class Interpreter:
     @staticmethod
     def _print_value(value: object) -> None:
         if value is None:
-            print("null")
+            print("nothing")
         elif value is True:
-            print("true")
+            print("yes")
         elif value is False:
-            print("false")
+            print("no")
         elif type(value) in (list, dict):
             print(json.dumps(
                 Interpreter._json_safe(value),
                 ensure_ascii=False,
                 separators=(",", ":"),
                 allow_nan=False,
-            ))
+            ).replace("true", "yes").replace("false", "no").replace("null", "nothing"))
         else:
             print(value)
 

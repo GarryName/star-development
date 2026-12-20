@@ -40,6 +40,8 @@ class Environment:
     def assign(self, name: str, value: object, line: int, column: int) -> None:
         if name in self.values:
             self.values[name] = value
+        elif self.parent is not None:
+            self.parent.assign(name, value, line, column)
         else:
             raise RuntimeStarError(f"Undefined variable {name!r}", line, column)
 
@@ -58,7 +60,7 @@ def validate_value(value: object, line: int, column: int, seen: set[int] | None 
         current = pending.pop()
         if type(current) is int:
             if current.bit_length() > MAX_INTEGER_BITS:
-                raise RuntimeStarError("Integer exceeds the supported range", line, column)
+                raise RuntimeStarError("Integer outside the supported range", line, column)
             continue
         if type(current) is float:
             if not math.isfinite(current):

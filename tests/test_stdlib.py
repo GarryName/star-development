@@ -56,6 +56,7 @@ class StandardLibraryTests(unittest.TestCase):
             self.run_star(
                 "use text as t\n"
                 'show t.length("hello")\n'
+                'show t.at("hello", 1)\n'
                 'show t.uppercase("hey")\n'
                 'show t.lowercase("HEY")\n'
                 'show t.contains("hello", "ell")\n'
@@ -63,14 +64,20 @@ class StandardLibraryTests(unittest.TestCase):
                 'show t.split("a,b", ",")\n'
                 'show t.join("-", ["a", "b"])\n'
             ),
-            [5, "HEY", "hey", True, "bonono", ["a", "b"], "a-b"],
+            [5, "e", "HEY", "hey", True, "bonono", ["a", "b"], "a-b"],
         )
+
+    def test_text_at_rejects_invalid_indexes(self):
+        with self.assertRaisesRegex(RuntimeStarError, "integer index"):
+            self.run_star('use text as t\nshow t.at("abc", 1.5)\n')
+        with self.assertRaisesRegex(RuntimeStarError, "out of range"):
+            self.run_star('use text as t\nshow t.at("abc", 3)\n')
 
     def test_json_round_trip(self):
         self.assertEqual(
             self.run_star(
                 'use json as j\n'
-                'remember source as {"name": "Alex", "items": [1, true, null]}\n'
+                'remember source as {"name": "Alex", "items": [1, yes, nothing]}\n'
                 'remember encoded as j.encode(source)\n'
                 'remember decoded as j.parse(encoded)\n'
                 'show decoded.name\nshow decoded.items\n'

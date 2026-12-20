@@ -32,7 +32,7 @@ def _needs_quotes(key: str) -> bool:
     reserved = {
         "remember", "set", "change", "show", "if", "otherwise", "end", "repeat",
         "times", "while", "until", "create", "action", "do", "return", "as", "to",
-        "by", "true", "false", "null", "and", "or", "not", "is", "greater", "less",
+        "by", "yes", "no", "nothing", "and", "or", "not", "is", "greater", "less",
         "equal", "stop", "continue", "repeating", "try", "handle", "error",
     }
     return key.casefold() in reserved
@@ -45,11 +45,11 @@ def format_expression(expression: ast.Expr) -> str:
 def _format_expression(expression: ast.Expr, parent_precedence: int = 0) -> str:
     if isinstance(expression, ast.Literal):
         if expression.value is None:
-            return "null"
+            return "nothing"
         if expression.value is True:
-            return "true"
+            return "yes"
         if expression.value is False:
-            return "false"
+            return "no"
         if isinstance(expression.value, str):
             return _quote(expression.value)
         return repr(expression.value)

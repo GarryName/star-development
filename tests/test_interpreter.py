@@ -32,10 +32,10 @@ class InterpreterTests(unittest.TestCase):
         self.assertEqual(
             execute(
                 "remember score as 60\n"
-                "if score is greater than 50 AND NOT false\n"
+                "if score is greater than 50 AND NOT no\n"
                 "show \"pass\"\notherwise\nshow \"fail\"\nend\n"
                 "if score is less than 10 OR score is equal to 60\n"
-                "show true\nend\n"
+                "show yes\nend\n"
             ),
             ["pass", True],
         )
@@ -80,7 +80,7 @@ class InterpreterTests(unittest.TestCase):
 
     def test_loop_execution_limit(self):
         with self.assertRaisesRegex(RuntimeStarError, "Execution limit"):
-            execute("repeat while true\nshow 1\nend\n", max_steps=10)
+            execute("repeat while yes\nshow 1\nend\n", max_steps=10)
 
     def test_incorrect_types(self):
         with self.assertRaisesRegex(RuntimeStarError, "requires numeric"):
@@ -113,10 +113,10 @@ class InterpreterTests(unittest.TestCase):
 
     def test_integer_growth_cannot_escape_python_numeric_limits(self):
         source = "remember value as " + "9" * 3000 + "\nshow value * value\n"
-        with self.assertRaisesRegex(RuntimeStarError, "Integer exceeds the supported range"):
+        with self.assertRaisesRegex(RuntimeStarError, "Integer outside the supported range"):
             execute(source)
 
-        with self.assertRaisesRegex(RuntimeStarError, "Integer exceeds the supported range"):
+        with self.assertRaisesRegex(RuntimeStarError, "Integer outside the supported range"):
             execute("show " + "9" * 4100 + "\n")
 
     def test_cyclic_collections_render_without_python_tracebacks(self):
@@ -135,7 +135,7 @@ class InterpreterTests(unittest.TestCase):
             ["[<cycle>]"],
         )
 
-    def test_action_without_return_yields_null(self):
+    def test_action_without_return_yields_nothing(self):
         self.assertEqual(execute("create action empty\nend\nshow empty()\n"), [None])
 
     def test_all_comparison_phrases(self):

@@ -8,7 +8,7 @@ from star_language.interpreter import Interpreter
 class DocumentationExampleTests(unittest.TestCase):
     def test_language_documentation_examples_parse(self):
         examples = (
-            'remember score as 0\nremember name as "Alex"\nremember alive as true\n',
+            'remember score as 0\nremember name as "Alex"\nremember alive as yes\n',
             'remember total as 10 + 20\nremember result as 100 / 5\n',
             'if 10 is greater than 5\nshow "Passed"\notherwise\nshow "Failed"\nend\n',
             'repeat (3) times\nshow "Again"\nend\n',

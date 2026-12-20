@@ -12,9 +12,9 @@ def run(source):
 
 
 class LanguageV04Tests(unittest.TestCase):
-    def test_null_values_and_bare_return(self):
+    def test_nothing_values_and_bare_return(self):
         self.assertEqual(
-            run("remember value as null\nshow value\ncreate action empty()\nreturn\nend\nshow empty()\n"),
+            run("remember value as nothing\nshow value\ncreate action empty()\nreturn\nend\nshow empty()\n"),
             [None, None],
         )
 
@@ -84,14 +84,14 @@ class LanguageV04Tests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeStarError, "only be used inside a loop"):
             run("stop repeating\n")
 
-    def test_interpolation_supports_expressions_and_null_and_booleans(self):
+    def test_interpolation_supports_expressions_and_nothing_and_booleans(self):
         self.assertEqual(
             run(
                 'remember name as "Ada"\n'
                 'remember score as 20\n'
-                'show "Hi ${name}, next=${score + 1}, active=${true}, value=${null}"\n'
+                'show "Hi ${name}, next=${score + 1}, active=${yes}, value=${nothing}"\n'
             ),
-            ["Hi Ada, next=21, active=true, value=null"],
+            ["Hi Ada, next=21, active=yes, value=nothing"],
         )
 
     def test_interpolation_accepts_nested_collection_expression(self):
@@ -125,8 +125,8 @@ class LanguageV04Tests(unittest.TestCase):
         self.assertEqual(
             run(
                 'remember value as 0\n'
-                'if false AND (1 / 0 is equal to 0)\nshow 1\nend\n'
-                'if true OR (1 / 0 is equal to 0)\nshow 2\nend\n'
+                'if no AND (1 / 0 is equal to 0)\nshow 1\nend\n'
+                'if yes OR (1 / 0 is equal to 0)\nshow 2\nend\n'
             ),
             [2],
         )

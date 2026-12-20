@@ -166,9 +166,9 @@ class CollectionInterpreterTests(unittest.TestCase):
     def test_collection_equality_checks_nested_types(self):
         self.assertEqual(
             execute(
-                'show [true] is equal to [1]\n'
-                'show {"value": true} is equal to {"value": 1}\n'
-                'show [1, {"ok": false}] is equal to [1, {"ok": false}]\n'
+                'show [yes] is equal to [1]\n'
+                'show {"value": yes} is equal to {"value": 1}\n'
+                'show [1, {"ok": no}] is equal to [1, {"ok": no}]\n'
             ),
             [False, False, True],
         )
@@ -217,7 +217,7 @@ class CollectionInterpreterTests(unittest.TestCase):
     def test_remove_uses_strict_deep_equality(self):
         self.assertEqual(
             execute(
-                "remember values as [[true], [1]]\n"
+                "remember values as [[yes], [1]]\n"
                 "remove [1] from values\n"
                 "show values\n"
             ),
