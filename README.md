@@ -40,6 +40,26 @@ If PowerShell or Command Prompt says `star` is not recognized, add the Python Sc
 
 Find the actual scripts path for the active interpreter with `python -c "import sysconfig; print(sysconfig.get_path('scripts', 'nt_user'))"`. Add that exact directory to **User environment variables > Path**, open a new terminal, and retry. A virtual environment installation instead places `star.exe` in that environment's `Scripts` directory; activate it first.
 
+## File icons and associations (Windows)
+
+On Windows, `.st` source files can show the STAR logo icon in Explorer and
+gain a "Run with STAR Language" context-menu command. The icon (`icon.ico`)
+ships inside the `star_language` package.
+
+Run the included PowerShell script once after installing STAR Language:
+
+```powershell
+.\register_star_file_type.ps1
+```
+
+It writes the file-type association under `HKEY_CURRENT_USER` (no administrator
+rights needed) and detects the installed `star_language` folder automatically.
+If the `star` executable is on your PATH, the context menu uses it; otherwise it
+falls back to `python -m star_language run "%1"`.
+
+A manual `.reg` file is also included (`register_star_file_type.reg`) for
+environments where PowerShell is not available; edit its paths before use.
+
 ## Syntax
 
 Keywords and the comparison/logical phrases are case-insensitive; identifiers are case-sensitive. Use one statement per line. Indentation is optional and has no semantic meaning. `#` starts a comment through the end of the line.
