@@ -390,7 +390,7 @@ class Interpreter:
             if type(collection) is list:
                 if type(key) is not int:
                     raise RuntimeStarError("List indices must be integers", target.line, target.column)
-                if key < -len(collection) or key >= len(collection):
+                if key < 0 or key >= len(collection):
                     raise RuntimeStarError(f"List index {key} is out of range", target.line, target.column)
                 collection[key] = value
                 return
@@ -443,9 +443,9 @@ class Interpreter:
         if type(collection) is list:
             if type(key) is not int:
                 raise RuntimeStarError("List indices must be integers", expression.line, expression.column)
-            if key < -len(collection) or key >= len(collection):
+            if key < 0 or key >= len(collection):
                 raise RuntimeStarError(f"List index {key} is out of range", expression.line, expression.column)
-            return collection[key]  # Python handles negative indices natively
+            return collection[key]
         if type(collection) is dict:
             if type(key) is not str:
                 raise RuntimeStarError("Dictionary indices must be strings", expression.line, expression.column)
@@ -457,6 +457,14 @@ class Interpreter:
     def _binary(self, expression: ast.Binary, left: object, right: object) -> object:
         operator = expression.operator
         if operator in ("is equal to", "is not equal to"):
+            if type(left) is not type(right) and not (
+                type(left) in (int, float) and type(right) in (int, float)
+            ):
+                raise RuntimeStarError(
+                    f"Cannot compare {type(left).__name__} and {type(right).__name__}",
+                    expression.line,
+                    expression.column,
+                )
             equal = self._deep_equal(left, right, set())
             return equal if operator == "is equal to" else not equal
         if operator.startswith("is "):
@@ -471,10 +479,6 @@ class Interpreter:
             return comparisons[operator]
         if operator == "+" and type(left) is str and type(right) is str:
             return left + right
-        if operator == "+" and type(left) is str and type(right) in (int, float):
-            return left + str(right)
-        if operator == "+" and type(left) in (int, float) and type(right) is str:
-            return str(left) + right
         if type(left) not in (int, float) or type(right) not in (int, float):
             raise RuntimeStarError(f"Operator {operator!r} requires numeric operands", expression.line, expression.column)
         try:
