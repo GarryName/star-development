@@ -1,0 +1,10 @@
+{
+  "file": {
+    "star-source": {
+      "file": [".st"],
+      "path": "./icons/star-language-icon.png"
+    }
+  },
+  "folder": {},
+  "extends": "vs"
+}

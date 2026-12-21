@@ -1,0 +1,12 @@
+{
+  // Associate .st files with the STAR Language language
+  "files.associations": {
+    "*.st": "star"
+  },
+  // Recommend the STAR Language icon theme (user must select it manually)
+  // "workbench.iconTheme": "star-language-icons",
+  "[star]": {
+    "editor.defaultFormatter": "none",
+    "editor.wordWrap": "on"
+  }
+}

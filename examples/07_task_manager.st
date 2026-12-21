@@ -232,10 +232,10 @@ create action list_tasks(project_id as 0)
             show "       Due: ${t.due_date}"
         end
         if t.length(t.tags) is greater than 0
-            show "       Tags: ${t.join(\", \", t.tags)}"
+            show "       Tags: ${t.join(', ', t.tags)}"
         end
         if t.length(t.depends_on) is greater than 0
-            show "       Depends on: ${t.join(\", \", t.depends_on)}"
+            show "       Depends on: ${t.join(', ', t.depends_on)}"
         end
     end
 end
@@ -444,6 +444,7 @@ create action handle_projects()
             otherwise
                 if choice is equal to "4"
                     do show_project()
+                end
             end
         end
     end
@@ -490,6 +491,7 @@ create action handle_tasks()
                         remember dep_str as con.ask("Depends on task ID: ")
                         remember dep as dep_str + 0
                         do add_task_dependency(id, dep)
+                    end
                 end
             end
         end
@@ -510,6 +512,7 @@ create action handle_views()
         otherwise
             if choice is equal to "12"
                 do show_stats()
+            end
         end
     end
 end
@@ -538,10 +541,10 @@ repeat while yes
     if choice is equal to "0" or choice is equal to "quit" or choice is equal to "exit"
         do save_data()
         show "Goodbye!"
-        break
+        break repeating
     end
     if choice is equal to "help" or choice is equal to "h" or choice is equal to "menu"
-        continue
+        continue repeating
     end
 
     if choice is equal to "1" or choice is equal to "2" or choice is equal to "3" or choice is equal to "4"

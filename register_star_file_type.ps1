@@ -38,8 +38,9 @@ $candidates = @()
 if (Test-Path (Join-Path $scriptDir 'icon.ico')) {
     $candidates += $scriptDir
 }
-if (Test-Path (Join-Path $scriptDir 'star_language' 'icon.ico')) {
-    $candidates += (Join-Path $scriptDir 'star_language')
+$pkgDir = Join-Path $scriptDir 'star_language'
+if (Test-Path (Join-Path $pkgDir 'icon.ico')) {
+    $candidates += $pkgDir
 }
 
 # 2. An installed package: search site-packages directories
@@ -47,8 +48,11 @@ try {
     $sitePackages = python -c "import site, sys; print('\n'.join(site.getsitepackages() + [site.getusersitepackages()]))" 2>$null
     foreach ($sp in ($sitePackages -split "`n")) {
         $sp = $sp.Trim()
-        if ($sp -and (Test-Path (Join-Path $sp 'star_language' 'icon.ico'))) {
-            $candidates += (Join-Path $sp 'star_language')
+        if ($sp) {
+            $pkgDir = Join-Path $sp 'star_language'
+            if (Test-Path (Join-Path $pkgDir 'icon.ico')) {
+                $candidates += $pkgDir
+            }
         }
     }
 } catch {
@@ -93,35 +97,49 @@ if ($starExe) {
 
 # ---------------------------------------------------------------------------
 # Write registry keys under HKCU (no admin required)
+# Use the .NET registry API so we can set default (unnamed) values,
+# which PowerShell's Set-ItemProperty rejects with -Name ''.
 # ---------------------------------------------------------------------------
-$regRoot = 'HKCU:\Software\Classes'
 $progId = 'StarLanguage.File'
 
 try {
-    # Extension mapping
-    New-Item -Path "$regRoot\.st" -Force | Out-Null
-    Set-ItemProperty -Path "$regRoot\.st" -Name '' -Value $progId -Force
+    $classes = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\Classes', $true)
 
-    # Prog ID
-    New-Item -Path "$regRoot\$progId" -Force | Out-Null
-    Set-ItemProperty -Path "$regRoot\$progId" -Name '' -Value 'STAR Language Source File' -Force
-    Set-ItemProperty -Path "$regRoot\$progId" -Name 'FriendlyTypeName' -Value 'STAR Language Source File' -Force
+    # --- .st extension -> prog id (default value of the .st key) ---
+    $stKey = $classes.CreateSubKey('.st')
+    $stKey.SetValue('', $progId)
+    $stKey.Close()
 
-    # Default icon
-    New-Item -Path "$regRoot\$progId\DefaultIcon" -Force | Out-Null
-    Set-ItemProperty -Path "$regRoot\$progId\DefaultIcon" -Name '' -Value $iconPath -Force
+    # --- Prog ID key ---
+    $progKey = $classes.CreateSubKey($progId)
+    $progKey.SetValue('', 'STAR Language Source File')
+    $progKey.SetValue('FriendlyTypeName', 'STAR Language Source File')
 
-    # Shell commands
-    $shellPath = "$regRoot\$progId\shell"
-    New-Item -Path "$shellPath\run" -Force | Out-Null
-    Set-ItemProperty -Path "$shellPath\run" -Name '' -Value 'Run with STAR Language' -Force
-    New-Item -Path "$shellPath\run\command" -Force | Out-Null
-    Set-ItemProperty -Path "$shellPath\run\command" -Name '' -Value $runCommand -Force
+    # --- Default icon ---
+    $iconKey = $progKey.CreateSubKey('DefaultIcon')
+    $iconKey.SetValue('', $iconPath)
+    $iconKey.Close()
 
-    New-Item -Path "$shellPath\edit" -Force | Out-Null
-    Set-ItemProperty -Path "$shellPath\edit" -Name '' -Value 'Edit' -Force
-    New-Item -Path "$shellPath\edit\command" -Force | Out-Null
-    Set-ItemProperty -Path "$shellPath\edit\command" -Name '' -Value '"notepad.exe" "%1"' -Force
+    # --- Shell commands ---
+    $shellKey = $progKey.CreateSubKey('shell')
+
+    $runKey = $shellKey.CreateSubKey('run')
+    $runKey.SetValue('', 'Run with STAR Language')
+    $runCmdKey = $runKey.CreateSubKey('command')
+    $runCmdKey.SetValue('', $runCommand)
+    $runCmdKey.Close()
+    $runKey.Close()
+
+    $editKey = $shellKey.CreateSubKey('edit')
+    $editKey.SetValue('', 'Edit')
+    $editCmdKey = $editKey.CreateSubKey('command')
+    $editCmdKey.SetValue('', '"notepad.exe" "%1"')
+    $editCmdKey.Close()
+    $editKey.Close()
+
+    $shellKey.Close()
+    $progKey.Close()
+    $classes.Close()
 
     Write-Host "`nRegistered .st files with the STAR icon." -ForegroundColor Green
     Write-Host "Right-click any .st file -> 'Run with STAR Language'."

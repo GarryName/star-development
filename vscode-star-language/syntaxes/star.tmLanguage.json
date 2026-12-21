@@ -1,0 +1,110 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "STAR Language",
+  "scopeName": "source.star",
+  "fileTypes": ["st"],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#literals"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.star",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.star",
+          "match": "\\b(if|otherwise|end|repeat|while|until|times|for|each|in|try|handle|error|as|create|action|do|return|use|module|remember|set|change|add|remove|show|ask)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.star",
+          "match": "\\b(AND|OR|NOT|is equal to|is not equal to|is greater than|is less than|is greater than or equal to|is less than or equal to)\\b"
+        },
+        {
+          "name": "constant.language.star",
+          "match": "\\b(yes|no|nothing)\\b"
+        }
+      ]
+    },
+    "literals": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.star",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [{ "name": "constant.character.escape.star", "match": "\\\\." }]
+        },
+        {
+          "name": "string.quoted.single.star",
+          "begin": "'",
+          "end": "'",
+          "patterns": [{ "name": "constant.character.escape.star", "match": "\\\\." }]
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.star",
+          "begin": "\"",
+          "end": "\""
+        },
+        {
+          "name": "string.quoted.single.star",
+          "begin": "'",
+          "end": "'"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.star",
+          "match": "\\b\\d+(\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.assignment.star",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.arithmetic.star",
+          "match": "[\\+\\-\\*/%]"
+        },
+        {
+          "name": "punctuation.brackets.star",
+          "match": "[\\(\\)\\[\\]\\{\\}]"
+        },
+        {
+          "name": "punctuation.separator.star",
+          "match": "[,:;.]"
+        }
+      ]
+    }
+  }
+}

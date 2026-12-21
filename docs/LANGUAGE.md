@@ -16,6 +16,15 @@ remember alive as yes
 remember nothing_value as nothing
 ```
 
+Strings support `${expression}` interpolation — the expression inside `${}`
+is evaluated as a STAR expression and formatted as a value:
+
+```star
+remember name as "STAR"
+remember version as 1
+show "Language: ${name} v${version}"
+```
+
 ## Arithmetic
 
 ```star
@@ -51,6 +60,19 @@ repeat until score is equal to 20
 end
 ```
 
+Loop control — `continue repeating` skips to the next iteration; `stop repeating`
+exits the innermost loop:
+
+```star
+repeat while yes
+    show "Type 'quit' to exit"
+    remember choice as console.ask("> ")
+    if choice is equal to "quit"
+        stop repeating
+    end
+end
+```
+
 ## Actions
 
 ```star
@@ -66,6 +88,21 @@ end
 
 remember answer as double(21)
 show answer
+```
+
+Optional parameters use `as` to specify a default value:
+
+```star
+create action power(base, exponent as 2)
+    remember result as 1
+    repeat (exponent) times
+        change result to result * base
+    end
+    return result
+end
+
+show power(2)        ; 4  (exponent defaults to 2)
+show power(2, 3)     ; 8
 ```
 
 ## Collections

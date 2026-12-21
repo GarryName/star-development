@@ -1,0 +1,38 @@
+{
+  "name": "star-language",
+  "displayName": "STAR Language",
+  "description": "File icons and language support for STAR Language (.st) source files",
+  "version": "1.0.0",
+  "publisher": "star-language",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Themes"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "star",
+        "aliases": ["STAR Language"],
+        "extensions": [".st"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "star",
+        "scopeName": "source.star",
+        "path": "./syntaxes/star.tmLanguage.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "star-language-icons",
+        "label": "STAR Language Icons",
+        "path": "./icons/theme.json"
+      }
+    ]
+  }
+}

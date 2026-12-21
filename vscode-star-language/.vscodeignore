@@ -1,0 +1,7 @@
+.vscode/**
+.vscodeignore
+.git/**
+.gitignore
+**/*.md
+**/icons/*.ico
+node_modules/
