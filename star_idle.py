@@ -21,6 +21,7 @@ from tkinter import filedialog, messagebox, scrolledtext
 # Add the project directory to the path so we can import star_language
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from pathlib import Path
 from star_language.interpreter import Interpreter
 from star_language.parser import parse
 from star_language.errors import StarError
@@ -282,14 +283,16 @@ class StarIdle:
             # Write to a temp file if no current file, so the interpreter
             # can resolve relative imports correctly
             import tempfile
+            from pathlib import Path
             if self.current_file:
-                source_path = self.current_file
-                project_root = os.path.dirname(os.path.abspath(source_path))
+                source_path = Path(self.current_file)
+                project_root = source_path.parent.resolve()
             else:
-                fd, source_path = tempfile.mkstemp(suffix=".st")
+                fd, source_path_str = tempfile.mkstemp(suffix=".st")
                 with os.fdopen(fd, "w", encoding="utf-8") as f:
                     f.write(content)
-                project_root = os.path.dirname(source_path)
+                source_path = Path(source_path_str)
+                project_root = source_path.parent.resolve()
 
             # Capture output
             output_lines = []
@@ -300,7 +303,7 @@ class StarIdle:
             interpreter = Interpreter(
                 output=output,
                 project_root=project_root,
-                current_file=os.path.abspath(source_path),
+                current_file=source_path.resolve(),
             )
             program = parse(content)
             interpreter.execute(program)
