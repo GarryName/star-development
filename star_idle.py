@@ -13,6 +13,8 @@ Usage:
     python star_idle.py examples/hello_world.st
 """
 
+import ctypes
+import io
 import os
 import sys
 import tkinter as tk
@@ -26,12 +28,23 @@ from star_language.interpreter import Interpreter
 from star_language.parser import parse
 from star_language.errors import StarError
 
+# Enable DPI awareness on Windows so the UI isn't blurry on high-resolution displays
+if sys.platform == "win32":
+    try:
+        ctypes.windll.shcore.SetProcessDpiAwareness(1)  # Windows 8.1+
+    except Exception:
+        try:
+            ctypes.windll.user32.SetProcessDPIAware()  # Windows Vista/7
+        except Exception:
+            pass
+
 
 class StarIdle:
     def __init__(self, root, initial_file=None):
         self.root = root
         self.root.title("STAR Language IDLE")
         self.root.geometry("900x700")
+        self.root.tk.call("tk", "scaling", 1.0)  # Reset scaling to avoid double-scaling
 
         self.current_file = initial_file
         self.is_modified = False
@@ -294,7 +307,7 @@ class StarIdle:
                 source_path = Path(source_path_str)
                 project_root = source_path.parent.resolve()
 
-            # Capture output
+            # Capture output through both the interpreter callback and stdout
             output_lines = []
 
             def output(value):
@@ -306,10 +319,26 @@ class StarIdle:
                 current_file=source_path.resolve(),
             )
             program = parse(content)
-            interpreter.execute(program)
 
+            # Also capture anything printed to stdout during execution
+            old_stdout = sys.stdout
+            sys.stdout = io.StringIO()
+            try:
+                interpreter.execute(program)
+                stdout_text = sys.stdout.getvalue()
+            finally:
+                sys.stdout = old_stdout
+
+            # Log all captured output
             for line in output_lines:
                 self._log(line)
+            if stdout_text:
+                for line in stdout_text.splitlines():
+                    if line.strip():
+                        self._log(line)
+
+            if not output_lines and not stdout_text.strip():
+                self._log("(no output)")
 
             self.status_var.set("Finished successfully")
         except StarError as exc:
