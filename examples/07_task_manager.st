@@ -531,12 +531,14 @@ end
 ; --- Main Loop ---
 do load_data()
 
+remember choice as ""
+
 show "Welcome to STAR Task Manager!"
 show "Type 'help' anytime to see menu."
 
 repeat while yes
     do show_menu()
-    remember choice as con.ask("> ")
+    set choice to con.ask("> ")
 
     if choice is equal to "0" or choice is equal to "quit" or choice is equal to "exit"
         do save_data()
