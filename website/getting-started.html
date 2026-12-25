@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install STAR Language and write your first .st program.">
+  <title>Get started — STAR Language</title>
+  <link rel="icon" href="img/star-icon-128.png" type="image/png">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="img/star-icon-128.png" alt=""><span>STAR <em>Language</em></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="playground.html">Playground</a><a href="getting-started.html" aria-current="page">Get started</a><a href="docs.html">Docs</a><a href="downloads.html">Downloads</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="page-top"><div class="wrap"><div class="eyebrow">Getting started / 4 steps</div><h1>Your first STAR program.</h1><p>Install the interpreter, save a small program as <code>.st</code>, then explore the examples and built-in modules.</p></div></section>
+    <section class="section"><div class="wrap content">
+      <h2>1. Install</h2>
+      <p>STAR runs on Python 3.10 or later and has no runtime dependencies.</p>
+      <pre class="code-block"><code>python -m pip install star-language</code></pre>
+      <p>Check that the command is available:</p>
+      <pre class="code-block"><code>star --version</code></pre>
+
+      <h2>2. Write hello.st</h2>
+      <p>Save this UTF-8 source to <code>hello.st</code>:</p>
+      <pre class="code-block"><code>remember name as "Ada"
+show "Hello, ${name}!"</code></pre>
+      <p>Run it from the terminal:</p>
+      <pre class="code-block"><code>star run hello.st</code></pre>
+      <p>Output: <code>Hello, Ada!</code></p>
+
+      <h2>3. Learn the building blocks</h2>
+      <p>STAR includes named values, actions, conditions, repeat loops, lists, dictionaries, modules, and structured error handling. The syntax uses <code>yes</code>, <code>no</code>, and <code>nothing</code>.</p>
+      <pre class="code-block"><code>remember score as 82
+if score is greater than or equal to 50
+    show "Passed"
+otherwise
+    show "Try again"
+end</code></pre>
+      <p>Read the <a href="docs.html">language guide</a>, or try the small browser preview.</p>
+
+      <h2>4. Explore all 27 examples</h2>
+      <p>Each example is a complete <code>.st</code> source file. Start with basics and work toward databases, compilers, simulations, and algorithms.</p>
+      <p><a class="button secondary" href="projects.html#examples">Browse the 27 examples</a></p>
+
+      <h2>5. Find the standard library</h2>
+      <p>Import modules explicitly, for example <code>use math as m</code>. The standard library includes <code>math</code>, <code>random</code>, <code>text</code>, <code>json</code>, <code>files</code>, <code>time</code>, <code>collections</code>, and <code>console</code>.</p>
+      <pre class="code-block"><code>star docs</code></pre>
+      <p>For command options, open the <a href="reference/CLI_REFERENCE.md">CLI reference</a>.</p>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>STAR Language · Python 3.10+ · MIT</span><nav class="footer-links" aria-label="Footer"><a href="docs.html">Language guide</a><a href="downloads.html">Downloads</a><a href="community.html">Community</a></nav></div></footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try a small safe browser preview of STAR Language declarations, output, and string interpolation.">
+  <title>Playground — STAR Language</title>
+  <link rel="icon" href="img/star-icon-128.png" type="image/png">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="img/star-icon-128.png" alt=""><span>STAR <em>Language</em></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="playground.html" aria-current="page">Playground</a><a href="getting-started.html">Get started</a><a href="docs.html">Docs</a><a href="downloads.html">Downloads</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="page-top"><div class="wrap"><div class="eyebrow">Try STAR / local preview</div><h1>Write a few lines.</h1><p>Experiment with simple declarations and output. This self-contained browser preview supports a small subset of STAR and does not send your code anywhere.</p></div></section>
+    <section class="section"><div class="wrap">
+      <div class="content">
+        <h2>Code</h2>
+        <label class="visually-hidden" for="playground-code">STAR source code</label>
+        <textarea class="editor" id="playground-code" spellcheck="false">remember name as "Ada"
+remember score as 100
+show "Hello, ${name}!"
+show "Your score is ${score}"</textarea>
+        <div class="actions"><button class="button primary" id="run-playground" type="button">Run preview</button><a class="button secondary" href="getting-started.html">Install full interpreter</a></div>
+        <h2>Output</h2>
+        <pre class="play-output" id="playground-output" aria-live="polite">Ready when you are.</pre>
+        <p class="callout" style="margin-top:22px"><strong>Preview limits:</strong> supports <code>remember</code> with simple literal values and <code>show</code>, including <code>${name}</code> interpolation. It does not implement loops, actions, modules, or the full interpreter. Use <code>star run your_file.st</code> for complete STAR.</p>
+      </div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>Runs locally in your browser · No network execution</span><nav class="footer-links" aria-label="Footer"><a href="docs.html">Language guide</a><a href="projects.html">Projects</a><a href="downloads.html">Downloads</a></nav></div></footer>
+</body>
+</html>

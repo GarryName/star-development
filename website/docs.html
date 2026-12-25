@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A concise guide to STAR Language syntax, values, actions, collections, modules, and CLI.">
+  <title>Language guide — STAR Language</title>
+  <link rel="icon" href="img/star-icon-128.png" type="image/png">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="img/star-icon-128.png" alt=""><span>STAR <em>Language</em></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="playground.html">Playground</a><a href="getting-started.html">Get started</a><a href="docs.html" aria-current="page">Docs</a><a href="downloads.html">Downloads</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="page-top"><div class="wrap"><div class="eyebrow">Reference / v1.0.0</div><h1>Language guide.</h1><p>STAR is parsed and executed as its own language. Keywords are case-insensitive; identifiers are case-sensitive. Indentation is optional, and each statement ends at a newline.</p></div></section>
+    <section class="section"><div class="wrap content">
+      <h2>Values and variables</h2>
+      <p>Values include integers, finite floating-point numbers, strings, booleans (<code>yes</code> / <code>no</code>), <code>nothing</code>, lists, and dictionaries.</p>
+      <pre class="code-block"><code>remember player_name as "Alex"
+remember ready as yes
+remember inventory as ["map", "key"]
+set player_name to "Sam"</code></pre>
+      <p>Use <code>remember</code> to declare a name once in the current environment; use <code>set</code> or <code>change</code> to update existing values.</p>
+
+      <h2>Strings and expressions</h2>
+      <p>Strings use single or double quotes. <code>${expression}</code> embeds a STAR expression; the expression is parsed as STAR and formatted as a value.</p>
+      <pre class="code-block"><code>remember name as "Ada"
+remember score as 99
+show "Hello, ${name}. Score: ${score + 1}."</code></pre>
+      <p>Operators include arithmetic, comparisons such as <code>is greater than</code>, and short-circuiting <code>AND</code>, <code>OR</code>, and <code>NOT</code>.</p>
+
+      <h2>Conditions and loops</h2>
+      <pre class="code-block"><code>if score is greater than or equal to 50 AND ready
+    show "Passed"
+otherwise
+    show "Try again"
+end
+
+repeat (3) times
+    show "Again"
+end</code></pre>
+      <p>STAR also supports <code>repeat while</code>, <code>repeat until</code>, and <code>repeat for each item in collection</code>. <code>stop repeating</code> and <code>continue repeating</code> control the innermost loop.</p>
+
+      <h2>Actions</h2>
+      <pre class="code-block"><code>create action greet(name as "World")
+    return "Hello, ${name}!"
+end
+
+show greet("STAR")</code></pre>
+      <p>Actions support positional parameters, optional defaults, recursion, and return values.</p>
+
+      <h2>Collections and modules</h2>
+      <pre class="code-block"><code>remember player as { name: "Alex", health: 100 }
+show player.name
+change player.health to 90
+
+use math as m
+show m.abs(-5)</code></pre>
+      <p>Lists use zero-based indices. Dictionaries preserve insertion order. Standard library modules include <code>math</code>, <code>random</code>, <code>text</code>, <code>json</code>, <code>files</code>, <code>time</code>, <code>collections</code>, and <code>console</code>.</p>
+
+      <h2>Error handling</h2>
+      <pre class="code-block"><code>try
+    show missing_name
+handle error as problem
+    show problem
+end</code></pre>
+      <p>Errors report source locations where available. Use <code>star check</code> and <code>star analyze</code> to validate a file before running it.</p>
+
+      <h2>CLI quick reference</h2>
+      <pre class="code-block"><code>star run hello.st
+star check hello.st
+star analyze hello.st
+star fmt hello.st
+star debug hello.st
+star repl
+star docs</code></pre>
+      <p>Read the full <a href="reference/LANGUAGE_SPEC.md">language specification</a> and <a href="reference/CLI_REFERENCE.md">CLI reference</a>.</p>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>STAR Language v1.0.0 · Language reference</span><nav class="footer-links" aria-label="Footer"><a href="getting-started.html">Get started</a><a href="projects.html">Examples and projects</a><a href="downloads.html">Downloads</a></nav></div></footer>
+</body>
+</html>
