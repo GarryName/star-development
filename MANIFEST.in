@@ -19,3 +19,4 @@ prune .git
 prune build
 prune dist
 prune *.egg-info
+global-exclude *.py[cod]

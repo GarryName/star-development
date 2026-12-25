@@ -1,4 +1,6 @@
 import argparse
+from collections.abc import Callable
+from difflib import SequenceMatcher
 from pathlib import Path
 import sys
 
@@ -108,6 +110,7 @@ def main(argv: list[str] | None = None) -> int:
             project_root=args.file.resolve().parent,
             current_file=args.file.resolve(),
             trace=_trace_statement if tracing else None,
+            name_resolver=_interactive_name_resolver() if sys.stdin.isatty() else None,
         ).execute(program)
         return 0
     except StarError as exc:
@@ -156,7 +159,7 @@ def _print_diagnostics(path: Path, diagnostics) -> None:
 
 def _repl() -> int:
     print(f"STAR Language {__version__} REPL. Enter 'exit' to quit.")
-    interpreter = Interpreter(project_root=Path.cwd())
+    interpreter = Interpreter(project_root=Path.cwd(), name_resolver=_interactive_name_resolver())
     pending: list[str] = []
     try:
         while True:
@@ -196,3 +199,30 @@ def _needs_more_input(error: StarError) -> bool:
         "Expected ')' after parameters",
         "Expected '}' after dictionary entries",
     }
+
+
+def _interactive_name_resolver() -> Callable[[str, set[str]], str | None]:
+    def resolve(name: str, candidates: set[str]) -> str | None:
+        ranked = sorted(
+            (
+                SequenceMatcher(None, name.casefold(), candidate.casefold()).ratio(),
+                candidate,
+            )
+            for candidate in candidates
+        )
+        ranked.reverse()
+        if not ranked or ranked[0][0] < 0.72:
+            return None
+        if len(ranked) > 1 and ranked[0][0] - ranked[1][0] < 0.08:
+            return None
+
+        suggestion = ranked[0][1]
+        try:
+            answer = input(
+                f'Did you mean "{suggestion}"? Press y to use it for this run, or n to stop: '
+            ).strip().casefold()
+        except EOFError:
+            return None
+        return suggestion if answer in {"y", "yes"} else None
+
+    return resolve

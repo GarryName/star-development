@@ -16,13 +16,15 @@ remember alive as yes
 remember nothing_value as nothing
 ```
 
-Strings support `${expression}` interpolation — the expression inside `${}`
-is evaluated as a STAR expression and formatted as a value:
+Strings support `$name` interpolation for a simple variable and
+`${expression}` for any STAR expression. Interpolated values are formatted as
+STAR values; they are never evaluated as Python code:
 
 ```star
 remember name as "STAR"
 remember version as 1
-show "Language: ${name} v${version}"
+show "Language: $name v$version"
+show "Next version: ${version + 1}"
 ```
 
 ## Arithmetic

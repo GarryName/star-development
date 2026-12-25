@@ -17,6 +17,46 @@ class RuntimeAndCliTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeStarError, "Undefined variable"):
             Environment().get("unknown", 4, 2)
 
+    def test_environment_uses_confirmed_name_correction_in_nested_scope(self):
+        prompted = []
+
+        def resolve(name, candidates):
+            prompted.append((name, candidates))
+            return "hello"
+
+        environment = Environment(name_resolver=resolve)
+        environment.define("hello", "world", 1, 1)
+        local = Environment(parent=environment)
+
+        self.assertEqual(local.get("hllo", 2, 1), "world")
+        local.assign("hllo", "changed", 3, 1)
+        self.assertEqual(environment.get("hello", 4, 1), "changed")
+        self.assertEqual(len(prompted), 1)
+
+    def test_cli_prompts_to_correct_a_typo_and_can_stop(self):
+        class InteractiveInput(io.StringIO):
+            def isatty(self):
+                return True
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "typo.st"
+            path.write_text('remember hello as "world"\nshow hllo\n', encoding="utf-8")
+            for answer, expected_code in (("y\n", 0), ("n\n", 1)):
+                output = io.StringIO()
+                error = io.StringIO()
+                with (
+                    patch("star_language.cli.sys.stdin", InteractiveInput(answer)),
+                    contextlib.redirect_stdout(output),
+                    contextlib.redirect_stderr(error),
+                ):
+                    self.assertEqual(main(["run", str(path)]), expected_code)
+                self.assertIn('Did you mean "hello"?', output.getvalue())
+                if answer.startswith("n"):
+                    self.assertNotIn("world", output.getvalue())
+                    self.assertIn("Undefined variable or action 'hllo'", error.getvalue())
+                else:
+                    self.assertIn("world", output.getvalue())
+
     def test_cli_check_and_run_exit_codes(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "sample.st"

@@ -4,7 +4,7 @@ Formats STAR (.st) source into a canonical style:
   - Four-space indentation for blocks
   - Keywords in canonical lowercase
   - Consistent spacing around operators and delimiters
-  - String interpolation preserved as ${expr}
+  - String interpolation uses $name for variables and ${expr} for expressions
   - Trailing newline at end of file
 """
 
@@ -59,11 +59,28 @@ def _format_expression(expression: ast.Expr, parent_precedence: int = 0) -> str:
 
     if isinstance(expression, ast.Template):
         pieces: list[str] = []
-        for part in expression.parts:
+        for index, part in enumerate(expression.parts):
             if isinstance(part, str):
                 pieces.append(part)
             else:
-                pieces.append("${" + _format_expression(part) + "}")
+                next_part = index + 1
+                while (
+                    next_part < len(expression.parts)
+                    and isinstance(expression.parts[next_part], ast.Variable)
+                ):
+                    next_part += 1
+                suffix = expression.parts[next_part] if next_part < len(expression.parts) else ""
+                if (
+                    isinstance(part, ast.Variable)
+                    and isinstance(suffix, str)
+                    and suffix
+                    and (suffix[0].isalnum() or suffix[0] == "_")
+                ):
+                    pieces.append("${" + part.name + "}")
+                elif isinstance(part, ast.Variable):
+                    pieces.append("$" + part.name)
+                else:
+                    pieces.append("${" + _format_expression(part) + "}")
         return _quote("".join(pieces))
 
     if isinstance(expression, ast.Unary):

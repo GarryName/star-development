@@ -30,11 +30,12 @@ class Interpreter:
         current_file: Path | None = None,
         trace=None,
         host_api: HostAPI | None = None,
+        name_resolver: Callable[[str, set[str]], str | None] | None = None,
     ):
         if max_steps < 1:
             raise ValueError("max_steps must be at least 1")
         self.output = output if output is not None else self._print_value
-        self.runtime = Runtime(max_steps=max_steps)
+        self.runtime = Runtime(max_steps=max_steps, globals=Environment(name_resolver=name_resolver))
         self.environment = self.runtime.globals
         self._setup_builtins()
         self._function_depth = 0
@@ -711,7 +712,10 @@ class Interpreter:
                 )
                 error.source_path = str(module_path)
                 raise error
-            module_environment = Environment()
+            module_environment = Environment(
+                name_resolver=self.environment.name_resolver,
+                name_corrections=self.environment.name_corrections,
+            )
             namespace = ModuleNamespace(str(module_path), module_environment)
             self._file_stack.append(module_path)
             try:

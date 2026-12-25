@@ -265,6 +265,8 @@ end
 
 Unhandled errors include line and column. `star debug FILE.st` traces each executed statement and visible variable values; `star run FILE.st --trace` enables tracing alongside normal execution. Action call frames appear for errors in debug mode.
 
+In an interactive terminal, `star run` and `star debug` can suggest a close match for a misspelled variable or action name. Press `y` to use the suggested name for this run, or `n` to stop with the normal error. The source file is not changed; non-interactive runs do not prompt.
+
 ## Formatting and static checks
 
 `star fmt FILE.st` prints canonical formatting, `star fmt FILE.st --write` rewrites the file, and `star fmt FILE.st --check` checks whether formatting is current. `star check` parses and reports static diagnostics; `star analyze FILE.st` focuses on possible undefined names and duplicate declarations. Static undefined-name reports are warnings because some names are resolved dynamically at runtime.

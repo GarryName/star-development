@@ -22,6 +22,23 @@ RESERVED_WORDS = {
 }
 
 
+def _identifier_start(char: str) -> bool:
+    return char == "_" or char.isalpha()
+
+
+def _identifier_continue(char: str) -> bool:
+    return char == "_" or char.isalnum()
+
+
+def _has_interpolation(text: str) -> bool:
+    for index, char in enumerate(text[:-1]):
+        if char == "$" and (
+            text[index + 1] == "{" or _identifier_start(text[index + 1])
+        ):
+            return True
+    return False
+
+
 class Parser:
     def __init__(self, tokens: list[Token]):
         self.tokens = tokens
@@ -221,7 +238,8 @@ class Parser:
     def _expression(self, minimum: int = 0, allow_postfix: bool = True) -> ast.Expr:
         token = self._advance()
         if token.kind == "NUMBER" or token.kind == "STRING":
-            left = self._template(token) if token.kind == "STRING" and "${" in str(token.value) else ast.Literal(token.line, token.column, token.value)
+            has_template = token.kind == "STRING" and _has_interpolation(str(token.value))
+            left = self._template(token) if has_template else ast.Literal(token.line, token.column, token.value)
         elif token.kind == "IDENT":
             word = str(token.value).casefold()
             if word == "yes":
@@ -289,20 +307,35 @@ class Parser:
         text = str(token.value)
         parts: list[str | ast.Expr] = []
         cursor = 0
+        text_start = 0
         while cursor < len(text):
-            start = text.find("${", cursor)
-            if start < 0:
-                parts.append(text[cursor:])
-                break
-            parts.append(text[cursor:start])
-            end = _interpolation_end(text, start + 2)
-            if end < 0:
-                raise ParseError("Unterminated string interpolation", token.line, token.column)
-            content = text[start + 2:end].strip()
-            if not content:
-                raise ParseError("String interpolation cannot be empty", token.line, token.column)
-            parts.append(parse_expression(content, token.line, token.column + start + 2))
-            cursor = end + 1
+            if text.startswith("${", cursor):
+                parts.append(text[text_start:cursor])
+                end = _interpolation_end(text, cursor + 2)
+                if end < 0:
+                    raise ParseError("Unterminated string interpolation", token.line, token.column)
+                content = text[cursor + 2:end].strip()
+                if not content:
+                    raise ParseError("String interpolation cannot be empty", token.line, token.column)
+                parts.append(parse_expression(content, token.line, token.column + cursor + 2))
+                cursor = end + 1
+                text_start = cursor
+            elif (
+                text[cursor] == "$"
+                and cursor + 1 < len(text)
+                and _identifier_start(text[cursor + 1])
+            ):
+                parts.append(text[text_start:cursor])
+                end = cursor + 2
+                while end < len(text) and _identifier_continue(text[end]):
+                    end += 1
+                name = text[cursor + 1:end]
+                parts.append(parse_expression(name, token.line, token.column + cursor + 1))
+                cursor = end
+                text_start = cursor
+            else:
+                cursor += 1
+        parts.append(text[text_start:])
         if not parts:
             parts.append(text)
         return ast.Template(token.line, token.column, parts)

@@ -1,6 +1,7 @@
 import unittest
 
 from star_language.errors import ParseError, RuntimeStarError
+from star_language.formatter import format_program
 from star_language.interpreter import Interpreter
 from star_language.parser import parse
 
@@ -92,6 +93,25 @@ class LanguageV04Tests(unittest.TestCase):
                 'show "Hi ${name}, next=${score + 1}, active=${yes}, value=${nothing}"\n'
             ),
             ["Hi Ada, next=21, active=yes, value=nothing"],
+        )
+
+    def test_interpolation_supports_shorthand_variables_and_literal_dollars(self):
+        self.assertEqual(
+            run(
+                'remember name as "Ada"\n'
+                "remember score as 20\n"
+                'show "$name, you passed with $score!"\n'
+                'show "$5 stays literal; total: $${score}"\n'
+            ),
+            ["Ada, you passed with 20!", "$5 stays literal; total: $20"],
+        )
+
+    def test_formatter_uses_shorthand_when_unambiguous(self):
+        self.assertEqual(format_program('show "${name}"\n'), 'show "$name"\n')
+        self.assertEqual(format_program('show "${name}suffix"\n'), 'show "${name}suffix"\n')
+        self.assertEqual(
+            format_program('show "$${name}"\n'),
+            'show "$$name"\n',
         )
 
     def test_interpolation_accepts_nested_collection_expression(self):

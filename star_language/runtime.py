@@ -24,6 +24,8 @@ class NativeFunction:
 class Environment:
     parent: "Environment | None" = None
     values: dict[str, object] = field(default_factory=dict)
+    name_resolver: Callable[[str, set[str]], str | None] | None = None
+    name_corrections: dict[str, str] = field(default_factory=dict)
 
     def define(self, name: str, value: object, line: int, column: int) -> None:
         if name in self.values:
@@ -31,26 +33,76 @@ class Environment:
         self.values[name] = value
 
     def get(self, name: str, line: int, column: int) -> object:
-        if name in self.values:
-            return self.values[name]
-        if self.parent is not None:
-            return self.parent.get(name, line, column)
+        environment = self._find_environment(name)
+        if environment is not None:
+            return environment.values[name]
+        correction = self._correct_name(name)
+        if correction is not None:
+            corrected_name, environment = correction
+            return environment.values[corrected_name]
         raise RuntimeStarError(f"Undefined variable or action {name!r}", line, column)
 
     def assign(self, name: str, value: object, line: int, column: int) -> None:
-        if name in self.values:
-            self.values[name] = value
-        elif self.parent is not None:
-            self.parent.assign(name, value, line, column)
-        else:
-            raise RuntimeStarError(f"Undefined variable {name!r}", line, column)
+        environment = self._find_environment(name)
+        corrected_name = name
+        if environment is None:
+            correction = self._correct_name(name)
+            if correction is None:
+                raise RuntimeStarError(f"Undefined variable {name!r}", line, column)
+            corrected_name, environment = correction
+        environment.values[corrected_name] = value
 
     def resolve(self, name: str, line: int, column: int) -> tuple[object, "Environment"]:
-        if name in self.values:
-            return self.values[name], self
-        if self.parent is not None:
-            return self.parent.resolve(name, line, column)
-        raise RuntimeStarError(f"Undefined variable or action {name!r}", line, column)
+        environment = self._find_environment(name)
+        corrected_name = name
+        if environment is None:
+            correction = self._correct_name(name)
+            if correction is None:
+                raise RuntimeStarError(f"Undefined variable or action {name!r}", line, column)
+            corrected_name, environment = correction
+        return environment.values[corrected_name], environment
+
+    def _find_environment(self, name: str) -> "Environment | None":
+        environment: Environment | None = self
+        while environment is not None:
+            if name in environment.values:
+                return environment
+            environment = environment.parent
+        return None
+
+    def _visible_names(self) -> set[str]:
+        names: set[str] = set()
+        environment: Environment | None = self
+        while environment is not None:
+            names.update(environment.values)
+            environment = environment.parent
+        return names
+
+    def _root_environment(self) -> "Environment":
+        environment = self
+        while environment.parent is not None:
+            environment = environment.parent
+        return environment
+
+    def _correct_name(self, name: str) -> tuple[str, "Environment"] | None:
+        root = self._root_environment()
+        corrected_name = root.name_corrections.get(name)
+        if corrected_name is not None:
+            environment = self._find_environment(corrected_name)
+            if environment is not None:
+                return corrected_name, environment
+            del root.name_corrections[name]
+
+        if root.name_resolver is None:
+            return None
+        corrected_name = root.name_resolver(name, self._visible_names())
+        if corrected_name is None or corrected_name not in self._visible_names():
+            return None
+        environment = self._find_environment(corrected_name)
+        if environment is None:
+            return None
+        root.name_corrections[name] = corrected_name
+        return corrected_name, environment
 
 
 def validate_value(value: object, line: int, column: int, seen: set[int] | None = None) -> None:
