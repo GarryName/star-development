@@ -189,6 +189,8 @@ def _repl() -> int:
 def _needs_more_input(error: StarError) -> bool:
     if error.message == "Unterminated string literal":
         return True
+    if error.message.startswith("Missing 'end' for "):
+        return True
     return error.message in {
         "Expected 'end' before end of file",
         "Expected an expression",

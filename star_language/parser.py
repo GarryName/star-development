@@ -43,6 +43,7 @@ class Parser:
     def __init__(self, tokens: list[Token]):
         self.tokens = tokens
         self.index = 0
+        self._open_blocks: list[tuple[str, Token]] = []
 
     def parse(self) -> list[ast.Statement]:
         statements: list[ast.Statement] = []
@@ -119,6 +120,7 @@ class Parser:
         if word == "if":
             condition = self._expression()
             self._end_line()
+            self._open_blocks.append(("if", start))
             then_body, stop = self._block({"otherwise", "end"})
             otherwise_body: list[ast.Statement] = []
             if stop == "otherwise":
@@ -126,8 +128,10 @@ class Parser:
                 self._end_line()
                 otherwise_body, stop = self._block({"end"})
             self._expect_word("end")
+            self._open_blocks.pop()
             return ast.If(start.line, start.column, condition, then_body, otherwise_body)
         if word == "try":
+            self._open_blocks.append(("try", start))
             self._end_line()
             try_body, _ = self._block({"handle", "catch"})
             if self._match_word("handle"):
@@ -145,6 +149,7 @@ class Parser:
             self._end_line()
             handler_body, _ = self._block({"end"})
             self._expect_word("end")
+            self._open_blocks.pop()
             return ast.TryCatch(start.line, start.column, try_body, error_name, handler_body)
         if word == "repeat":
             iterator = None
@@ -177,8 +182,10 @@ class Parser:
                 self._expect_word("times")
                 mode = "times"
             self._end_line()
+            self._open_blocks.append(("repeat", start))
             body, _ = self._block({"end"})
             self._expect_word("end")
+            self._open_blocks.pop()
             return ast.Repeat(start.line, start.column, mode, value, body, iterator)
         if word == "create":
             self._expect_word("action")
@@ -201,8 +208,10 @@ class Parser:
             if len(set(parameters)) != len(parameters):
                 raise ParseError("Duplicate parameter name", name.line, name.column)
             self._end_line()
+            self._open_blocks.append(("action", start))
             body, _ = self._block({"end"})
             self._expect_word("end")
+            self._open_blocks.pop()
             return ast.FunctionDef(start.line, start.column, name.value, parameters, body, defaults)
         if word == "do":
             expression = self._expression()
@@ -233,6 +242,13 @@ class Parser:
             body.append(self._statement())
             self._end_line()
             self._skip_newlines()
+        if self._open_blocks:
+            construct_name, start_token = self._open_blocks[-1]
+            raise ParseError(
+                f"Missing 'end' for {construct_name} started at line {start_token.line}, column {start_token.column}",
+                start_token.line,
+                start_token.column,
+            )
         raise ParseError("Expected 'end' before end of file", self._peek().line, self._peek().column)
 
     def _expression(self, minimum: int = 0, allow_postfix: bool = True) -> ast.Expr:

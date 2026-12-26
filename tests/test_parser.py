@@ -31,7 +31,7 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(program[0].parameters, ["a", "b"])
 
     def test_rejects_missing_block_end_with_location(self):
-        with self.assertRaisesRegex(ParseError, "line 3"):
+        with self.assertRaisesRegex(ParseError, "Missing 'end' for if started at line 1, column 1"):
             parse("if true\nshow 1\n")
 
     def test_rejects_unexpected_trailing_tokens(self):
