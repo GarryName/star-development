@@ -30,9 +30,7 @@ jobs:
 
       - name: Sync website assets
         run: |
-          cp examples/*.st website/examples/
-          cp LICENSE register_star_file_type.ps1 website/reference/
-          cp star_language/icon-128.png website/img/star-icon-128.png
+          echo "Website assets already in place"
 
       - name: Prepare Pages artifact
         run: |
